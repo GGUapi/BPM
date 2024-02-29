@@ -1,0 +1,187 @@
+﻿@using System.Globalization
+<!DOCTYPE html>
+<html lang="zh-tw">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="~/js/jquery-3.7.0.js"></script>   
+    <script src="~/js/jquery-2.1.3.min.js"></script>
+    <script src="~/js/nav.js"></script>    
+    <script src="~/lib/bootstrap/bootstrap-datepicker.min.js"></script>       
+    @* <script src="~/js/jquery.modal.min.js"></script> *@
+    <script src="~/js/sweetalert2.all.min.js"></script>
+
+
+    <link href="~/css/sweetalert2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-datepicker.min.css" asp-append-version="true" />
+    <!-- fontawsome -->
+    <link rel="stylesheet" href="~/css/fontawesome-6.4.0-all.min.css"
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="~/fontawesome-6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="~/fontawesome-6.4.0/css/all.css" rel="stylesheet" />
+    @* <link href="~/lib/fontawesome-free-6.5.1-web/css/all.css" rel="stylesheet" /> *@
+    <link rel="stylesheet" href="~/css/index.css" />
+    <!-- <link rel="stylesheet" href="css/all_shared.css" /> -->
+    <link rel="stylesheet" href="~/css/globals.css" />          
+    @* <link href="~/css/jquery.modal.min.css" rel="stylesheet" /> *@
+    @* <script src="~/lib/fontawesome-free-6.5.1-web/js/all.js"></script> *@
+    
+    
+    <title>@ViewData["Title"]</title>
+</head>
+
+<body class="style-green pageA-active">
+    <!-- 上方header -->
+    <!-- 桌機header -->
+   @*  @await Component.InvokeAsync("DesktopHeader") *@
+    <header class="desktop">
+       @*  @await Component.InvokeAsync("BreadCrumb") *@
+      @*   @await Component.InvokeAsync("Operation") *@
+        <div class="headerbox">
+            <div class="navigation">
+                <a class="nav-bar-pad home" onclick="openCellphoneNav()">
+                    <i class="fa-solid fa-bars"></i>
+                </a>
+                <a class="home">
+                    <img src="~/images/main-menu-icon-3.svg" alt="">
+                </a>
+                <ul class="breadcrumb">
+                    <li>
+                        <a href="#">
+                            <img class="img" src="~/images/icon-for-9-system-32pix-1.svg">
+                        </a>
+                    </li>
+                    <li><a href="#">快速功能清單</a></li>
+                    <li><a href="#">快速功能清單</a></li>
+                    <li><a href="#">快速功能清單</a></li>
+                </ul>
+                <!--平板版本-->
+                <ul class="breadcrumb breadcrumb-pad">
+                    <li>
+                        <a href="#">
+                            <img class="img" src="~/images/icon-for-9-system-32pix-1.svg">
+                            辦公室行政支援管理系統
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="operation">
+                <div class="group">
+                    <div class="countdown">
+                        <div class="alarm">
+                            <img src="~/images/Main_Menu_Icon.png" alt="鬧鐘icon" />
+                        </div>
+                        <div class="txt">
+                            <span>登出倒數：</span>
+                            <span>20分0秒</span>
+                        </div>
+                    </div>
+                    <div class="date">
+                        @{
+                            DateTime now = DateTime.Now;
+                            string ttd = now.ToString("yyyy'年'MM'月'dd'日' dddd tt hh:mm", new CultureInfo("zh-TW"));
+                        }
+                        <span>@ttd</span>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button type="button" class="setting">
+                        <img class="main-menu-icon" src="~/images/main-menu-icon-1.svg">
+                        <div class="version">
+                            <p>
+                                <span class="title">程式代號：</span>
+                                <span class="value">D000-F-01-05-02-06</span>
+                            </p>
+                            <p>
+                                <span class="title">系統版別：</span>
+                                <span class="value">v0.0.6</span>
+                            </p>
+                            <p>
+                                <span class="title">版本日期：</span>
+                                <span class="value">2023-08-30</span>
+                            </p>
+                        </div>
+                    </button>
+                    <partial name="_LoginPartial" />
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 手機header -->
+    <header class="cellphone">
+        <div class="function">
+            <button type="button" class="info">
+                <img src="~/images/button-prompt.svg" alt="">
+            </button>
+        </div>
+        <h1 class="title">人力資源管理系統</h1>
+        <div class="nav-bar" onclick="openCellphoneNav()">
+            <button type="button">
+                <img src="~/images/menu_img.svg" alt="">
+            </button>
+        </div>
+    </header>
+
+    <!-- 下方區域 -->
+    <div class="container">
+        <!-- 左側選單列表 -->
+        @* @await Component.InvokeAsync("Menu") *@
+        <partial name="_MenuPartial" />
+        <!-- 中間主要區域 -->
+        <main>
+            @RenderBody()
+        </main>
+    </div>
+    <!-- 手機nav -->
+    <nav class="cellphone">
+        <div class="wrapper">
+            <!-- 上方標題 -->
+            <div class="top">
+                <div class="title">辦公室行政支援系統</div>
+                <div class="close" onclick="closeCellphoneNav()">
+                    <i class="fa-solid fa-x"></i>
+                </div>
+            </div>
+            <!-- 日期 -->
+            <div class="date">
+                <span>2023年10月26日 週三 PM 10:59</span>
+            </div>
+            <!-- nav -->
+            @await Component.InvokeAsync("MobileMenu")
+            <!-- 登出 -->
+            <partial name="_LoginPartialM" />
+        </div>
+    </nav>
+    <!-- 手機footer -->
+    <footer class="cellphone">
+        <div class="logo">
+            <img src="~/images/Main_Menu_Logo_footer.png" alt="桃機logo" />
+        </div>
+        <div class="version">
+            <p>
+                <span class="title">程式代號：</span>
+                <span class="value">D000-F-01-05-02-06</span>
+            </p>
+            <p>
+                <span class="title">系統版別：</span>
+                <span class="value">v0.0.6</span>
+            </p>
+            <p>
+                <span class="title">版本日期：</span>
+                <span class="value">2023-08-30</span>
+            </p>
+        </div>
+    </footer>
+    <!-- 遮罩 -->
+    <div class="container-cover"></div>
+    @await RenderSectionAsync("Scripts", required: false)
+    @RenderSection("toast", required: false)
+   
+</body>
+
+</html>

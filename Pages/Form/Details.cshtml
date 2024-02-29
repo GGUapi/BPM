@@ -1,0 +1,132 @@
+﻿@page
+@model SyscomBPM.Pages.Form.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>GetUIData</h4>
+    <hr />
+    @{
+        var result = Model.UIData.Result;
+
+
+    }
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.UIData.Successful)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.UIData.Message)
+        </dd>
+
+
+    </dl>
+    @{
+        if (result != null)
+        {
+            var resData = result.Data;
+            foreach (var item in resData)
+            {
+                <div class="row jumbotron">
+                    @Html.DisplayNameFor(m =>item.DisplayName)
+                    @Html.DisplayFor(m =>item.DisplayName)
+                </div>
+                <div class="row jumbotron">
+                    @Html.DisplayNameFor(m =>item.FormSchemaMap)
+
+                    @Html.TextAreaFor(m =>item.FormSchemaMap,20,400,new{@class="input-group",id="FormSchemaMap"})
+                </div>
+                <div class="row jumbotron">
+                    @Html.DisplayNameFor(m =>item.RenderData)
+
+                    @Html.TextAreaFor(m =>item.RenderData,20,400,new{@class="input-group" ,id="RenderData"})
+                </div>
+                <div class="row jumbotron">
+                    @Html.DisplayNameFor(m =>item.RenderSchemaMap)
+
+                    @Html.TextAreaFor(m =>item.RenderSchemaMap,20,400,new{@class="input-group",id="RenderSchemaMap"})
+                </div>
+                <div class="row jumbotron">
+                    @Html.DisplayNameFor(m =>item.RenderSchemaEventsMap)
+
+                    @Html.TextAreaFor(m =>item.RenderSchemaEventsMap,20,400,new{@class="input-group",id="RenderSchemaEventsMap"})
+                </div>
+                <div class="row">
+                    @Html.DisplayNameFor(m =>item.ImgURL)
+                    @Html.TextAreaFor(m =>item.ImgURL)
+                </div>
+            }
+        }
+    }
+
+</div>
+<div>
+    @*<a asp-page="./Edit" asp-route-id="@Model.UIData?.Id">Edit</a> |*@
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    <environment names="Development,Staging,Production">
+        <link rel="stylesheet" href="~/codemirror/lib/codemirror.css" />
+        <link rel="stylesheet" href="~/codemirror/theme/ambiance.css" />
+    </environment>
+
+    <environment names="Development,Staging,Production">
+        <script src="~/codemirror/lib/codemirror.js"></script>
+        <script src="~/codemirror/mode/javascript/javascript.js"></script>
+    </environment>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var editor_one = CodeMirror.fromTextArea(document.getElementById("FormSchemaMap"), {
+                mode: {
+                    name: "javascript",
+                    json: true,
+                    statementIndent: 2
+                },
+                lineNumbers: true,
+                matchBrackets: true,
+                styleActiveLine: true
+               // theme: "ambiance"
+            });
+
+            var editor_two = CodeMirror.fromTextArea(document.getElementById("RenderData"), {
+                mode: {
+                    name: "javascript",
+                    json: true,
+                    statementIndent: 2
+                },
+                lineNumbers: true,
+                matchBrackets: true,
+                styleActiveLine: true
+            });
+            var editor_3 = CodeMirror.fromTextArea(document.getElementById("RenderSchemaMap"), {
+                mode: {
+                    name: "javascript",
+                    json: true,
+                    statementIndent: 2
+                },
+                lineNumbers: true,
+                matchBrackets: true,
+                styleActiveLine: true
+            });
+            var editor_4 = CodeMirror.fromTextArea(document.getElementById("RenderSchemaEventsMap"), {
+                mode: {
+                    name: "javascript",
+                    json: true,
+                    statementIndent: 2
+                },
+                lineNumbers: true,
+                matchBrackets: true,
+                styleActiveLine: true
+            });
+
+        });
+    </script>
+
+}

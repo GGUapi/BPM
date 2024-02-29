@@ -1,0 +1,100 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "登入";
+}
+
+
+<!-- 手機用breadcrumb -->
+<ul class="breadcrumb cellphone">
+    <li><a href="#">@ViewData["Title"]</a></li>
+
+</ul>
+<!-- 共用banner,其他區域 -->
+<div class="banner">
+</div>
+<div class="another-area page-addbox-flex">
+    <!--標題-->
+    <h2 class="page-list page-add-title">
+        <div class="page-titlebox">
+            <span class="page-title">@ViewData["Title"]</span>
+            <div class="line"></div>
+        </div>
+    </h2>
+    <!--標題end-->
+    <div class="wrapper page-content">
+        <form id="account" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="group-content">
+
+                <div class="group-content-box">
+                    @* <h2 class="page-list page-add-title">
+                        <div class="page-titlebox">
+                            <span class="page-title">@ViewData["Title"]</span>
+                            <div class="line"></div>
+                        </div>
+                    </h2> *@
+                    <div class="inputbox-group onefield">
+
+                        <ul>
+                            <li>
+                                <div class="title-size-1 input-style input-title-orange ">
+                                    <span class="font-mark">＊</span>登入帳號
+                                </div>
+                                <select asp-for="Input.EmpId" class="select-style input-large input-size-1" asp-items="Model.OrgAgentList">
+                                    <option value="">-- 選擇登入帳號 --</option>
+                                </select>
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-orange title-size-p-1">
+                                    <span class="font-mark"></span>記住我
+                                </div>
+                                <div class="input-size-3 input-style check-box">
+                                    <div class="check-box-in">
+                                        <input  asp-for="Input.RememberMe" />                                                                             
+                                    </div>
+                                    
+                                </div>
+                            </li>
+                            <li>                                
+                                <div class="input-size-3 input-style check-box">
+                                    <a  asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">註冊新帳號</a>
+                                </div>
+                            </li>
+                            <li>
+                               
+                            </li>
+
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+            <!--按鈕-->
+            <div class="page-add-btnbox  ">
+                <div class="line"></div>
+                <div class="group">
+                    <button id="login-submit" type="submit" class="btn-style btn-c-blue btn-p-w">登入</button>
+                    @*  <button type="button" class="btn-style btn-c-blue btn-p-w">
+                    <img class="img" src="images/union-1.svg">
+                    <span>建立</span>
+                    </button>
+                    <span class="button-group">
+                    <button type="button" class="btn-style btn-c-gray-deep">
+                    <img class="img" src="images/main-menu-icon-15.svg">
+                    <span>返回</span>
+                    </button>
+                    <button type="button" class="btn-style btn-c-green">
+                    <img class="img" src="images/main-menu-icon-16.svg">
+                    <span>匯入</span>
+                    </button>
+                    </span> *@
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

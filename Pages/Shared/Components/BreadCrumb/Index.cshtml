@@ -1,0 +1,87 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<div class="headerbox">
+    <div class="navigation">
+        <a class="nav-bar-pad home" onclick="openCellphoneNav()">
+            <i class="fa-solid fa-bars"></i>
+        </a>
+        <a class="home">
+            <img src="~/images/main-menu-icon-3.svg" alt="">
+        </a>
+        <ul class="breadcrumb">
+            <li>
+                <a href="#">
+                    <img class="img" src="~/images/icon-for-9-system-32pix-1.svg">
+                </a>
+            </li>
+            <li><a href="#">快速功能清單</a></li>
+            <li><a href="#">快速功能清單</a></li>
+            <li><a href="#">快速功能清單</a></li>
+        </ul>
+        <!--平板版本-->
+        <ul class="breadcrumb breadcrumb-pad">
+            <li>
+                <a href="#">
+                    <img class="img" src="~/images/icon-for-9-system-32pix-1.svg">
+                    辦公室行政支援管理系統
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="operation">
+        <div class="group">
+            <div class="countdown">
+                <div class="alarm">
+                    <img src="~/images/Main_Menu_Icon.png" alt="鬧鐘icon" />
+                </div>
+                <div class="txt">
+                    <span>登出倒數：</span>
+                    <span>20分0秒</span>
+                </div>
+            </div>
+            <div class="date">
+                <span>2023年10月26日 週三 PM 10:59</span>
+            </div>
+        </div>
+        <div class="buttons">
+            <button type="button" class="setting">
+                <img class="main-menu-icon" src="~/images/main-menu-icon-1.svg">
+                <div class="version">
+                    <p>
+                        <span class="title">程式代號：</span>
+                        <span class="value">D000-F-01-05-02-06</span>
+                    </p>
+                    <p>
+                        <span class="title">系統版別：</span>
+                        <span class="value">v0.0.6</span>
+                    </p>
+                    <p>
+                        <span class="title">版本日期：</span>
+                        <span class="value">2023-08-30</span>
+                    </p>
+                </div>
+            </button>
+        
+        </div>
+    </div>
+</div>
+@* 
+<div class="navigation">
+    <a class="home">
+        <i class="fa fa-lg fa-fw fa-home ml-2"></i>
+    </a>
+    <ul class="breadcrumb">
+        <li>
+            <a href="#">
+                <i class="fa fa-lg fa-fw fa-home ml-2"></i>
+            </a>
+        </li>
+        <li><a href="#">快速功能清單</a></li>
+        <li><a href="#">快速功能清單</a></li>
+        <li><a href="#">快速功能清單</a></li>
+    </ul>
+</div> *@

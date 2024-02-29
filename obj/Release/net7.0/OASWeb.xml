@@ -1,0 +1,1718 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>OASWeb</name>
+    </assembly>
+    <members>
+        <member name="P:OASWeb.ApiModels.Flow.ForeseeData.Name">
+            <summary>
+            姓名
+            </summary>
+        </member>
+        <member name="P:OASWeb.ApiModels.Flow.ForeseeData.AccountID">
+            <summary>
+            員工編號
+            </summary>
+        </member>
+        <member name="P:OASWeb.ApiModels.Flow.ForeseeData.DeptName">
+            <summary>
+            部門名稱
+            </summary>
+        </member>
+        <member name="P:OASWeb.ApiModels.Flow.ForeseeData.DeptID">
+            <summary>
+            部門代碼
+            </summary>
+        </member>
+        <member name="M:OASWeb.ApiModels.Flow.ForeseeReq.ForeseeBody(System.String,System.String,System.String,System.String)">
+            <summary>
+            查詢所有可能簽核人
+            </summary>
+            <param name="applicantID">申請人帳號</param>
+            <param name="applicantDept">申請人部門代碼</param>
+            <param name="diagamID">流程識別碼</param>
+            <param name="baseURL">BPM URL</param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.ApiModels.Flow.ForeseeReq.ForeseeNextBody(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            查詢下一步驟簽核人
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="approverID"></param>
+            <param name="approverDept"></param>
+            <param name="processID"></param>
+            <param name="baseURL"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.ApiModels.Flow.ForeseeReq.ForeseeNextApproverBody(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            檢視下一步驟簽核人
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="approverID"></param>
+            <param name="approverDept"></param>
+            <param name="processID"></param>
+            <param name="baseURL"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.ApiModels.Flow.ForeseeReq.ForeseeNextApproveBeforeSubmitFormBody(System.String,System.String,System.String,System.String)">
+            <summary>
+            起單 送出申請單之前，檢視下一步驟簽核人
+            </summary>
+            <param name="applicantID"></param>
+            <param name="applicantDept"></param>
+            <param name="diagramID"></param>
+            <param name="baseURL"></param>
+            <returns></returns>
+        </member>
+        <member name="P:OASWeb.ApiModels.Flow.GetCrossOriginUrl.result">
+            <summary>
+            XML content
+            </summary>
+        </member>
+        <member name="T:OASWeb.ApiModels.GetApplicantList.RenderParameter">
+            <summary>
+            "renders": [
+            {}
+            ]              
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:OASWeb.ApiModels.GetFormUI.Result.processFieldControl" -->
+        <member name="T:OASWeb.ApiModels.Member.Auth">
+            <summary>
+            MemberInfo 的摘要描述
+            </summary>
+        </member>
+        <member name="M:OASWeb.ApiModels.UIBpmProfile.BpmInfoReq.GetGuidKey(System.String)">
+            <summary>
+            查詢表單的 GuidKey
+            </summary>
+            <param name="identify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.ApiModels.UIBpmProfile.BpmInfoReq.GetRejectRequestData(System.String)">
+            <summary>
+            取得駁回申請單資料
+            </summary>
+            <param name="guidKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.ApiModels.UIBpmProfile.BpmInfoReq.GetSignedListSearch(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            已簽核表單查詢request
+            </summary>
+            <param name="accountID"></param>
+            <param name="identify"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.ApiModels.UIBpmProfile.BpmInfoReq.GetUISchemaUrl(System.String,System.String)">
+            <summary>
+            取得表單 UI 元件的定義
+            </summary>
+            <param name="uiUniqueID"></param>
+            <param name="targetUrl"></param>
+            <returns></returns>
+        </member>
+        <member name="T:OASWeb.ApiModels.UIBpmProfile.ViewSysRequisition">
+            <summary>
+            對應 [F7Tep_View_Requisition] 資料
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.LoginModel.Input">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.LoginModel.ExternalLogins">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.LoginModel.ReturnUrl">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.LoginModel.ErrorMessage">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="T:OASWeb.Areas.Identity.Pages.Account.LoginModel.InputModel">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.LoginModel.InputModel.EmpId">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.LoginModel.InputModel.RememberMe">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.RegisterModel.Input">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.RegisterModel.ReturnUrl">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.RegisterModel.ExternalLogins">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="T:OASWeb.Areas.Identity.Pages.Account.RegisterModel.InputModel">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.RegisterModel.InputModel.DisplayName">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.RegisterConfirmationModel.Email">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.RegisterConfirmationModel.DisplayConfirmAccountLink">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="P:OASWeb.Areas.Identity.Pages.Account.RegisterConfirmationModel.EmailConfirmationUrl">
+            <summary>
+                This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+                directly from your code. This API may change or be removed in future releases.
+            </summary>
+        </member>
+        <member name="T:OASWeb.Controllers.BpmController">
+            <summary>
+            BPM 流程 WebApi
+            </summary>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.SaveDraft(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            儲存草稿
+            </summary>
+            <param name="accountID">帳號</param>
+            <param name="requisitionID">申請單序號 GUID</param>
+            <param name="identify">表單識別碼</param>
+            <param name="renderData">表單UI內容</param>
+            <param name="comment">簽核意見</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.RemoveDraft(System.String,System.Int32)">
+            <summary>
+            刪除草稿
+            </summary>
+            <param name="accountID">填單人帳號</param>
+            <param name="uniqueID">申請單序號 GUID</param>
+            <returns></returns>
+            <remarks>
+            
+            </remarks>
+            <response code="200">回傳結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.ApplicantStart(System.String,System.String,System.String,System.String)">
+            <summary>
+            送出申請單-起單
+            </summary>
+            <param name="accountID">申請人帳號</param>
+            <param name="requisitionID">申請單序號 GUID</param>
+            <param name="identify">申請單識別碼</param>
+            <param name="renderData">表單內容</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            </remarks>
+            <response code="200">回傳結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.Withdraw(System.String,System.String,System.String)">
+            <summary>
+            撤銷申請單
+            </summary>
+            <param name="accountID"></param>
+            <param name="requisitionID"></param>
+            <param name="remark"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            </remarks>
+            <response code="200">回傳結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.FlowApproveTransfer(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            申請單-指派代理人簽核
+            </summary>
+            <param name="accountID">簽核人帳號</param>
+            <param name="transferAccountID">指派代理人帳號</param>
+            <param name="requisitionID">申請單序號</param>        
+            <param name="comment">簽核意見</param>
+            <param name="renderData">表單資料</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            </remarks>
+            <response code="200">回傳結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.FlowReject2Previous(System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            申請單-駁回至指定步驟
+            </summary>
+            <param name="accountID">簽核人帳號</param>
+            <param name="rollbackApprover">退回指定使用者帳號</param>
+            <param name="requisitionID">申請單序號</param>
+            <param name="identify">表單識別碼</param>
+            <param name="comment">駁回意見(必填)</param>
+            <param name="renderData">表單資料</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            </remarks>
+            <response code="200">回傳結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.FlowReject2End(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            申請單-駁回結束
+            </summary>
+            <param name="accountID"></param>
+            <param name="requisitionID"></param>
+            <param name="identify"></param>
+            <param name="comment">駁回意見(必填)</param>
+            <param name="renderData"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            </remarks>
+            <response code="200">回傳結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.AssignCandidate(System.String,System.String,System.String)">
+            <summary>
+            申請單 臨時加簽，需要其他人會簽時使用本 API,將申請單轉送給 指派的簽核人會簽
+            </summary>
+            <param name="accountID"></param>
+            <param name="candidateApproverID"></param>
+            <param name="requisitionID"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            </remarks>
+            <response code="200">回傳結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmController.FlowApproveAgree(System.String,System.String,System.String,System.String)">
+            <summary>
+            申請單簽核-同意
+            </summary>
+            <param name="approverID"></param>
+            <param name="requisitionID"></param>
+            <param name="comment"></param>
+            <param name="renderData"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            </remarks>
+            <response code="200">回傳結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="T:OASWeb.Controllers.BpmQueryController">
+            <summary>
+            BPM 查詢相關功能 WebApi
+            </summary>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetApplicantDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查詢可領用申請單
+            </summary>
+            <param name="accountID">登入帳號</param>
+            <param name="systemType">系統代碼</param>
+            <param name="page">頁次</param>
+            <param name="pageSize">每頁顯示幾筆資料</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetNextApproveDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="accountID"></param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetRejectDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="accountID"></param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetDraftDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="accountID"></param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetApprovedDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="accountID"></param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetProcessDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="accountID"></param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetClosedDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="accountID"></param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetUIBpmProfle(System.String)">
+            <summary>
+            取得表單設定基本資料
+            </summary>
+            <param name="identify">表單識別碼</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetBpmDiagramInfo(System.String)">
+            <summary>
+            取得申請單流程圖資料
+            </summary>
+            <param name="identify">表單識別碼</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetBpmFormUISchemaData(System.String)">
+            <summary>
+            取得表單設定基本資料
+            </summary>
+            <param name="uniqueID">表單 GUID， 跟表單識別碼identify 不一樣</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.LoadUIData(System.String,System.String,System.String)">
+            <summary>
+            讀取表單 UI 的資料
+            </summary>
+            <param name="accountID">登入使用者帳號</param>
+            <param name="requisitionID">申請單序號</param>        
+            <param name="identify">表單識別碼</param>        
+            <returns></returns>
+            <remarks>
+            透過呼叫這個方法可以取得 申請單的UI資料， renderData 與 關卡特別UI控制資訊 SpecificUIControl
+            <![CDATA[
+            <code> var uiData = _bpmService.LoadUIData(accountID, requisitionID);
+            if (uiData != null && uiData.loadUIData != null && uiData.loadUIData.successful)
+                            {
+            var result = uiData.loadUIData.result;
+            var processFieldControl = result.processFieldControl;
+            if (processFieldControl != null)
+            {
+                
+                SpecificUIControl = JsonConvert.DeserializeObject<Dictionary<string, FieldControl>>(processFieldControl.ToString());
+            }
+            string uiRenderData = result.renderData;
+            formModel = JsonConvert.DeserializeObject<OAS0002ViewModel>(uiRenderData);
+            if (formModel == null || formModel.data == null)
+               {
+            formModel = new FormModel();
+            formModel.data = new ViewModels.OAS0002.Data();
+             }
+            }</code>
+            ]]>
+            </remarks>        
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetMemberInfo(System.String)">
+             <summary>
+             取得使用者帳號基本資料
+             </summary>
+             <param name="accountID"></param>
+             <returns></returns>        
+             <remarks>
+             如果需要取得存在BPM 中的使用者帳戶資料，透過此方法取得
+             <![CDATA[
+             {
+                "accountID": "12345",
+                "accountName": "John Doe",
+                "job": {
+                    "grade": "Manager",
+                    "titleID": "MGR",
+                    "titleName": "Manager",
+                    "deptID": "D01",
+                    "deptName": "Human Resources"
+                },
+                "subJobs": [
+                    {
+                        "grade": "Assistant",
+                        "titleID": "AST",
+                        "titleName": "Assistant",
+                        "deptID": "D02",
+                        "deptName": "Finance"
+                    }
+                ],
+                "companyID": "C01",
+                "inCompanyID": "IC01",
+                "lang": "en",
+                "auth": {
+                    "sysAdmin": false,
+                    "organAdmin": true,
+                    "formManager": false
+                },
+                "isMobile": "no",
+                "WindowsLogin": "john.doe",
+                "timezonePST": "PST8PDT",
+                "timezoneSVR": "UTC"
+            }
+             
+             ]]>
+             
+             
+             </remarks>
+             <response code="200">回傳儲存結果</response>
+             <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetViewRequisitionInfo(System.String)">
+            <summary>
+            取得申請單詳細資料
+            </summary>
+            <param name="requisitionID">申請單序號</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetFormMasterData(System.String,System.String)">
+             <summary>
+             取得申請單的基本資料
+             </summary>
+             <param name="requisitionID">申請單序號</param>        
+             <param name="identify">表單識別碼</param>        
+             <returns></returns>
+             <remarks>
+             <![CDATA[
+             
+             {
+              "getBpmFormMaster": {
+                "data": [
+                  {
+                    "requisitionID": "ae904e45-4779-4bdf-942a-4af4d3a92ad1",
+                    "diagramID": "OASP0002",
+                    "applicantDept": "sa01",
+                    "applicantDeptName": "系統服務科",
+                    "applicantID": "H23340",
+                    "applicantName": "于泳",
+                    "fillerID": "H23340",
+                    "fillerName": "于泳",
+                    "applicantDateTime": "2024-01-21T02:06:18.76",
+                    "priority": 2,
+                    "draftFlag": 1,
+                    "flowActivated": null
+                  }
+                ],
+                "successful": true,
+                "message": null
+              }
+            }
+             
+             ]]>
+             
+             </remarks>
+             <response code="200">回傳儲存結果</response>
+             <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetBpmRedirectUrl(System.String)">
+            <summary>
+            取得申請單導回子系統 URL
+            </summary>
+            <param name="requisitionID">申請單序號</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetDraftInfo(System.String)">
+            <summary>
+            取得申請單草稿資料
+            </summary>
+            <param name="requisitionID">申請單序號</param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetFlowApproveRenderdataBpmInfo(System.String,System.String,System.String)">
+             <summary>
+            送出簽核時，產生 UI 欄位資料 RendernData 要用到的 bpm 物件內容
+             </summary>
+             <param name="accountID">簽核人帳號</param>
+            <param name="requisitionID">申請單序號</param>
+            <param name="identify">申請單識別碼</param>
+             <returns></returns>
+             <remarks>
+             
+             
+             
+             </remarks>
+             <response code="200">回傳儲存結果</response>
+             <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetApplicantStartRenderdataBpmInfo(System.String,System.String,System.String)">
+            <summary>
+            取得申請單起單與編輯草稿時的 UIRenderData
+            </summary>
+            <param name="accountID"></param>
+            <param name="requisitionID"></param>
+            <param name="identify"></param>
+            <returns></returns>
+            <remarks>
+            
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetBpmSignedHistory(System.String)">
+             <summary>
+             查詢申請單簽核歷程
+             </summary>
+             <param name="requisitionID"></param>
+             <returns></returns>
+             <remarks>
+             資料會以陣列的結構回傳，提供給前端做簽核歷程的展現
+             <![CDATA[
+             
+             [
+              {
+                "AutoCounter": 153,
+                "ApproverDeptName": "系統服務科",
+                "ApproverName": "于泳",
+                "Date": "2024/02/05",
+                "Time": "12:04:23",
+                "Comment": "",
+                "ResultPrompt": "同意",
+                "SignedProcessName": "申請人",
+                "OriginerName": "",
+                "ProcessID": "AplSlf02",
+                "ApproverID": "H23340",
+                "ApproverDept": "sa01",
+                "ApproveTime": "2024-02-05 12:04:23",
+                "Signature_Stamp": "",
+                "Stamp": "",
+                "processName": "申請人",
+                "DiagramID": "OASP0002",
+                "Identity": "OAS0002",
+                "IdentityName": "廣播設備使用申請單",
+                "Icon": "fa-check",
+                "IconClass": "bg-success"
+              }
+            ]
+             
+             
+             ]]>
+             </remarks>
+             <response code="200">回傳儲存結果</response>
+             <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetRollbackAccountInfo(System.String,System.String,System.String)">
+            <summary>
+            取得駁回至某個步驟 簽核人的資料
+            </summary>
+            <param name="accountID"></param>
+            <param name="rollbackApprover"></param>
+            <param name="requisitionID"></param>
+            <returns></returns>
+            <remarks>
+            <![CDATA[
+              var rollbackAcct = _bpmService.GetRollbackAccountInfo(User.Identity!.Name, RollbackApproverID, BbViewModel.RequisitionID);
+                   if (rejectRes.flowExec.result.status == "")
+                    {
+                       TempData["success"] = "申請單已駁回至[" + (rollbackAcct != null ? rollbackAcct.approverName : "") + "]";
+                    }
+                    else
+                    {
+                       TempData["error"] = "申請單駁回至[" + (rollbackAcct != null ? rollbackAcct.approverName : "") + "]失敗";
+                     
+                    }
+            
+            
+            ]]>
+            
+            </remarks>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.GetForeseeList(System.String,System.String)">
+            <summary>
+            預見所有可能簽核人，在起單時可以查詢到檢視各關卡簽核人的人員資料
+            本功能只能在起單 填寫申請單時 使用
+            </summary>
+            <param name="accountID">申請人帳號(填單人)</param>
+            <param name="diagramID">流程識別碼</param>
+            <returns></returns>        
+            <remarks>
+            ex: 流程識別碼 = OASP0002
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.ViewNextSigner(System.String,System.String)">
+            <summary>
+            檢視後續簽核人
+            </summary>
+            <param name="requisitionID">申請單序號GUID</param>
+            <param name="accountID">本關卡簽核人帳號</param>
+            <returns></returns>        
+            <remarks>
+            ex: 申請單GUID = cf7384b3-fd8a-474d-8431-50764623e2d2
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.ViewNextSignerBeforeSubmit(System.String,System.String)">
+            <summary>
+            查詢下一步驟簽核人資料 起單階段 還沒送出申請單
+            </summary>        
+            <param name="accountID">填單人帳號</param>
+            <param name="diagramID">流程識別碼</param>
+            <returns></returns>        
+            <remarks>
+            ex: 流程識別碼 = OASP0002
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="M:OASWeb.Controllers.BpmQueryController.ViewSigner(System.String,System.String)">
+            <summary>
+            檢視下一步驟簽核人
+            </summary>
+            <param name="requisitionID">申請單序號GUID</param>
+            <param name="accountID">本關卡簽核人帳號</param>
+            <returns></returns>        
+            <remarks>
+            ex: 申請單GUID = cf7384b3-fd8a-474d-8431-50764623e2d2
+            
+            
+            </remarks>
+            <response code="200">回傳儲存結果</response>
+            <response code="500">系統錯誤</response>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.UserName">
+            <summary>
+            帳號
+            </summary>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.Email">
+            <summary>
+            Email
+            </summary>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.DisplayName">
+            <summary>
+            顯示姓名
+            </summary>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.CreateTime">
+            <summary>
+            建立時間
+            </summary>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.DeptId">
+            <summary>
+            部門代碼
+            </summary>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.DeptName">
+            <summary>
+            部門名稱
+            </summary>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.State">
+            <summary>
+            帳號狀態
+            </summary>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.Title">
+            <summary>
+            職稱
+            </summary>
+        </member>
+        <member name="P:OASWeb.Models.AspNetUser.TitleId">
+            <summary>
+            職稱代碼
+            </summary>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnPostTransferAsync">
+            <summary>
+            代理簽核
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnPostAgreeAsync">
+            <summary>
+            同意簽核
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnPostWithdrawAsync">
+            <summary>
+            撤單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnPostReject2EndAsync">
+            <summary>
+            駁回結束
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnPostReject2PreviousAsync">
+            <summary>
+            駁回到前一個步驟
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnPostApproveSaveDraftAsync">
+            <summary>
+            儲存草稿
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnPostCandidateAsync">
+            <summary>
+            臨時加簽
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnGetForeseeSigners(System.String)">
+            <summary>
+            後續簽核人
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.ApproveModel.OnGetForeseeNextSigners(System.String)">
+            <summary>
+            ForeseeNextSigners
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.EditModel.OnPostSubmitAsync">
+            <summary>
+            送出申請單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.EditModel.OnPostSaveDraftAsync">
+            <summary>
+            儲存草稿
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.OAS200.OAS0002.EditModel.OnPostDeleteDraftAsync">
+            <summary>
+            刪除草稿
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnPostTransferAsync">
+            <summary>
+            代理簽核
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnPostAgreeAsync">
+            <summary>
+            同意簽核
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnPostWithdrawAsync">
+            <summary>
+            撤單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnPostReject2EndAsync">
+            <summary>
+            駁回結束
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnPostReject2PreviousAsync">
+            <summary>
+            駁回到前一個步驟
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnPostApproveSaveDraftAsync">
+            <summary>
+            儲存草稿
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnPostCandidateAsync">
+            <summary>
+            臨時加簽
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnGetForeseeSigners(System.String)">
+            <summary>
+            後續簽核人
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.ApproveModel.OnGetForeseeNextSigners(System.String)">
+            <summary>
+            ForeseeNextSigners
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.EditModel.OnPostSubmitAsync">
+            <summary>
+            送出申請單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.EditModel.OnPostSaveDraftAsync">
+            <summary>
+            儲存草稿
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Pages.S200.S200F010116.EditModel.OnPostDeleteDraftAsync">
+            <summary>
+            刪除草稿
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.BPMService.GetNextApproveInfo(System.String)">
+            <summary>
+            取得下一位簽核人資料，如果沒有下一位表示該申請表還沒進行簽核 可以當成判斷是否還是草稿的狀態
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.BPMService.GetLangMemberInfo(System.String,System.String)">
+            <summary>
+            查詢關卡簽核人資料 姓名 與 部門
+            </summary>
+            <param name="accountID">簽核人帳號</param>
+            <param name="deptID">簽核人部門代碼</param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.BPMService.GetOrgList(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="accountID"></param>
+            <param name="ownerID"></param>
+            <param name="searchStr"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.BPMService.GetProcessDataList(System.String,System.Int32,System.Int32)">
+            <summary>
+            取得處理中申請單資料
+            </summary>
+            <param name="accountID"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.BPMService.Withdraw(System.String,System.String,System.String)">
+            <summary>
+            表單撤回
+            </summary>
+            <param name="accountID"></param>
+            <param name="requisitionID"></param>      
+            <param name="remark"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.BPMService.GetFromServer(System.String,System.String)">
+            <summary>
+            用Get 方法取得資料
+            </summary>
+            <param name="requestBody"></param>
+            <param name="targetUrl"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.BPMService.GetCandidateListMaxCounter">
+            <summary>
+            取得加簽資料表最新的序號
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetApplicantList(System.String)">
+            <summary>
+            查詢可領用表單
+            </summary>
+            <param name="accountID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetNextApproveList(System.String,System.Int32,System.Int32)">
+            <summary>
+             查詢待簽核申請單資料
+            </summary>
+            <param name="accountID"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetUIData(System.String)">
+            <summary>
+            取得表單所有 UI 元素
+            </summary>
+            <param name="uniqueID">表單唯一識別碼</param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetUIBpmProfle(System.String)">
+            <summary>
+            取得表單設定基本資料
+            </summary>
+            <param name="identify">表單識別碼</param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.SaveDraft(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            儲存申請單為草稿
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.FlowStart(OASWeb.ApiModels.FlowStart.FlowStartReq)">
+            <summary>
+            送出申請單 起單作業
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.ApplicantStart(System.String,System.String,System.String,System.String)">
+            <summary>
+            送出申請單 起單作業
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetApplicantStartRenderdataBpmInfo(System.String,System.String,System.String)">
+            <summary>
+            取得申請單起單與編輯草稿時的 UIRenderData
+            </summary>
+            <param name="accountID"></param>
+            <param name="requisitionID"></param>
+            <param name="identify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetGuidData(System.String,System.String)">
+            <summary>
+            取得表單的 Guid 資料
+            </summary>
+            <param name="identify"></param>
+            <param name="accountID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetBpmInfo(System.String)">
+            <summary>
+            取得申請單設定資料
+            </summary>
+            <param name="identify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetBpmDiagramInfo(System.String)">
+            <summary>
+            取得申請單流程圖資料
+            </summary>
+            <param name="identify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetBpmRedirectUrl(System.String)">
+            <summary>
+            取得申請單 導回子系統表單畫面 URL
+            </summary>
+            <param name="folderGuid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetBpmFormUISchemaData(System.String)">
+            <summary>
+            取得表單UI欄位Schema 屬性定義
+            </summary>
+            <param name="uniqueID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.ViewNextSigner(System.String,System.String)">
+            <summary>
+            檢視申請單下一步驟簽核人資料
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="accountID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.ViewSigner(System.String,System.String)">
+            <summary>
+            檢視申請單後續簽核人資料
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="accountID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.Foresee(System.String,System.String)">
+            <summary>
+            檢視所有可能簽核人資料
+            </summary>
+            <param name="accountID">申請人帳號</param>
+            <param name="diagramID">流程識別碼</param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.LoadUIData(System.String,System.String,System.String)">
+            <summary>
+            讀取表單詳細資料
+            </summary>
+            <param name="accountID"></param>
+            <param name="requisitionID"></param>
+            <param name="identify" ></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetContentProcess(System.String)">
+            <summary>
+            取得表單目前進行流程關卡在誰身上的資料  如果沒有資料表示 現在的狀態還在草稿階段
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetMemberInfo(System.String)">
+            <summary>
+            取得使用者帳號基本資料
+            </summary>
+            <param name="accountID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetRequisitionInfo(System.String)">
+            <summary>
+            取得申請單基本資料，起單之後才會在這裡查到申請單的狀態
+            </summary>        
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetViewRequisitionInfo(System.String)">
+            <summary>
+             對應 [F7Tep_View_Requisition] 資料
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetFormMasterData(System.String,System.String)">
+            <summary>
+            取得表單申請人資料
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="identify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetDiagramData(System.String,System.String,System.String)">
+            <summary>
+            取得表單流程相關資訊
+            </summary>
+            <param name="accountID"></param>
+            <param name="applicantDeptID"></param>
+            <param name="identify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.RemoveDraft(System.String,System.Int32)">
+             <summary>
+            移除草稿
+             </summary>
+             <param name="accountID"></param>
+             <param name="uniqueID"></param>
+             <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.FlowApproveSimple(OASWeb.ApiModels.Flow.ApproveSimpleReq)">
+            <summary>
+            簡易簽核
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.FlowApproveAgreeSimple(System.String,System.String,System.String,System.String)">
+            <summary>
+            簡易簽核-同意
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.FlowApproveReject2EndSimple(OASWeb.ApiModels.Flow.ApproveSimpleReq)">
+            <summary>
+            簡易簽核-駁回至結束
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetClosedListForm(OASWeb.ApiModels.CloseList.ClosedFormReq)">
+            <summary>
+            查詢已完 結案表單
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetClosedFormList(OASWeb.ApiModels.CloseList.ClosedFormReq)">
+            <summary>
+            查詢已完 結案表單(包含HR系統的)
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.Withdraw(System.String,System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="accountID">簽核人帳號</param>        
+            <param name="requisitionID">申請單ID</param>
+            <param name="remark">撤單說明</param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.FlowApprove(OASWeb.ApiModels.Flow.ApproveReq)">
+            <summary>
+            流程關卡簽核
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.FlowApproveTransfer(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            流程關卡-指派代理簽核
+            </summary>
+            <param name="accountID"></param>
+            <param name="transferAccountID"></param>
+            <param name="requisitionID"></param>
+            <param name="comments"></param>
+            <param name="renderData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.FlowReject2Previous(System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            流程關卡簽核-駁回至指定步驟
+            </summary>
+            <param name="req"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.FlowReject2End(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            流程關卡簽核-駁回結束
+            </summary>
+            <param name="accountID"></param>
+            <param name="requisitionID"></param>
+            <param name="identify"></param>
+            <param name="comment"></param>
+            <param name="renderData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetFlowApproveRenderdataBpmInfo(System.String,System.String,System.String)">
+            <summary>
+            送出簽核時，產生 UI 欄位資料 RendernData 要用到的 bpm 物件內容
+            </summary>
+            <param name="accountID"></param>
+            <param name="requisitionID"></param>
+            <param name="identify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetProcessList(System.String)">
+            <summary>
+            取得表單流程步驟資料
+            </summary>
+            <param name="identify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetBpmSignedHistory(System.String)">
+            <summary>
+            查詢簽核歷程記錄
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetOrgList(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            取得組織員工資料
+            </summary>
+            <param name="accountID"></param>
+            <param name="ownerID"></param>
+            <param name="searchStr"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetDraftInfo(System.String)">
+            <summary>
+            取得草稿資料
+            </summary>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetRolebackOrgList(System.String,System.String)">
+            <summary>
+            取得駁回到指定步驟人員名單
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="accountID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.AssignCandidate(System.String,System.String,System.String)">
+            <summary>
+             臨時加簽-向後加簽
+            </summary>
+            <param name="accountID"></param>
+            <param name="candidateApproverID"></param>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetBaseInfo">
+            <summary>
+            取得BPM 系統資訊
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetRollbackAccountInfo(System.String,System.String,System.String)">
+            <summary>
+            取得駁回至某個步驟 簽核人的資料
+            </summary>
+            <param name="accountID"></param>
+            <param name="rollbackApprover"></param>
+            <param name="requisitionID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetTransferAgentList(System.String,System.String,System.String)">
+            <summary>
+            取得代理簽核人員名單
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="accountID"></param>
+            <param name="searchStr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetCandidateAgentList(System.String,System.String,System.String)">
+            <summary>
+            取得加簽人員名單
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="accountID"></param>
+            <param name="searchStr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetRollbackAgentList(System.String,System.String)">
+            <summary>
+            取得駁回到可簽核人員名單
+            </summary>
+            <param name="requisitionID"></param>
+            <param name="accountID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetBpmIdentify(System.String,System.String)">
+            <summary>
+            查詢BPM表單識別資料
+            </summary>
+            <param name="folderGuid"></param>
+            <param name="accountID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetApplicantDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查詢可領用申請單
+            </summary>
+            <param name="accountID">使用者帳號</param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetNextApproveDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查詢待簽核申請單
+            </summary>
+            <param name="accountID">使用者帳號</param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetDraftDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查詢草稿申請單
+            </summary>
+            <param name="accountID">使用者帳號</param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetApprovedDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查詢已簽核申請單
+            </summary>
+            <param name="accountID">使用者帳號</param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetProcessDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查詢處理中申請單
+            </summary>
+            <param name="accountID">使用者帳號</param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetClosedDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查詢已完結申請單
+            </summary>
+            <param name="accountID">使用者帳號</param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetRejectDataList(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            查詢已駁回申請單
+            </summary>
+            <param name="accountID"></param>
+            <param name="systemType"></param>
+            <param name="page"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:OASWeb.Services.IBPMService.GetHostIPAddress">
+            <summary>
+            取得本機伺服器IP
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.fileCounts">
+            <summary>
+            附件數量
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.priority">
+            <summary>
+            優先權
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.requisitionID">
+            <summary>
+            申請單唯一編號
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.applicantDeptName">
+            <summary>
+            申請人部門名稱
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.applicantName">
+            <summary>
+            申請人姓名
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.signedProcessName">
+            <summary>
+            目前簽核關卡名稱
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.arrivalTime">
+            <summary>
+            申請單送達時間
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.resultPrompt">
+            <summary>
+            簽核結果
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.approveTime">
+            <summary>
+            審核時間
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.formSubject">
+            <summary>
+            申請單主旨
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.systemType">
+            <summary>
+            系統代碼
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.redirectURL">
+            <summary>
+            系統申請單導頁 URL
+            </summary>
+        </member>
+        <member name="T:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.CurrentStatus">
+            <summary>
+            簽核關卡資訊
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.CurrentStatus.requisitionID">
+            <summary>
+            申請單唯一編號 同上層
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.CurrentStatus.status">
+            <summary>
+            簽核狀態代碼
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.CurrentStatus.processID">
+            <summary>
+            流程關卡代碼
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.CurrentStatus.processName">
+            <summary>
+            流程關卡名稱
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.CurrentStatus.approverName">
+            <summary>
+            簽核人姓名
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ApproveList.ApproveDataViewModel.CurrentStatus.diagramID">
+            <summary>
+            表單流程識別碼
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ClosedFormViewModel.systemType">
+            <summary>
+            系統代碼
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.ClosedFormViewModel.redirectURL">
+            <summary>
+            系統申請單導頁 URL
+            </summary>
+        </member>
+        <member name="T:OASWeb.ViewModels.ProcessDataViewModel">
+            <summary>
+            進行中表單資料
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.diagramID">
+            <summary>
+            流程識別碼
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.diagramName">
+            <summary>
+            流程名稱
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.rowNumber">
+            <summary>
+             資料列號
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.requisitionID">
+            <summary>
+            申請單唯一ID
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.applicantDateTime">
+            <summary>
+            申請單送件時間
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.applicantDeptName">
+            <summary>
+            申請人部門名稱
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.applicantName">
+            <summary>
+            申請人姓名
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.fillerName">
+            <summary>
+            填單人
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.systemType">
+            <summary>
+            系統別
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.redirectURL">
+            <summary>
+            導頁到原表單URL
+            </summary>
+        </member>
+        <member name="P:OASWeb.ViewModels.Reject.RejectViewModel.identify">
+            <summary>
+            表單識別碼
+            </summary>
+        </member>
+    </members>
+</doc>

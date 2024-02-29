@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- fontawsome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./home-green.css" />
+  <script src="./nav.js"></script>
+  <title>桃機</title>
+</head>
+
+<body class="pageA-active">
+  <!-- 上方header -->
+  <!-- 桌機header -->
+  <header class="desktop">
+    <div class="navigation">
+      <a class="home">
+        <i class="fa fa-lg fa-fw fa-home ml-2"></i>
+      </a>
+      <ul class="breadcrumb">
+        <li>
+          <a href="#">
+            <i class="fa fa-lg fa-fw fa-home ml-2"></i>
+          </a>
+        </li>
+        <li><a href="#">快速功能清單</a></li>
+        <li><a href="#">快速功能清單</a></li>
+        <li><a href="#">快速功能清單</a></li>
+      </ul>
+    </div>
+    <div class="operation">
+      <div class="countdown">
+        <div class="alarm">
+          <img src="./img/Main_Menu_Icon.png" alt="鬧鐘icon" />
+        </div>
+        <div class="txt">
+          <span>登出倒數：</span>
+          <span>20分0秒</span>
+        </div>
+      </div>
+      <div class="date">
+        <span>2023年10月26日 週三 PM 10:59</span>
+      </div>
+      <div class="buttons">
+        <button type="button" class="setting">
+          <i class="fa fa-lg fa-fw fa-cog"></i>
+          <div class="version">
+            <p>
+              <span class="title">程式代號：</span>
+              <span class="value">D000-F-01-05-02-06</span>
+            </p>
+            <p>
+              <span class="title">系統版別：</span>
+              <span class="value">v0.0.6</span>
+            </p>
+            <p>
+              <span class="title">版本日期：</span>
+              <span class="value">2023-08-30</span>
+            </p>
+          </div>
+        </button>
+        <button type="button" class="info">
+          <i class="fa fa-lg fa-fw fa-question-circle"></i>
+        </button>
+        <button type="button" class="logout">
+          <i class="fa fa-sign-out"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- 手機header -->
+  <header class="cellphone">
+    <div class="function">
+      <button type="button" class="info">
+        <i class="fa fa-lg fa-fw fa-question-circle"></i>
+      </button>
+    </div>
+    <h1 class="title">人力資源管理系統</h1>
+    <div class="nav-bar" onclick="openCellphoneNav()">
+      <button type="button">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+  <!-- 下方區域 -->
+  <div class="container-main">
+    <!-- 左側選單列表 -->
+    <nav class="desktop">
+      <ul class="nav-list">
+        <li>
+          <div class="nav-first">
+            <div class="user">
+              <img src="./img/Head_Icon.png" alt="使用者大頭貼" />
+            </div>
+            <div class="txt">
+              <div class="office">使用者單位名稱</div>
+              <div class="team">系統管理者</div>
+              <div class="last-login">最後登入IP：192.168.91.35</p>
+              </div>
+            </div>
+        </li>
+        <li id="nav-list-1">
+          <div class="nav-first" onclick="navClick('nav-list-1')">
+            <i class="fa fa-lg fa-fw fa-home"></i>
+            <div class="txt">首頁</div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="nav-second">
+            <ul class="nav-second-list">
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-person"></i>
+                  <div class="txt">首頁任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-file"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-check"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li id="nav-list-2">
+          <div class="nav-first" onclick="navClick('nav-list-2')">
+            <i class="fa fa-bullhorn fa-fw fa-lg"></i>
+            <div class="txt">系統公告</div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="nav-second">
+            <ul class="nav-second-list">
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-person"></i>
+                  <div class="txt">系統公告</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-file"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-check"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+			  <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-person"></i>
+                  <div class="txt">系統公告</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-file"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-check"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+			  <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-person"></i>
+                  <div class="txt">系統公告</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-file"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-check"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+			  <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-person"></i>
+                  <div class="txt">系統公告</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-file"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-check"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li id="nav-list-3">
+          <div class="nav-first" onclick="navClick('nav-list-3')">
+            <i class="fa fa-lg fa-fw fa-cog"></i>
+            <div class="txt">系統管理</div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="nav-second">
+            <ul class="nav-second-list">
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-person"></i>
+                  <div class="txt">系統管理</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-address-card"></i>
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-file"></i>
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <i class="fa-solid fa-user"></i>
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <div class="logo">
+        <img src="./img/Main_Menu_Logo.png" alt="桃機logo" />
+      </div>
+    </nav>
+    <!-- 中間主要區域 -->
+    <main>
+      <!-- 手機用breadcrumb -->
+      <ul class="breadcrumb cellphone">
+        <li><a href="#">人員任用</a></li>
+        <li><a href="#">查詢員工基本資料</a></li>
+        <li>
+          <a href="#" class="active pageA">資料查詢</a>
+          <a href="#" class="active pageB">員工資料</a>
+        </li>
+      </ul>
+      <!-- 共用banner,其他區域 -->
+      <div class="banner">
+        <img src="./img/banner_Icon.png" alt="banner" />
+      </div>
+      <div class="another-area">
+        <h2 class="pageA">
+          <span>資料查詢</span>
+          <i class="fa-regular fa-bookmark"></i>
+        </h2>
+        <h2 class="pageB">
+          <span>員工資料</span>
+          <i class="fa-regular fa-bookmark"></i>
+          </h2>
+        <div class="wrapper pageA">
+          <div class="input-group">
+            <label for="">姓名：</label>
+            <input type="text">
+          </div>
+          <div class="input-group">
+            <label for="">單位名稱：</label>
+            <input type="text">
+          </div>
+          <div class="input-group">
+            <label for="">狀態：</label>
+            <input type="text">
+          </div>
+          <div class="input-group">
+            <label for="">職等：</label>
+            <input type="text">
+          </div>
+          <div class="input-group">
+            <label for="">職級：</label>
+            <input type="text">
+          </div>
+        </div>
+        <div class="wrapper pageB">
+          <div class="person">
+            <div class="item">
+              <label for="">員工編號：</label>
+              <div class="value">ABC12345678</div>
+            </div>
+            <div class="item">
+              <label for="">員工姓名：</label>
+              <div class="value">達斯吉姆嵐．嵐琥．亞諾</div>
+            </div>
+            <div class="item">
+              <label for="">狀態：</label>
+              <div class="value">離職</div>
+            </div>
+            <div class="item">
+              <label for="">職級：</label>
+              <div class="value">13職等</div>
+            </div>
+            <div class="item">
+              <label for="">辦公室電話：</label>
+              <div class="value">02-12345678 ＃ 2023</div>
+            </div>
+            <div class="item">
+              <label for="">電郵信箱：</label>
+              <div class="value">X12345678@gmail.com</div>
+            </div>
+          </div>
+          <div class="person">
+            <div class="item">
+              <label for="">員工編號：</label>
+              <div class="value">ABC12345678</div>
+            </div>
+            <div class="item">
+              <label for="">員工姓名：</label>
+              <div class="value">達斯吉姆嵐．嵐琥．亞諾</div>
+            </div>
+            <div class="item">
+              <label for="">狀態：</label>
+              <div class="value">離職</div>
+            </div>
+            <div class="item">
+              <label for="">職級：</label>
+              <div class="value">13職等</div>
+            </div>
+            <div class="item">
+              <label for="">辦公室電話：</label>
+              <div class="value">02-12345678 ＃ 2023</div>
+            </div>
+            <div class="item">
+              <label for="">電郵信箱：</label>
+              <div class="value">X12345678@gmail.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="buttons pageA">
+          <button type="button" class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>查詢</span>
+          </button>
+          <button type="button" class="clear">
+            <i class="fa-solid fa-eraser"></i>
+            <span>清除</span>
+          </button>
+          <button type="button" class="add">
+            <i class="fa-solid fa-plus"></i>
+            <span>新增</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- 手機nav -->
+  <nav class="cellphone">
+    <div class="wrapper">
+      <!-- 上方標題 -->
+      <div class="top">
+        <div class="title">人力資源管理系統</div>
+        <div class="close" onclick="closeCellphoneNav()">
+          <i class="fa-solid fa-x"></i>
+        </div>
+      </div>
+      <!-- 日期 -->
+      <div class="date">
+        <span>2023年10月26日 週三 PM 10:59</span>
+      </div>
+      <!-- nav -->
+      <ul class="nav-list" id="nav-cellphone">
+        <li id="nav-list-cellphone-1">
+          <div class="nav-first" onclick="navCellphoneClick('nav-list-cellphone-1')">
+            <i class="fa fa-lg fa-fw fa-home"></i>
+            <div class="txt">首頁</div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="nav-second">
+            <ul class="nav-second-list">
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">首頁任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li id="nav-list-cellphone-2">
+          <div class="nav-first" onclick="navCellphoneClick('nav-list-cellphone-2')">
+            <i class="fa fa-bullhorn fa-fw fa-lg"></i>
+            <div class="txt">系統公告</div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="nav-second">
+            <ul class="nav-second-list">
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">系統公告</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li id="nav-list-cellphone-3">
+          <div class="nav-first" onclick="navCellphoneClick('nav-list-cellphone-3')">
+            <i class="fa fa-lg fa-fw fa-cog"></i>
+            <div class="txt">系統管理</div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="nav-second">
+            <ul class="nav-second-list">
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">系統管理</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">基本資料</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">勞保投保</div>
+                </a>
+              </li>
+              <li>
+                <a href="#" onclick="changePage()">
+                  <div class="txt">人員任用</div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <!-- 登出 -->
+      <div class="logout">
+        <button type="button">
+          <i class="fa fa-sign-out"></i>
+          <span>登出</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <!-- 手機footer -->
+  <footer class="cellphone">
+    <div class="logo">
+      <img src="./img/Main_Menu_Logo_footer.png" alt="桃機logo" />
+    </div>
+    <div class="version">
+      <p>
+        <span class="title">程式代號：</span>
+        <span class="value">D000-F-01-05-02-06</span>
+      </p>
+      <p>
+        <span class="title">系統版別：</span>
+        <span class="value">v0.0.6</span>
+      </p>
+      <p>
+        <span class="title">版本日期：</span>
+        <span class="value">2023-08-30</span>
+      </p>
+    </div>
+  </footer>
+  <!-- 遮罩 -->
+  <div class="container-cover"></div>
+</body>
+
+</html>

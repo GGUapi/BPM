@@ -1,0 +1,108 @@
+﻿@page
+@model  SyscomBPM.Pages.OAS200.OAS0002.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].FormID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].Applicant)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].ApplicantName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].ApplicantDept)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].ApplicantDeptName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].ApplicantDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].Languages)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].BroadCastAreas)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].BroadCastStartDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].BroadCastEndDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].BroadCastFrequency)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].PlayTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BbViewModel[0].BroadCastContent)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.BbViewModel) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FormID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Applicant)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApplicantName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApplicantDept)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApplicantDeptName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApplicantDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Languages)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BroadCastAreas)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BroadCastStartDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BroadCastEndDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BroadCastFrequency)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BroadCastContent)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.RequisitionID">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.RequisitionID">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.RequisitionID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

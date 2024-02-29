@@ -1,0 +1,227 @@
+﻿@page
+@model  SyscomBPM.Pages.Form.IndexModel
+
+@{
+    ViewData["Title"] = "可領用申請單";
+}
+<!-- 手機用breadcrumb -->
+<ul class="breadcrumb cellphone">
+    <li><a href="#">辦公室行政支援作業</a></li>
+    <li><a href="#">@ViewData["Title"]</a></li>
+    <li>
+        <a href="#" class="active page-list">資料查詢</a>
+        <a href="#" class="active pageB">@ViewData["Title"]</a>
+    </li>
+</ul>
+
+<!-- 共用banner,其他區域 -->
+<div class="banner">
+</div>
+<div class="another-area page-addbox-flex">
+
+    <h2 class="page-list">
+        <div class="page-titlebox">
+            <span class="page-title">@ViewData["Title"]</span>
+            <img class="vector" src="~/images/vector-150-1.svg">
+        </div>
+
+        <button type="button" class="btn-style btn-style-green tag">
+            <img class="img" src="~/images/button-icon24-5.svg">
+            <span>設為捷徑</span>
+        </button>
+    </h2>
+
+    <!--搜尋列表-->
+    <div class="wrapper page-list">
+
+        <div class="input-groupbox">
+            <div class="input-group">
+                <span>單位名稱</span>
+                <select class="select-style ">
+                    <option>請選擇</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <span>姓名</span>
+                <select class="select-style">
+                    <option>請選擇</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <span>狀態</span>
+                <select class="select-style">
+                    <option>請選擇</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <span>英文名</span>
+                <input type="text" class="input-item">
+            </div>
+            <div class="input-group">
+                <span>姓名</span>
+                <select class="select-style">
+                    <option>請選擇</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <span>狀態</span>
+                <select class="select-style">
+                    <option>請選擇</option>
+                </select>
+            </div>
+
+        </div>
+        <!--分隔線-->
+        <div class="line">
+        </div>
+        <!--分隔線-->
+    </div>
+    <!--按鈕-->
+    <div class="buttons main-btnbox">
+        <div class="group">
+           @*  <button type="button" class="btn-style btn-c-red">
+                <img class="img" src="~/images/icon_del.svg">
+                <span>刪除</span>
+            </button> *@
+            <button type="button" class="btn-style btn-c-red">
+                <img class="img" src="~/images/main-menu-icon-16.svg">
+                <span>清除</span>
+            </button>
+            <button type="button" class="btn-style btn-c-gray">
+                <img class="img" src="~/images/main-menu-icon-15.svg">
+                <span>查詢</span>
+            </button>
+        </div>
+     @*    <button type="button" class="btn-p-w btn-style btn-c-blue ">
+            <img class="img" src="~/images/union-1.svg">
+            <span>新增</span>
+        </button> *@
+    </div>
+    <!--按 鈕-->
+    <!--TABLE列表-->
+    <div class="table-group">
+        <div class="table-groupbox">
+            <div class="overflowbox">
+                <!--讓橫向卷軸有效果的div-->
+                <div class="table-ul-group">
+                    <!--搜尋層-->                 
+                    <ul class="filter-btnbox">
+                        
+                        <li style="width: 10%">
+                            <div class="table-filter-icon check-box" style="width: 100%">
+                                    <input type="checkbox" name="" id="">
+                                </div>
+                        </li>
+                        <li style="width: 20%">
+                            <button class="filter-btn-on table-filter-icon">
+                                <span class="text-wrapper">系統名稱</span>
+                                <img class="filter-img" src="~/images/property-1-filter.svg">
+                                <img class="filter-img-hover" src="~/images/property-1-sort-a.svg">
+                            </button>
+                        </li>
+                        <li style="width: 40%">
+                            <button class="table-filter-icon">
+                                <span class="text-wrapper">申請單名稱		</span>
+                                <img class="filter-img" src="~/images/property-1-filter.svg">
+                                <img class="filter-img-hover" src="~/images/property-1-sort-a.svg">
+                            </button>
+                        </li>
+                        <li style="width: 30%">
+                            <button class="table-filter-icon">
+                                <span class="text-wrapper">功能</span>
+                                <img class="filter-img" src="~/images/property-1-filter.svg">
+                                <img class="filter-img-hover" src="~/images/property-1-sort-a.svg">
+                            </button>
+                        </li>
+                    </ul>
+                    <!--搜尋層end-->
+                    <!--table層-->
+                    <ul class="tablebox">
+                        <li class="mobile-titlebox">
+                            <!--手機板顯示-->
+                            <div class="text">
+                                @ViewData["Title"]
+                            </div>
+                            <div class="searchbox input-style">
+                                <img src="~/images/icon_searchbox.svg" alt="">
+                                <input type="text" class="" placeholder="請輸入">
+                            </div>
+                        </li>
+                        @foreach (var item in Model.FormViewModels)
+                        {
+                            <li class="tablebox-li" style="width: 100%;">
+                                <ul>
+                                    <li style="width:10%;">
+                                        <div class="check-box">
+                                            <input type="checkbox" name="" id="">
+                                        </div>
+                                    </li>
+                                    <li style="width:20%;">
+                                        <b class="mobile-content">  @Html.DisplayNameFor(model => model.FormViewModels[0].FolderName)</b>
+                                        @Html.DisplayFor(modelItem => item.FolderName)
+                                    </li>
+                                    <li style="width:40%;">
+                                        <b class="mobile-content">   
+                                            @Html.DisplayNameFor(model => model.FormViewModels[0].DisplayName)</b>
+                                        @Html.DisplayFor(modelItem => item.DisplayName) (@Html.DisplayFor(modelItem => item.Identify))
+                                    </li>
+                                    <li style="width:30%;">
+                                        <b class="mobile-content">功能</b>
+                                        @{
+                                            var createForm = "/" + item.FolderGuid + "/" + item.Identify + "/Create";
+                                        }
+                                        <a asp-page="@createForm" asp-route-identify="@item.Identify">填寫申請單</a> 
+                                        @* <a asp-page="./Details" asp-route-id="@item.Identify">取得表單 UI 所有元件</a> | *@
+                                    </li>
+
+                                </ul>
+                            </li>
+                        }
+
+                    </ul>
+                    <!--table層end-->
+                </div>
+            </div>
+        </div>
+
+        <!--頁碼層-->
+        <div class="list-page-control">
+            <div class="frame-text">
+                <div class="element-wrapper">
+                    <p class="element">
+                        <span class="span">顯示 </span>
+                        <b>1 </b>
+                        <span class="span">至 </span>
+                        <b>50</b>
+                        <span class="span"> 筆，共 </span>
+                        <b>5 </b>
+                        <span class="span">筆資料</span>
+                    </p>
+                </div>
+                <div class="frame-number">
+                    <button>
+                        <img class="number-img" src="~/images/main-menu-icon-30.svg">
+                    </button>
+                    <button>
+                        <img class="number-img" src="~/images/main-menu-icon-29.svg">
+                    </button>
+                    <div class="number-text">1</div>
+                    <button><img class="number-img" src="~/images/main-menu-icon-11.svg"></button>
+                    <button>
+                        <img class="number-img" src="~/images/main-menu-icon-10.svg">
+                    </button>
+                </div>
+                <div class="page-control">
+                    <select class="select-style text-wrapper-select">
+                        <option>
+                            10
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+        <!--頁碼層-->
+    </div>
+    <!--TABLE列表-->
+</div>

@@ -1,0 +1,94 @@
+﻿@page
+@model SyscomBPM.Pages.Form.FileModel
+@{
+    ViewData["Title"] = "檔案上傳與下載測試頁面";
+}
+<!-- 手機用breadcrumb -->
+<ul class="breadcrumb cellphone">
+    <li><a href="#">辦公室行政支援作業</a></li>
+    <li><a href="#">@ViewData["Title"]</a></li>
+    <li>
+        <a href="#" class="active page-list">辦公室行政支援作業</a>
+        <a href="#" class="active pageB">@ViewData["Title"]</a>
+    </li>
+</ul>
+
+<!-- 共用banner,其他區域 -->
+<div class="banner">
+</div>
+<div class="another-area page-addbox-flex">
+    <!--標題-->
+    <h2 class="page-list page-add-title">
+        <div class="page-titlebox">
+            <span class="page-title">@ViewData["Title"]</span>
+            <div class="line"></div>
+        </div>
+    </h2>
+    <form method="post" enctype="multipart/form-data">
+        <div class="wrapper page-content">
+            <div class="group-content">
+                <div class="group-content-box">
+                    <h2 class="page-list page-add-title">
+                        <div class="page-titlebox">
+                            @*   <span class="page-title">@ViewData["Title"]</span> *@
+                            <div class="line"></div>
+                        </div>
+                    </h2>
+
+                    <div class="inputbox-group">
+                        <ul>
+
+                            <li class="inputbox-textarea">
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    選擇上傳的檔案
+                                </div>
+                                <input type="file" id="file" class="input-size-1 input-gray input-style" multiple name="UploadedFiles" />
+                            </li>
+                            <li class="inputbox-textarea">
+                                @if (Model.ModelState.ErrorCount > 0)
+                                {
+                                    <div style="color: red;">
+                                        <p>Please correct the following errors:</p>
+                                        <ul>
+                                            @foreach (var error in Model.ModelState.Values.SelectMany(v => v.Errors))
+                                            {
+                                                <li>@error.ErrorMessage</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                }
+                                @if (TempData["DownloadLink"] != null && ((IList<string>)TempData["DownloadLink"]).Count > 0)
+                                {
+                                    <div class="title-size-1 input-style input-title-blue ">
+                                        下載連結
+                                    </div>
+                                    IList<string> fileLinks = (IList<string>)TempData["DownloadLink"];
+                                    foreach (var f in fileLinks)
+                                    {
+                                        <div class="input-style">
+                                            <p><a href="@f">下載檔案路徑 >>>  @f </a></p>
+                                            <br />
+                                        </div>
+                                    }
+                                }
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="page-add-btnbox  ">
+            <div class="line"></div>
+            <div class="group">
+                <button type="submit" id="btnAgree" class="btn-style btn-c-green btn-p-w">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>上傳</span>
+                </button>
+            </div>
+        </div>
+    </form>
+
+
+
+</div>

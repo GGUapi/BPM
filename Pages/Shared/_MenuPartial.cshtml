@@ -1,0 +1,325 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using SyscomBPM.Models
+@using OASWeb.Services
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@inject IBPMService _bpmService
+@{
+}
+<nav class="desktop">
+    <ul class="nav-list">
+        <li>
+            <div class="nav-first">
+                <div class="user">
+                    <img src="~/img/Head_Icon.png" alt="使用者大頭貼" />
+                </div>
+                <div class="txt">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        var memberInfo = _bpmService.GetMemberInfo(User.Identity!.Name);
+                        if (memberInfo != null)
+                        {
+                            <div class="office">@(memberInfo.job.deptName)</div>
+                            <div class="team">@(memberInfo.accountName)(@memberInfo.accountID)</div>
+                        }
+                        else{
+                            <div class="office"></div>
+                            <div class="team"></div>
+                            
+                        }
+                    }
+                    else
+                    {
+                        <div class="office"></div>
+                        <div class="team"></div>
+                    }
+                    <div class="last-login">
+                        最後登入IP：192.168.91.35</p>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li id="nav-list-1">
+            <div class="nav-first" onclick="navClick('nav-list-1')">
+                <i class="fa fa-lg fa-fw fa-home"></i>
+                <div class="txt">首頁</div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="nav-second">
+                <ul class="nav-second-list">
+                    <li>
+                        <a asp-area="" asp-page="/Index" onclick="changePage()">
+                            <i class="fa-solid fa-person"></i>
+                            <div class="txt">首頁</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-page="/NextApprove/Index" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">待簽核申請單</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-page="/Approved/Index" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">已簽核申請單</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-page="/Reject/Index" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">已駁回申請單</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-page="/Process/Index" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">處理中申請單</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-page="/Closed/Index" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">已完結申請單</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-page="/Draft/Index" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">申請單草稿</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-page="/Form/Index" onclick="changePage()">
+                            <i class="fa-solid fa-file"></i>
+                            <div class="txt">可領用申請單</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="" asp-page="/Form/File" onclick="changePage()">
+                            <i class="fa-solid fa-file"></i>
+                            <div class="txt">檔案上下傳測試</div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li id="nav-list-2">
+            <div class="nav-first" onclick="navClick('nav-list-2')">
+                <i class="fa fa-bullhorn fa-fw fa-lg"></i>
+                <div class="txt">系統公告</div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="nav-second">
+                <ul class="nav-second-list">
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-person"></i>
+                            <div class="txt">系統公告</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-file"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-check"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-person"></i>
+                            <div class="txt">系統公告</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-file"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-check"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-person"></i>
+                            <div class="txt">系統公告</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-file"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-check"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-person"></i>
+                            <div class="txt">系統公告</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-file"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-check"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li id="nav-list-3">
+            <div class="nav-first" onclick="navClick('nav-list-3')">
+                <i class="fa fa-lg fa-fw fa-cog"></i>
+                <div class="txt">系統管理</div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="nav-second">
+                <ul class="nav-second-list">
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-person"></i>
+                            <div class="txt">系統管理</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-address-card"></i>
+                            <div class="txt">基本資料</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-file"></i>
+                            <div class="txt">勞保投保</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="changePage()">
+                            <i class="fa-solid fa-user"></i>
+                            <div class="txt">人員任用</div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    </ul>
+    <div class="logo">
+        <img src="~/img/Main_Menu_Logo.png" alt="桃機logo" />
+    </div>
+</nav>

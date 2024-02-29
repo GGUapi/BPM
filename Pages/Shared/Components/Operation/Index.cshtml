@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<div class="operation">
+    <div class="countdown">
+        <div class="alarm">
+            <img src="~/img/Main_Menu_Icon.png" alt="鬧鐘icon" />
+        </div>
+        <div class="txt">
+            <span>登出倒數：</span>
+            <span>20分0秒</span>
+        </div>
+    </div>
+    <div class="date">
+        <span>2023年10月26日 週三 PM 10:59</span>
+    </div>
+    <div class="buttons">
+        <button type="button" class="setting">
+            <i class="fa fa-lg fa-fw fa-cog"></i>
+            <div class="version">
+                <p>
+                    <span class="title">程式代號：</span>
+                    <span class="value">D000-F-01-05-02-06</span>
+                </p>
+                <p>
+                    <span class="title">系統版別：</span>
+                    <span class="value">v0.0.6</span>
+                </p>
+                <p>
+                    <span class="title">版本日期：</span>
+                    <span class="value">2023-08-30</span>
+                </p>
+            </div>
+        </button>
+        <button type="button" class="info">
+            <i class="fa fa-lg fa-fw fa-question-circle"></i>
+        </button>
+        @if (SignInManager.IsSignedIn(User))
+        {         
+            <!-- 登出 -->
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                <div class="logout">
+                    <button type="submit">
+                        <i class="fa fa-sign-out"></i>
+                    </button>
+                </div>
+            </form>
+
+
+        }
+        else
+        {
+            <div class="logout">
+                <a  asp-area="Identity" asp-page="/Account/Register">   <i class="fa fa-sign-up"></i></a>
+            </div>
+            <div class="logout">
+                <a asp-area="Identity" asp-page="/Account/Login">   <i class="fa fa-sign-in"></i></a>
+            </div>
+        }
+    </div>
+</div>
