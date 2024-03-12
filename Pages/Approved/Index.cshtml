@@ -212,7 +212,7 @@
                                             // if (string.IsNullOrEmpty(item.redirectURL))
                                             // {
                                             <b class="mobile-content">導回子系統連結</b>
-                                            <a asp-page="@(pathUrl)/Details" asp-route-returnURL="@pathAndQuery" asp-route-id="@item.requisitionID">@(Html.DisplayFor(modelItem => item.serialID)) <br/> @Html.DisplayFor(modelItem => item.diagramName) @(Html.DisplayFor(modelItem => item.diagramID))</a>
+                                            <a asp-page="@(pathUrl)/Detail" asp-route-returnURL="@pathAndQuery" asp-route-id="@item.requisitionID">@(Html.DisplayFor(modelItem => item.serialID)) <br/> @Html.DisplayFor(modelItem => item.diagramName) @(Html.DisplayFor(modelItem => item.diagramID))</a>
                 // }
                                             // else
                                             // {

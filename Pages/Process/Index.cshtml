@@ -192,11 +192,11 @@
                                             // if (string.IsNullOrEmpty(item.redirectURL))
                                             // {
 
-                                            <a asp-page="@(pathUrl)/Details" asp-route-returnURL="@pathAndQuery" asp-route-id="@item.requisitionID" asp-route-identify="@item.identify">@(Html.DisplayFor(modelItem => item.diagramName)) ( @Html.DisplayFor(modelItem => item.diagramID) )</a>
+                                            <a asp-page="@(pathUrl)/ProcessDetail" asp-route-returnURL="@pathAndQuery" asp-route-id="@item.requisitionID" asp-route-identify="@item.identify">@(Html.DisplayFor(modelItem => item.diagramName)) ( @Html.DisplayFor(modelItem => item.diagramID) )</a>
                                             // }
                                             // else
                                             // {
-                                            <a href="@redirectUrl">@(Html.DisplayFor(modelItem => item.diagramName)) ( @Html.DisplayFor(modelItem => item.diagramID) )</a>
+                                            // <a href="@redirectUrl">@(Html.DisplayFor(modelItem => item.diagramName)) ( @Html.DisplayFor(modelItem => item.diagramID) )</a>
                 //}
                                         }
                                     </li>

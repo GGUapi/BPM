@@ -1,14 +1,12 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi.Models;
 using OASWeb.Services;
 using RestSharp;
 using SyscomBPM.Data;
 using SyscomBPM.Models;
 using SyscomBPM.Services;
-using System.Diagnostics;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,16 +15,21 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 //builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//    options.UseMySQL("Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true")); //"Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"
-//builder.Services.AddDbContext<OasDB>(options => options.UseMySQL("Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"));//"Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"
+//    options.UseSqlServer(connectionString)); 
+//builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer(connectionString));
+
+//builder.Services.AddDbContext<ApplicationDbContext>(options =>
+//    options.UseMySQL(connectionString)); 
+//builder.Services.AddDbContext<OasDB>(options => options.UseMySQL(connectionString));
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString)); //"Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"
-builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer(connectionString));//"Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"
+    options.UseMySQL("Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true")); //"Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"
+builder.Services.AddDbContext<OasDB>(options => options.UseMySQL("Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"));//"Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"
 
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddTransient<IMailService, MailService>();
-builder.Services.AddScoped<IBPMService, BPMService>();
+builder.Services.AddScoped<IBPMService, OASWeb.Services.BPMService>();
 //builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
 //    .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
@@ -134,11 +137,6 @@ builder.Services.AddSwaggerGen(c =>
     c.IncludeXmlComments(xmlPath);
 });
 builder.Services.AddSingleton(new RestClient(new HttpClient()));
-//builder.Services.AddSwaggerGen(c =>
-//{
-//    c.SwaggerDoc("v1", new OpenApiInfo { Title = "BPM API", Version = "v1" });
-//});
-
 
 // 配置日誌
 builder.Logging.ClearProviders();
@@ -147,13 +145,6 @@ builder.Logging.AddDebug();
 builder.Logging.AddEventSourceLogger();
 builder.Logging.AddFilter("Logs/oasweb-{Date}.txt",LogLevel.Debug); // 例如使用文件日誌
 
-
-//builder.Services.AddControllers();
-// Register the Swagger generator
-//builder.Services.AddSwaggerGen(c =>
-//{
-//    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Syscom BPM API for TIA", Version = "v1" });
-//});
 var app = builder.Build();
 app.UseSwagger();
 // Specify the Swagger JSON endpoint and set the route prefix so it doesn't use the root
@@ -161,7 +152,7 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment()||app.Environment.IsStaging())
 {
     app.UseMigrationsEndPoint();
     app.UseDeveloperExceptionPage();
@@ -187,20 +178,4 @@ app.UseAuthorization();
 
 app.MapRazorPages();
 
-//app.MapGet("/", () => Results.Redirect("/Index"));
-
-// Enable middleware to serve generated Swagger as a JSON endpoint.
-//app.UseSwagger();
-
-// Enable middleware to serve swagger-ui
-//app.UseSwaggerUI(c =>
-//{
-//    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Syscom BPM API for TIA");
-//    c.RoutePrefix = string.Empty; // To serve the Swagger UI at the app's root
-//});
-
-//app.UseEndpoints(endpoints =>
-//{
-//    endpoints.MapControllers();
-//});
 app.Run();

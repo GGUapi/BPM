@@ -1,0 +1,269 @@
+﻿@page
+@model SyscomBPM.Pages.S200.S200F010116.DetailModel
+@{
+    ViewData["Title"] = "廣播設備使用申請單";
+}
+
+<!-- 手機用breadcrumb -->
+<ul class="breadcrumb cellphone">
+    <li><a href="#">辦公室行政支援作業</a></li>
+    <li><a href="#">@ViewData["Title"]</a></li>
+    <li>
+        <a href="#" class="active page-list">辦公室行政支援作業</a>
+        <a href="#" class="active pageB">@ViewData["Title"]</a>
+    </li>
+</ul>
+
+<!-- 共用banner,其他區域 -->
+<div class="banner">
+</div>
+<div class="another-area page-addbox-flex">
+    <!--標題-->
+    <h2 class="page-list page-add-title">
+        <div class="page-titlebox">
+            <span class="page-title">@ViewData["Title"]</span>
+            <div class="line"></div>
+        </div>
+    </h2>
+    <!--標題end-->
+    <div class="step-wrapper">
+        @{
+            int k = 0;
+            foreach (var b in Model.BpmSignedHistory)
+            {
+                // <div class="col-md-4">
+                //     <div class="@b.IconClass"><i class="fa @b.Icon"></i></div>
+                //     @b.ApproveTime  @b.ApproverDeptName @b.ApproverName  : 簽核步驟 [ @b.SignedProcessName ] 執行 @b.ResultPrompt  簽核意見: @b.Comment
+                // </div>
+                // <hr />
+                <div class="step-check">
+                    <div class="step-item"><i class="fa @b.Icon"></i></div>
+                    <div class="step-text">@b.SignedProcessName @b.ResultPrompt</div>
+                </div>
+                if(Model.BpmSignedHistory.Count-1!=k)
+                {
+                    <div class="step-line">
+                        <hr />
+                    </div>                    
+                }
+                k++;
+            }
+        }
+      
+    </div>
+    <form id="theForm" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="BbViewModel.Identify" type="hidden" />
+        <input asp-for="BbViewModel.RequisitionID" class="form-control" type="hidden" />
+        <!--頁面內容-->
+        <div class="wrapper page-content">
+            <div class="group-content">
+                <div class="group-content-box">
+                    <h2 class="page-list page-add-title">
+                        <div class="page-titlebox">
+                            @*   <span class="page-title">@ViewData["Title"]</span> *@
+                            <div class="line"></div>
+                        </div>
+                    </h2>
+                    <div class="inputbox-group">
+                        <ul>
+
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.Applicant)
+                                </div>
+                                <input asp-for="BbViewModel.Applicant" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantName)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantName" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDept)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDept" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDeptName)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDeptName" class="input-size-1 input-gray input-style" readonly />
+
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDate)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDate" class="input-size-1 input-gray input-style input-date" readonly />
+                            </li>
+
+                            <li class="inputbox-textarea">
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.Languages)
+                                </div>
+                                @for (int i = 0; i < Model.Languages.Count; i++)
+                                {
+                                    <div class="input-style">
+                                        <input asp-for="BbViewModel.Languages[i].IsSelected" type="checkbox" disabled />
+                                        <input asp-for="BbViewModel.Languages[i].Id" type="hidden" />
+                                        <input asp-for="BbViewModel.Languages[i].Name" type="hidden" />
+                                        <label class="text" asp-for="BbViewModel.Languages[i].IsSelected"> @Model.BbViewModel.Languages[i].Name</label>
+                                    </div>
+                                }
+                                @*    <div class="red-font" asp-validation-for="BbViewModel.Languages"></div>      *@
+
+                            </li>
+
+                            <li class="inputbox-textarea">
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.BroadCastAreas)
+                                </div>
+
+                                @for (int i = 0; i < Model.BbViewModel.BroadCastAreas.Count; i++)
+                                {
+                                    <div class="input-style">
+
+                                        <input asp-for="BbViewModel.BroadCastAreas[i].IsSelected" type="checkbox" disabled />
+                                        <input asp-for="BbViewModel.BroadCastAreas[i].Id" type="hidden" />
+                                        <input asp-for="BbViewModel.BroadCastAreas[i].Name" type="hidden" />
+                                        <label class="text" asp-for="BbViewModel.BroadCastAreas[i].IsSelected"> @Model.BbViewModel.BroadCastAreas[i].Name</label>
+
+                                    </div>
+                                }
+
+                                @*  <div class="red-font" asp-validation-for="BbViewModel.BroadCastAreas"></div> *@
+
+
+                            </li>
+                            <li class="">
+                                <div class="title-size-1 input-style input-title-blue">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.BroadCastStartDate)
+                                    @*    <span asp-validation-for="BbViewModel.BroadCastStartDate" class="text-danger"></span> *@
+                                </div>
+                                <input asp-for="BbViewModel.BroadCastStartDate" class="input-size-1 input-style  input-date" readonly />
+                                @* <div class="red-font" asp-validation-for="BbViewModel.BroadCastStartDate"></div>                                 *@
+                            </li>
+
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.BroadCastEndDate)
+                                    @*  <span asp-validation-for="BbViewModel.BroadCastEndDate" class="text-danger"></span> *@
+                                </div>
+                                <input asp-for="BbViewModel.BroadCastEndDate" class="input-size-1 input-style  input-date" readonly />
+                                @*  <div class="red-font"><span asp-validation-for="BbViewModel.BroadCastEndDate"></span></div> *@
+                            </li>
+                            <li class="inputbox-textarea">
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.BroadCastContent)</div>
+                                <textarea asp-for="BbViewModel.BroadCastContent" class="input-style" readonly></textarea>
+                                @*  <div class="red-font"><span asp-validation-for="BbViewModel.BroadCastContent"></span></div>                                 *@
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.BroadCastFrequency)</div>
+                                <input type="text" asp-for="BbViewModel.BroadCastFrequency" class="input-size-1  input-style" readonly />
+                                @*  <div class="red-font"><span asp-validation-for="BbViewModel.BroadCastFrequency"></span></div> *@
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.PlayTime)</div>
+                                <input asp-for="BbViewModel.PlayTime" class="input-size-1  input-style" readonly />
+                                @* <div class="red-font"><span asp-validation-for="BbViewModel.PlayTime"></span></div> *@
+                            </li>
+
+                            @{
+                                //var uiEles = Model.UIElements;
+                                //var manager1Control = Model.SpecificUIControl.ContainsKey("manager1") ? Model.SpecificUIControl["manager1"] : null;
+
+                                // if (manager1Control != null && manager1Control.activity && manager1Control.type != "hide")
+                                // {
+                                    <li>
+                                        <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.Manager1)</div>
+
+                                        <input asp-for="BbViewModel.Manager1" class="input-size-1 input-style" readonly />
+                                        @*<span asp-validation-for="BbViewModel.Manager1" class="text-danger"></span>*@
+                                    </li>
+
+                                // }
+                                // else
+                                // {
+                                //     <input asp-for="BbViewModel.Manager1" type="hidden" />
+
+                                // }
+                                // var manager2Control = Model.SpecificUIControl.ContainsKey("manager2") ? Model.SpecificUIControl["manager2"] : null;
+                                // if (manager2Control != null && manager2Control.activity && manager2Control.type != "hide")
+                                // {
+                                    <li>
+                                        <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.Manager2)</div>
+                                        <input asp-for="BbViewModel.Manager2" class="input-size-1 input-style" readonly />
+                                        @* <span asp-validation-for="BbViewModel.Manager2" class="text-danger"></span>*@
+                                    </li>
+                                // }
+                                // else
+                                // {
+                                //     <input asp-for="BbViewModel.Manager2" type="hidden" />
+                                // }
+                            }
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.WithdrawReason)</div>
+                                <input asp-for="BbViewModel.WithdrawReason" class="input-size-1  input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.Comments)</div>
+                                <input asp-for="BbViewModel.Comments" class="input-size-1 input-style" readonly />
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!--頁面內容end-->
+        <!--按鈕-->
+        <div class="page-add-btnbox  ">
+            <div class="line"></div>
+            <div class="group">
+                <button type="button" class="btn-style btn-c-green  btn-p-w" onclick="location.href='@(Model.ReturnURL)'">
+                    <i class="fa-solid fa-list"></i>
+                    <span>回到列表頁</span>
+                </button>
+
+            </div>
+        </div>
+    </form>
+</div>
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-datepicker.min.css" asp-append-version="true" />
+    <link href="~/lib/fontawesome-free-6.5.1-web/css/all.css" rel="stylesheet" />
+    <script src="~/lib/bootstrap/bootstrap-datepicker.min.js"></script>
+    <script src="~/lib/fontawesome-free-6.5.1-web/js/all.js"></script>
+    <style>
+        .input-group-append {
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+
+
+        $(function () {
+            $.fn.datepicker.defaults.format = "yyyy-mm-dd";
+            $('#datepicker').datepicker({
+                dateFormat: "yyyy-mm-dd"
+            });
+            $('#datepicker2').datepicker({
+                dateFormat: "yyyy-mm-dd"
+            });
+        });
+    </script>
+}
+

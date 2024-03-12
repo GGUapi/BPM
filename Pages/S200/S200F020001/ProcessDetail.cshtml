@@ -1,0 +1,212 @@
+﻿@page
+@model SyscomBPM.Pages.S200.S200F020001.ProcessDetailModel
+@{
+    ViewData["Title"] = "只走流程申請單";
+}
+
+<!-- 手機用breadcrumb -->
+<ul class="breadcrumb cellphone">
+    <li><a href="#">辦公室行政支援作業</a></li>
+    <li><a href="#">@ViewData["Title"]</a></li>
+    <li>
+        <a href="#" class="active page-list">辦公室行政支援作業</a>
+        <a href="#" class="active pageB">@ViewData["Title"]</a>
+    </li>
+</ul>
+
+<!-- 共用banner,其他區域 -->
+<div class="banner">
+</div>
+<div class="another-area page-addbox-flex">
+    <!--標題-->
+    <h2 class="page-list page-add-title">
+        <div class="page-titlebox">
+            <span class="page-title">@ViewData["Title"]</span>
+            <div class="line"></div>
+        </div>
+    </h2>
+    <!--標題end-->
+    <div class="step-wrapper">
+        @{
+            int k = 0;
+            foreach (var b in Model.BpmSignedHistory)
+            {
+                // <div class="col-md-4">
+                //     <div class="@b.IconClass"><i class="fa @b.Icon"></i></div>
+                //     @b.ApproveTime  @b.ApproverDeptName @b.ApproverName  : 簽核步驟 [ @b.SignedProcessName ] 執行 @b.ResultPrompt  簽核意見: @b.Comment
+                // </div>
+                // <hr />
+                <div class="step-check">
+                    <div class="step-item"><i class="fa @b.Icon"></i></div>
+                    <div class="step-text">@b.SignedProcessName @b.ResultPrompt</div>
+                </div>
+                if (Model.BpmSignedHistory.Count - 1 != k)
+                {
+                    <div class="step-line">
+                        <hr />
+                    </div>
+                }
+                k++;
+            }
+        }
+
+
+    </div>
+    <form id="theForm" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="BbViewModel.Identify" type="hidden" />
+        <input asp-for="BbViewModel.RequisitionID" class="form-control" type="hidden" />
+        <!--頁面內容-->
+        <div class="wrapper page-content">
+            <div class="group-content">
+                <div class="group-content-box">
+                    <h2 class="page-list page-add-title">
+                        <div class="page-titlebox">
+                            @*   <span class="page-title">@ViewData["Title"]</span> *@
+                            <div class="line"></div>
+                        </div>
+                    </h2>
+                    <div class="inputbox-group">
+                        <ul>
+
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.Applicant)
+                                </div>
+                                <input asp-for="BbViewModel.Applicant" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantName)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantName" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDept)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDept" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDeptName)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDeptName" class="input-size-1 input-gray input-style" readonly />
+
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDate)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDate" class="input-size-1 input-gray input-style input-date" readonly />
+                            </li>
+
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.WithdrawReason)</div>
+                                <input asp-for="BbViewModel.WithdrawReason" class="input-size-1  input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.Comments)</div>
+                                <input asp-for="BbViewModel.Comments" class="input-size-1 input-style" readonly />
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!--頁面內容end-->
+        <!--按鈕-->
+        <div class="page-add-btnbox  ">
+            <div class="line"></div>
+            <div class="group">
+                @{
+                    if (Model.BbViewModel.Applicant.Equals(User.Identity.Name))
+                    {
+                        <button type="button" id="btnWithdraw" rel="modal:open" class="btn-style btn-c-red btn-p-w" data-handler="Withdraw">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>表單撤回</span>
+                        </button>
+                    }
+                }
+                <button type="button" class="btn-style btn-c-green  btn-p-w" onclick="location.href='@(Model.ReturnURL)'">
+                    <i class="fa-solid fa-list"></i>
+                    <span>回到列表頁</span>
+                </button>
+
+            </div>
+        </div>
+    </form>
+</div>
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-datepicker.min.css" asp-append-version="true" />
+    <link href="~/lib/fontawesome-free-6.5.1-web/css/all.css" rel="stylesheet" />
+    <script src="~/lib/bootstrap/bootstrap-datepicker.min.js"></script>
+    <script src="~/lib/fontawesome-free-6.5.1-web/js/all.js"></script>
+    <script src="~/js/sweetalert2.all.min.js"></script>
+    <link href="~/css/sweetalert2.min.css" rel="stylesheet" />
+    <script src="~/js/jquery.modal.min.js"></script>
+    <link href="~/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="~/js/select2.min.js"></script>
+    <link href="~/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .input-group-append {
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+
+
+        $(function () {
+            $.fn.datepicker.defaults.format = "yyyy-mm-dd";
+            $('#datepicker').datepicker({
+                dateFormat: "yyyy-mm-dd"
+            });
+            $('#datepicker2').datepicker({
+                dateFormat: "yyyy-mm-dd"
+            });
+            $("#btnWithdraw").click(function () {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: "btn btn-success",
+                        cancelButton: "btn btn-danger"
+                    },
+                    buttonsStyling: true
+                });
+                swalWithBootstrapButtons.fire({
+                    title: "申請單撤回",
+                    html: "申請單撤回後，請重新填單",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "是",
+                    cancelButtonText: "取消",
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        //Ajax 送出表單資料
+                        var f = $("#theForm");
+                        f.attr('action', 'ProcessDetail?handler=Withdraw');
+                        f.submit();
+                    } else if (
+                        /* Read more about handling dismissals below */
+                        result.dismiss === Swal.DismissReason.cancel
+                    ) {
+                    }
+                });
+
+
+            });
+        });
+    </script>
+}
+

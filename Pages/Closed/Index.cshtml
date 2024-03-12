@@ -179,7 +179,7 @@
                                             var pathAndQuery = HttpContext.Request.Path + HttpContext.Request.QueryString;
                                             //if (string.IsNullOrEmpty(item.redirectURL))
                                             //{
-                                            <a asp-page="@(pathUrl)/Details" asp-route-returnURL="@pathAndQuery" asp-route-id="@item.requisitionID">@(Html.DisplayFor(modelItem => item.serialID)) @Html.DisplayFor(modelItem => item.diagramName) @(Html.DisplayFor(modelItem => item.diagramID))</a>
+                                            <a asp-page="@(pathUrl)/Detail" asp-route-returnURL="@pathAndQuery" asp-route-id="@item.requisitionID">@(Html.DisplayFor(modelItem => item.serialID)) @Html.DisplayFor(modelItem => item.diagramName) @(Html.DisplayFor(modelItem => item.diagramID))</a>
                                             //}
                                             // else
                                             // {

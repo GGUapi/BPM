@@ -49,4 +49,5 @@ Thumbs.db
 *.wmv
 
 bin/
-obj/Release/net7.0/PubTmp/
+obj/
+.vs/

@@ -1,0 +1,556 @@
+﻿@page
+@model SyscomBPM.Pages.S200.S200F020001.ApproveModel
+
+@{
+    ViewData["Title"] = "簽核只走流程申請單";
+}
+<!-- 手機用breadcrumb -->
+<ul class="breadcrumb cellphone">
+    <li><a href="#">辦公室行政支援作業</a></li>
+    <li><a href="#">@ViewData["Title"]</a></li>
+    <li>
+        <a href="#" class="active page-list">辦公室行政支援作業</a>
+        <a href="#" class="active pageB">@ViewData["Title"]</a>
+    </li>
+</ul>
+
+<!-- 共用banner,其他區域 -->
+<div class="banner">
+</div>
+<div class="another-area page-addbox-flex">
+    <!--標題-->
+    <h2 class="page-list page-add-title">
+        <div class="page-titlebox">
+            <span class="page-title">@ViewData["Title"]</span>
+            <div class="line"></div>
+        </div>
+    </h2>
+    <!--標題end-->
+    <div class="step-wrapper">
+        @{
+            int k = 0;
+            foreach (var b in Model.BpmSignedHistory)
+            {
+                // <div class="col-md-4">
+                //     <div class="@b.IconClass"><i class="fa @b.Icon"></i></div>
+                //     @b.ApproveTime  @b.ApproverDeptName @b.ApproverName  : 簽核步驟 [ @b.SignedProcessName ] 執行 @b.ResultPrompt  簽核意見: @b.Comment
+                // </div>
+                // <hr />
+                <div class="step-check">
+                    <div class="step-item"><i class="fa @b.Icon"></i></div>
+                    <div class="step-text">@b.SignedProcessName @b.ResultPrompt</div>
+                </div>
+                if (Model.BpmSignedHistory.Count - 1 != k)
+                {
+                    <div class="step-line">
+                        <hr />
+                    </div>
+                }
+                k++;
+            }
+        }
+      
+    </div>
+    <form id="theForm" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="BbViewModel.Identify" type="hidden" />
+        <input asp-for="BbViewModel.RequisitionID" class="form-control" type="hidden" />
+        <!--頁面內容-->
+        <div class="wrapper page-content">
+            <div class="group-content">
+                <div class="group-content-box">
+                    <h2 class="page-list page-add-title">
+                        <div class="page-titlebox">
+                            @*   <span class="page-title">@ViewData["Title"]</span> *@
+                            <div class="line"></div>
+                        </div>
+                    </h2>
+                    <div class="inputbox-group">
+                        <ul>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.Applicant)
+                                </div>
+                                <input asp-for="BbViewModel.Applicant" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantName)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantName" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDept)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDept" class="input-size-1 input-gray input-style" readonly />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDeptName)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDeptName" class="input-size-1 input-gray input-style" readonly />
+
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDate)
+                                </div>
+                                <input asp-for="BbViewModel.ApplicantDate" class="input-size-1 input-gray input-style input-date" readonly />
+                            </li>
+                           
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.WithdrawReason)</div>
+                                <input asp-for="BbViewModel.WithdrawReason" class="input-size-1  input-style" />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.Comments)</div>
+                                <input asp-for="BbViewModel.Comments" class="input-size-1 input-style" />
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!--頁面內容end-->
+        <!--按鈕-->
+        <div class="page-add-btnbox  ">
+            <div class="line"></div>
+            <div class="group">
+                <button type="button" id="btnAgree" class="btn-style btn-c-green btn-p-w">
+                    <i class="fa-solid fa-check"></i>
+                    <span>同意</span>
+                </button>
+
+                <button type="button" id="btnSaveDraft" class="btn-style btn-c-green btn-p-w">
+                    <i class="fa-regular fa-floppy-disk"></i>
+                    <span>儲存草稿</span>
+                </button>
+
+                <button type="button" id="btnTransfer" rel="modal:open" class=" btn-style btn-c-blue btn-p-w">
+                    <i class="fa-solid fa-people-arrows"></i>
+                    <span>代理簽核</span>
+                </button>
+                <button type="button" id="btnCandidate" rel="modal:open" class="btn-style btn-c-blue btn-p-w">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>臨時加簽</span>
+                </button>
+            </div>
+            <div class="group">
+                <button type="button" id="btnForeseeNextSigner" class="btn-style btn-c-blue btn-p-w">
+                    <i class="fa-regular fa-eye"></i>
+                    <span>檢視下一步驟簽核人</span>
+                </button>
+                <button type="button" id="btnForeseeSigners" class="btn-style btn-c-blue btn-p-w">
+                    <i class="fa-regular fa-eye"></i>
+                    <span>檢視後續簽核人</span>
+                </button>
+            </div>
+            <div class="group">
+
+                <button type="button" id="btnWithdraw" rel="modal:open" class="btn-style btn-c-red btn-p-w" data-handler="Withdraw">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>表單撤回</span>
+                </button>
+                <button type="button" id="btnRollback" rel="modal:open" class="btn-style btn-c-red btn-p-w">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>駁回至指定步驟</span>
+                </button>
+                <button type="button" id="btnReject2End" class="btn-style btn-c-red btn-p-w" data-handler="Reject2End">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>駁回結束</span>
+                </button>
+                <button type="reset" class="btn-style btn-c-gray-deep btn-p-w">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>重設</span>
+                </button>
+                <button type="button" class="btn-style btn-c-green  btn-p-w" onclick="location.href='/NextApprove/Index'">
+                    <i class="fa-solid fa-list"></i>
+                    <span>回到列表頁</span>
+                </button>
+                <input type="hidden" asp-for="DynamicApproverID" />
+                <input type="hidden" asp-for="CandidateApproverID" />
+                <input type="hidden" asp-for="RollbackApproverID" />
+
+            </div>
+        </div>
+
+
+        <!--按鈕-->
+        <div id="mTransferAgentList" class="modal">
+            <div class="inputbox-group">
+                <label for="Select-DynamicApproverID">簽核代理人</label>
+                <select id="Select-DynamicApproverID" asp-items="Model.TransferAgentList">
+                    <option value="">-- 選擇簽核人 --</option>
+                </select>
+                <br />
+                <br />
+            </div>
+            <button type="button" id="btnConfirmTransfer" class="btn-style btn-c-blue btn-p-w">
+                <i class="fa-solid fa-check"></i>
+                <span>確認</span>
+            </button>
+
+        </div>
+        <div id="mCandidateAgentList" class="modal">
+            <div class="inputbox-group">
+                <label for="Select-CandidateApproverID">加簽人員</label>
+                <select id="Select-CandidateApproverID" asp-items="Model.CandidateAgentList">
+                    <option value="">-- 選擇簽核人 --</option>
+                </select>
+                <br />
+                <br />
+            </div>
+            <div class="page-add-btnbox  ">
+                <div class="line"></div>
+                <div class="group">
+                    @* <a href="#" rel="modal:close">Close</a> *@
+                    <button type="button" id="btnConfirmCandidate" class="btn-style btn-c-blue btn-p-w">
+                        <i class="fa-solid fa-check"></i>
+                        <span>確認</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mRollbackAgentList" class="modal">
+            <div class="inputbox-group">
+                <label for="Select-RollbackApproverID">駁回指定簽核人</label>
+                <select id="Select-RollbackApproverID"
+                        asp-items="Model.RollbackAgentList">
+                    <option value="">-- 選擇簽核人 --</option>
+                </select>
+                <br />
+                <br />
+            </div>
+            <div class="page-add-btnbox  ">
+                <div class="line"></div>
+                <div class="group">
+                    @* <a href="#" rel="modal:close">Close</a> *@
+                    <button type="button" id="btnConfirmPostReject2Previous" class="btn-style btn-c-blue btn-p-w">
+                        <i class="fa-solid fa-check"></i>
+                        <span>確認</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+
+
+</div>
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="~/js/sweetalert2.all.min.js"></script>
+    <link href="~/css/sweetalert2.min.css" rel="stylesheet" />
+    <script src="~/js/jquery.modal.min.js"></script>
+    <link href="~/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="~/js/select2.min.js"></script>
+    <link href="~/css/select2.min.css" rel="stylesheet" />
+
+
+    <style>
+        .input-group-append {
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+
+
+        $(function () {
+
+            $.fn.datepicker.defaults.format = "yyyy-mm-dd";
+            $('#datepicker').datepicker({
+                dateFormat: "yyyy-mm-dd"
+            });
+            $('#datepicker2').datepicker({
+                dateFormat: "yyyy-mm-dd"
+            });
+            // $('#mCandidateAgentList').modal({
+            //     closeExisting: false
+            // });
+            // $('#mTransferAgentList').modal({
+            //     closeExisting: false
+            // });
+            // $('#mRollbackAgentList').modal({
+            //     closeExisting: false
+            // });
+            $('select').select2();
+            $('#mTransferAgentList').on('click', '#btnConfirmTransfer', function () {
+                var selDynamicApproverVal = $("#Select-DynamicApproverID").val();
+                var dynamicApproverVal = $("#DynamicApproverID").val();
+                $("#DynamicApproverID").val(selDynamicApproverVal);
+                var f = $("#theForm");
+                var value = $("#theForm input[id=DynamicApproverID]").val();
+                f.attr('action', 'Approve?handler=Transfer');
+                f.submit();
+            });
+            $('#mCandidateAgentList').on('click', '#btnConfirmCandidate', function () {
+                var selVal = $("#Select-CandidateApproverID").val();
+                var candidateApproverIDVal = $("#CandidateApproverID").val();
+                $("#CandidateApproverID").val(selVal);
+                var f = $("#theForm");
+                f.attr('action', 'Approve?handler=Candidate');
+                f.submit();
+            });
+            $('#mRollbackAgentList').on('click', '#btnConfirmPostReject2Previous', function () {
+                var selVal = $("#Select-RollbackApproverID").val();
+                var rollbackApproverIDVal = $("#RollbackApproverID").val();
+                $("#RollbackApproverID").val(selVal);
+                var f = $("#theForm");
+                f.attr('action', 'Approve?handler=Reject2Previous');
+                f.submit();
+            });
+            $("#btnTransfer").click(function () {
+                $('#mTransferAgentList').modal({
+                    closeExisting: false
+                });
+            });
+            $("#btnCandidate").click(function () {
+                $('#mCandidateAgentList').modal({
+                    closeExisting: false
+                });
+            });
+            $("#btnRollback").click(function () {
+                $('#mRollbackAgentList').modal({
+                    closeExisting: false
+                });
+            });
+
+            $("#btnAgree").click(function () {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: "btn btn-success",
+                        cancelButton: "btn btn-danger"
+                    },
+                    buttonsStyling: true
+                });
+                swalWithBootstrapButtons.fire({
+                    title: "同意申請單",
+                    html: "同意申請單",
+                    icon: "info",
+                    showCancelButton: true,
+                    confirmButtonText: "是",
+                    cancelButtonText: "取消",
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        //Ajax 送出表單資料
+                        var f = $("#theForm");
+                        f.attr('action', 'Approve?handler=Agree');
+                        f.submit();
+                    } else if (
+                        /* Read more about handling dismissals below */
+                        result.dismiss === Swal.DismissReason.cancel
+                    ) {
+                    }
+                });
+
+
+            });
+
+            $("#btnSaveDraft").click(function () {
+                var f = $("#theForm");
+                f.attr('action', 'Approve?handler=ApproveSaveDraft');
+                f.submit();
+            });
+
+            $("#btnWithdraw").click(function () {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: "btn btn-success",
+                        cancelButton: "btn btn-danger"
+                    },
+                    buttonsStyling: true
+                });
+                swalWithBootstrapButtons.fire({
+                    title: "申請單撤回",
+                    html: "申請單撤回後，請重新填單",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "是",
+                    cancelButtonText: "取消",
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        //Ajax 送出表單資料
+                        var f = $("#theForm");
+                        f.attr('action', 'Approve?handler=Withdraw');
+                        f.submit();
+                    } else if (
+                        /* Read more about handling dismissals below */
+                        result.dismiss === Swal.DismissReason.cancel
+                    ) {
+                    }
+                });
+
+
+            });
+            $("#btnReject2End").click(function () {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: "btn btn-success",
+                        cancelButton: "btn btn-danger"
+                    },
+                    buttonsStyling: true
+                });
+                swalWithBootstrapButtons.fire({
+                    title: "申請單駁回",
+                    html: "申請單駁回後，請重新填單",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "是",
+                    cancelButtonText: "取消",
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        //Ajax 送出表單資料
+                        var f = $("#theForm");
+                        f.attr('action', 'Approve?handler=Reject2End');
+                        f.submit();
+                    } else if (
+                        /* Read more about handling dismissals below */
+                        result.dismiss === Swal.DismissReason.cancel
+                    ) {
+                    }
+                });
+
+
+
+                $("#btnConfirmCandidate").click(function () {
+
+                });
+                $("#btnConfirmPostReject2Previous").click(function () {
+
+                });
+            });
+
+
+            // var form = $('#myForm');
+            // form.attr('action', '/YourPage?handler=YourHandler');
+            // form.submit();
+            $("#btnForeseeSigners").click(function () {
+                console.log("btnForeseeSigners...................");
+                var reqData = {};
+                reqData.requisitionID = '@Model.BbViewModel.RequisitionID';
+                $.ajax({
+                    type: "GET",
+                    url: "?handler=ForeseeSigners&requisitionID=@(Model.BbViewModel.RequisitionID)", // Matches the handler method name
+                    data: reqData,// JSON.stringify({ identify: '@Model.BbViewModel.Identify' }),
+                    success: function (data) {
+                        let contentHtml = '';
+                        data.forEach(function (item) {
+                            contentHtml += `<p>${item.name} : ${item.deptName}</p>`;
+                        });
+                        if (contentHtml == '') {
+                            contentHtml = '已無後續簽核人';
+                        }
+                        Swal.fire({
+                            title: '後續簽核人',
+                            html: contentHtml, // Use the generated HTML
+                            icon: 'info'
+                        });
+
+                    },
+                    error: function () {
+                        alert("Error fetching data.");
+                    }
+                });
+
+            });
+
+            $("#btnForeseeNextSigner").click(function () {
+                console.log("btnForeseeSigners...................");
+                var reqData = {};
+                reqData.requisitionID = '@Model.BbViewModel.RequisitionID';
+                $.ajax({
+                    type: "GET",
+                    url: "?handler=ForeseeNextSigners&requisitionID=@(Model.BbViewModel.RequisitionID)", // Matches the handler method name
+                    data: reqData,// JSON.stringify({ identify: '@Model.BbViewModel.Identify' }),
+                    success: function (data) {
+                        if (data != null) {
+                            let contentHtml = `<p>${data.name} : ${data.deptName}</p>`;
+                            Swal.fire({
+                                title: '下一步驟簽核人',
+                                html: contentHtml, // Use the generated HTML
+                                icon: 'info'
+                            });
+                        } else {
+                            Swal.fire({
+                                title: '下一步驟簽核人',
+                                html: '已無下一步簽核人', // Use the generated HTML
+                                icon: 'warning'
+                            });
+
+                        }
+
+                    },
+                    error: function () {
+                        alert("Error fetching data.");
+                    }
+                });
+
+            });
+        });
+
+    </script>
+}
+@section toast {
+
+    @if (TempData["success"] != null)
+    {
+        <script type="text/javascript">
+            $(function () {
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: "top-end",
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.onmouseenter = Swal.stopTimer;
+                        toast.onmouseleave = Swal.resumeTimer;
+                    }
+                });
+                Toast.fire({
+                    icon: "success",
+                    title: "@TempData["success"]"
+                });
+            });
+        </script>
+        TempData["success"] = null;
+    }
+    @if (TempData["error"] != null)
+    {
+        <script type="text/javascript">
+            $(function () {
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: "top-end",
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.onmouseenter = Swal.stopTimer;
+                        toast.onmouseleave = Swal.resumeTimer;
+                    }
+                });
+                Toast.fire({
+                    icon: "error",
+                    title: "@TempData["error"]"
+                });
+            });
+        </script>
+        TempData["error"] = null;
+    }
+
+
+}

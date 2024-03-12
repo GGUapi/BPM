@@ -6,14 +6,11 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="~/js/jquery-3.7.0.js"></script>   
+    <script src="~/js/jquery-3.7.0.js"></script>
     <script src="~/js/jquery-2.1.3.min.js"></script>
-    <script src="~/js/nav.js"></script>    
-    <script src="~/lib/bootstrap/bootstrap-datepicker.min.js"></script>       
-    @* <script src="~/js/jquery.modal.min.js"></script> *@
+    <script src="~/js/nav.js"></script>
+    <script src="~/lib/bootstrap/bootstrap-datepicker.min.js"></script>
     <script src="~/js/sweetalert2.all.min.js"></script>
-
-
     <link href="~/css/sweetalert2.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-datepicker.min.css" asp-append-version="true" />
     <!-- fontawsome -->
@@ -22,24 +19,15 @@
           crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="~/fontawesome-6.4.0/css/all.min.css" rel="stylesheet" />
     <link href="~/fontawesome-6.4.0/css/all.css" rel="stylesheet" />
-    @* <link href="~/lib/fontawesome-free-6.5.1-web/css/all.css" rel="stylesheet" /> *@
     <link rel="stylesheet" href="~/css/index.css" />
-    <!-- <link rel="stylesheet" href="css/all_shared.css" /> -->
-    <link rel="stylesheet" href="~/css/globals.css" />          
-    @* <link href="~/css/jquery.modal.min.css" rel="stylesheet" /> *@
-    @* <script src="~/lib/fontawesome-free-6.5.1-web/js/all.js"></script> *@
-    
-    
+    <link rel="stylesheet" href="~/css/globals.css" />
     <title>@ViewData["Title"]</title>
 </head>
 
 <body class="style-green pageA-active">
     <!-- 上方header -->
     <!-- 桌機header -->
-   @*  @await Component.InvokeAsync("DesktopHeader") *@
     <header class="desktop">
-       @*  @await Component.InvokeAsync("BreadCrumb") *@
-      @*   @await Component.InvokeAsync("Operation") *@
         <div class="headerbox">
             <div class="navigation">
                 <a class="nav-bar-pad home" onclick="openCellphoneNav()">
@@ -181,7 +169,57 @@
     <div class="container-cover"></div>
     @await RenderSectionAsync("Scripts", required: false)
     @RenderSection("toast", required: false)
-   
+    <script>
+        $(document).ready(function () {
+            toasterNotify();
+        });
+
+        function toasterNotify() {
+            const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.onmouseenter = Swal.stopTimer;
+                    toast.onmouseleave = Swal.resumeTimer;
+                }
+            });
+
+            var readToasterBankUrl = 'https://localhost:7288/api/bpmQuery/ReadToasterBank'; //'(Model._configuration["ReadToasterBankUrl"] ?? "")';
+            //var readToasterBankUrl = 'https://172.16.123.172:85/api/bpmQuery/ReadToasterBank';
+            var acct = '@(User!.Identity!.Name)';
+            if (acct != '') {
+                var settings = {
+                    "url": readToasterBankUrl + "?accountID=" + acct,
+                    "method": "GET",
+                    "timeout": 0,
+                };
+                $.ajax(settings).done(function (response) {
+                    console.log("response>>>>> " + JSON.stringify(response));
+                    //{ "readToasterBank": { "data": [], "successful": true, "message": null } }
+                    var resDataList = response.readToasterBank.data;
+                    if (resDataList.length > 0) {
+                        $.each(resDataList, function (index, item) {
+                            Toast.fire({
+                                icon: "success",// item.toasterType,
+                                //type: 'info';// item.toasterType,
+                                title: item.title,
+                                html: item.message
+                            });
+                        });
+
+
+
+                    }
+                });
+            }
+        }
+
+
+
+    </script>
 </body>
 
 </html>

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using BPMService.ApiModels.Flow;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -345,7 +346,39 @@ namespace SyscomBPM.Pages.OAS200.OAS0002
             var res = _bpmService.FlowApproveAgreeSimple(User.Identity!.Name, BbViewModel.RequisitionID, BbViewModel.Comments, renderdata);
             if (res.flowExec != null && res.flowExec.result.status == "")
             {
-                TempData["success"] = "申請單已同意";
+                List<Toaster> toasterList = new List<Toaster>(); //讓前端葉面顯示右上角 Toastr 資訊
+                var flowReached = res.flowExec.result.flowReached;
+                var flowReachedResult = flowReached.result;
+                string successStr = "申請單已同意";
+                if (!string.IsNullOrEmpty(flowReachedResult))
+                {
+
+                    var flowReachedResult2 = JsonConvert.DeserializeObject<BPMService.ApiModels.Flow.FlowReachedResult>(flowReachedResult);
+                    if (flowReachedResult2 != null)
+                    {
+                        var flowReachedResult3 = flowReachedResult2.FlowServiceFlowReached.result;
+                        if (flowReachedResult3 != null)
+                        {
+                            var eventInfo = flowReachedResult3.EventInfo;
+                            var nextApprovers = eventInfo.NextApprovers;
+                            MessageProvider messageProvider = flowReachedResult3.MessageProvider;
+                            toasterList = messageProvider.Toaster;
+                            if (nextApprovers.Count == 0)
+                            {
+                                successStr = "申請單同意結束";
+                            }
+                            string toastContent = "";
+                            foreach (var t in toasterList)
+                            {
+
+                                toastContent += t.Footer;
+                            }
+                            //successStr +="\n"+ toastContent;
+                            TempData["successContent"] = toastContent;
+                        }
+                    }
+                }
+                TempData["success"] = successStr;
                 return RedirectToPage("/NextApprove/Index");
             }
             else
@@ -475,8 +508,40 @@ namespace SyscomBPM.Pages.OAS200.OAS0002
                 var approveRes = _bpmService.FlowReject2End(User.Identity!.Name, BbViewModel.RequisitionID, BbViewModel.Identify, BbViewModel.Comments, renderdata);
                 if (approveRes.flowExec.result.status == "")
                 {
+                    List<Toaster> toasterList = new List<Toaster>(); //讓前端葉面顯示右上角 Toastr 資訊
+                    var flowReached = approveRes.flowExec.result.flowReached;
+                    var flowReachedResult = flowReached.result;
+                    string successStr = "申請單已駁回";
+                    if (!string.IsNullOrEmpty(flowReachedResult))
+                    {
 
-                    TempData["success"] = "申請單駁回結束";
+                        var flowReachedResult2 = JsonConvert.DeserializeObject<BPMService.ApiModels.Flow.FlowReachedResult>(flowReachedResult);
+                        if (flowReachedResult2 != null)
+                        {
+                            var flowReachedResult3 = flowReachedResult2.FlowServiceFlowReached.result;
+                            if (flowReachedResult3 != null)
+                            {
+                                var eventInfo = flowReachedResult3.EventInfo;
+                                var nextApprovers = eventInfo.NextApprovers;
+                                MessageProvider messageProvider = flowReachedResult3.MessageProvider;
+                                toasterList = messageProvider.Toaster;
+                                if (nextApprovers.Count == 0)
+                                {
+                                    successStr = "申請單駁回結束";
+                                }
+                                string toastContent = "";
+                                foreach (var t in toasterList)
+                                {
+
+                                    toastContent += t.Footer;
+                                }
+                                //successStr +="\n"+ toastContent;
+                                TempData["successContent"] = toastContent;
+                            }
+                        }
+                    }
+                    TempData["success"] = successStr;
+                    //TempData["success"] = "申請單駁回結束";
                     return Redirect("/NextApprove/Index");
                 }
                 else
@@ -568,7 +633,40 @@ namespace SyscomBPM.Pages.OAS200.OAS0002
                     if (rejectRes.flowExec.result.status == "")
                     {
 
-                        TempData["success"] = "申請單已駁回至[" + (rollbackAcct != null ? rollbackAcct.approverName : "") + "]";
+                        List<Toaster> toasterList = new List<Toaster>(); //讓前端葉面顯示右上角 Toastr 資訊
+                        var flowReached = rejectRes.flowExec.result.flowReached;
+                        var flowReachedResult = flowReached.result;
+                        string successStr = "申請單已駁回";
+                        if (!string.IsNullOrEmpty(flowReachedResult))
+                        {
+
+                            var flowReachedResult2 = JsonConvert.DeserializeObject<BPMService.ApiModels.Flow.FlowReachedResult>(flowReachedResult);
+                            if (flowReachedResult2 != null)
+                            {
+                                var flowReachedResult3 = flowReachedResult2.FlowServiceFlowReached.result;
+                                if (flowReachedResult3 != null)
+                                {
+                                    var eventInfo = flowReachedResult3.EventInfo;
+                                    var nextApprovers = eventInfo.NextApprovers;
+                                    MessageProvider messageProvider = flowReachedResult3.MessageProvider;
+                                    toasterList = messageProvider.Toaster;
+                                    if (nextApprovers.Count == 0)
+                                    {
+                                        successStr = "申請單已駁回結束";
+                                    }
+                                    string toastContent = "";
+                                    foreach (var t in toasterList)
+                                    {
+
+                                        toastContent += t.Footer;
+                                    }
+                                    //successStr +="\n"+ toastContent;
+                                    TempData["successContent"] = toastContent;
+                                }
+                            }
+                        }
+                        TempData["success"] = successStr;
+                        // TempData["success"] = "申請單已駁回至[" + (rollbackAcct != null ? rollbackAcct.approverName : "") + "]";
                     }
                     else
                     {
@@ -645,7 +743,39 @@ namespace SyscomBPM.Pages.OAS200.OAS0002
                     var saveResult = _bpmService.SaveDraft(User.Identity!.Name, BbViewModel.RequisitionID, BbViewModel.Identify, renderData, BbViewModel.Comments ?? "");
                     if (saveResult.flowExec != null && saveResult.flowExec.result.status == "")
                     {
-                        TempData["success"] = "申請單已儲存";
+                        List<Toaster> toasterList = new List<Toaster>(); //讓前端葉面顯示右上角 Toastr 資訊
+                        var flowReached = saveResult.flowExec.result.flowReached;
+                        var flowReachedResult = flowReached.result;
+                        string successStr = "申請單已儲存";
+                        if (!string.IsNullOrEmpty(flowReachedResult))
+                        {
+
+                            var flowReachedResult2 = JsonConvert.DeserializeObject<BPMService.ApiModels.Flow.FlowReachedResult>(flowReachedResult);
+                            if (flowReachedResult2 != null)
+                            {
+                                var flowReachedResult3 = flowReachedResult2.FlowServiceFlowReached.result;
+                                if (flowReachedResult3 != null)
+                                {
+                                    var eventInfo = flowReachedResult3.EventInfo;
+                                    var nextApprovers = eventInfo.NextApprovers;
+                                    MessageProvider messageProvider = flowReachedResult3.MessageProvider;
+                                    toasterList = messageProvider.Toaster;
+                                    if (nextApprovers.Count == 0)
+                                    {
+                                        successStr = "申請單同意結束";
+                                    }
+                                    string toastContent = "";
+                                    foreach (var t in toasterList)
+                                    {
+
+                                        toastContent += t.Footer;
+                                    }
+                                    //successStr +="\n"+ toastContent;
+                                    TempData["successContent"] = toastContent;
+                                }
+                            }
+                        }
+                        TempData["success"] = successStr;
                     }
                     else
                     {

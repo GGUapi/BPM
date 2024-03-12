@@ -13,14 +13,16 @@ namespace SyscomBPM.Pages
         private readonly OasDB _context;
         private readonly IBPMService _bpmService;
         private readonly ILogger<IndexModel> _logger;
+        public readonly IConfiguration _configuration;
         public IList<RejectViewModel> Rejects = new List<RejectViewModel>();
         public IList<NextApproveViewModel> NextApproves { get; set; } = default!;
         public IList<ApproveDataViewModel> Approveds = new List<ApproveDataViewModel>();
         public IList<DraftViewModel> Drafts = new List<DraftViewModel>();
         public IList<ProcessDataViewModel> ProcessList = new List<ProcessDataViewModel>();
-        public IndexModel(OasDB context, IBPMService bpmService, ILogger<IndexModel> logger)
+        public IndexModel(OasDB context,IConfiguration configuration, IBPMService bpmService, ILogger<IndexModel> logger)
         {
             _context = context;
+            _configuration= configuration;
             _bpmService = bpmService;
             _logger = logger;
         }

@@ -109,16 +109,16 @@
                                 <img class="filter-img-hover" src="images/property-1-sort-a.svg">
                             </button>
                         </li>
-                        <li style="width:10%;">
+                        <li style="width:20%;">
                             <button class="table-filter-icon" style="width:100%">
                                 <span class="text-wrapper"> @Html.DisplayNameFor(model => model.NextApproves[0].ApplicantDeptName) ( @Html.DisplayNameFor(model => model.NextApproves[0].ApplicantName) )</span>
                                 <img class="filter-img" src="~/images/property-1-filter.svg">
                                 <img class="filter-img-hover" src="~/images/property-1-sort-a.svg">
                             </button>
                         </li>
-                        <li style="width:15%;">
+                        <li style="width:20%;">
                             <button class="table-filter-icon" style="width:100%">
-                                <span class="text-wrapper">  @Html.DisplayNameFor(model => model.NextApproves[0].ProcessName)</span>
+                                <span class="text-wrapper">  @Html.DisplayNameFor(model => model.NextApproves[0].ProcessName)  @Html.DisplayNameFor(model => model.NextApproves[0].DiagramName) </span>
                                 <img class="filter-img" src="~/images/property-1-filter.svg">
                                 <img class="filter-img-hover" src="~/images/property-1-sort-a.svg">
                             </button>
@@ -172,8 +172,8 @@
                                             var pathUrl = "/" + item.SystemType + "/" + item.Identify;
                                             // if (string.IsNullOrEmpty(item.RedirectURL))
                                             // {
-                                                <b class="mobile-content">@(Html.DisplayNameFor(modelItem => item.SerialID))</b>
-                                                <a asp-page="@(pathUrl)/Approve" asp-route-id="@item.RequisitionID" asp-route-identify="@item.Identify">@Html.DisplayFor(modelItem => item.SerialID) </a>
+                                                    <b class="mobile-content">@(Html.DisplayNameFor(modelItem => item.SerialID))</b>
+                                                    <a asp-page="@(pathUrl)/Approve" asp-route-id="@item.RequisitionID" asp-route-identify="@item.Identify">@Html.DisplayFor(modelItem => item.SerialID) </a>
                                             // }
                                             // else
                                             // {
@@ -181,13 +181,13 @@
                                             // }
                                         }
                                     </li>
-                                    <li style="width:10%;">
+                                    <li style="width:20%;">
                                         <b class="mobile-content">   @Html.DisplayNameFor(model => model.NextApproves[0].ApplicantDeptName) ( @Html.DisplayNameFor(model => model.NextApproves[0].ApplicantName) )</b>
                                         @Html.DisplayFor(modelItem => item.ApplicantDeptName) (@Html.DisplayFor(modelItem => item.ApplicantName))
                                     </li>
-                                    <li style="width:15%;">
+                                    <li style="width:20%;">
                                         <b class="mobile-content"> @Html.DisplayNameFor(modelItem => item.ProcessName)</b>
-                                        @Html.DisplayFor(modelItem => item.ProcessName)
+                                        @Html.DisplayFor(modelItem => item.ProcessName) >@(Html.DisplayFor(modelItem => item.DiagramName))
                                     </li>
                                   @*   <li style="width:20%">
                                         @{
@@ -276,12 +276,15 @@
                     }
                 });
                 Toast.fire({
-                    icon: "success",
-                    title: "@TempData["success"]"
+                    icon: "success",                   
+                    title: "@TempData["success"]",
+                    html: "@TempData["toastContent"]"
                 });
             });
         </script>
+
         TempData["success"] = null;
+        TempData["toastContent"]= null;
     }
     @if (TempData["error"] != null)
     {
@@ -300,7 +303,7 @@
                 });
                 Toast.fire({
                     icon: "error",
-                    title: "@TempData["error"]"
+                    html: "@TempData["error"]"
                 });
             });
         </script>

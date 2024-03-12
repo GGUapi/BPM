@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using BPMService.ApiModels.Org;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client;
 using OASWeb.ApiModels.FlowStart;
 using OASWeb.ApiModels.UIBpmProfile;
 using OASWeb.Services;
@@ -830,5 +832,85 @@ namespace SyscomBPM.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
+
+        /// <summary>
+        /// 讀取 表單簽核通知 Toaster 資訊
+        /// </summary>
+        /// <param name="accountID">登入者帳號</param>  
+        /// <returns></returns>        
+        /// <remarks>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpGet("ReadToasterBank")]
+        public IActionResult ReadToasterBank(string accountID)
+        {
+            try
+            {
+                var result = _bpmService.ReadToasterBank(accountID);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        /// <summary>
+        /// 檢查部門資料是否存在，如果要做新增或刪除部門資料都要先呼叫這個API
+        /// 檢查存在狀態
+        /// </summary>
+        /// <param name="deptID"></param>        
+        /// <returns></returns>        
+        /// <remarks>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpGet("CheckDeptDataExist")]
+        public IActionResult CheckDeptDataExist(string deptID)
+        {
+            try
+            {
+                var result = _bpmService.CheckDeptDataExist(deptID);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+
+        }
+     
+        /// <summary>
+        /// 檢查部門是否有勾稽其他部門或帳號，刪除前要呼叫這個方法檢查
+        /// </summary>
+        /// <param name="deptID">部門代碼</param>
+        /// <returns>回傳 true 為有勾稽其他資料，不能做刪除的動作</returns>  
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpGet("DeptUseCheck")]
+        public IActionResult DeptUseCheck(string deptID)
+        {
+            try
+            {
+                var result = _bpmService.DeptUseCheck(deptID);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+
+        }
+
     }
 }

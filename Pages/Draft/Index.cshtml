@@ -287,12 +287,15 @@
                     }
                 });
                 Toast.fire({
-                    icon: "success",
-                    title: "@TempData["success"]"
+                    icon: "success",                   
+                    title: "@TempData["success"]",
+                    html: "@TempData["toastContent"]"
                 });
             });
         </script>
+
         TempData["success"] = null;
+        TempData["toastContent"]= null;
     }
     @if (TempData["error"] != null)
     {
@@ -311,7 +314,7 @@
                 });
                 Toast.fire({
                     icon: "error",
-                    title: "@TempData["error"]"
+                    html: "@TempData["error"]"
                 });
             });
         </script>

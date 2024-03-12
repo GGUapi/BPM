@@ -49,38 +49,7 @@
                 k++;
             }
         }
-        @* <div class="step-check">
-        <div class="step-item">1</div>
-        <div class="step-text">步驟名稱</div>
-        </div>
-        <div class="step-line">
-        <hr />
-        </div>
-        <div class="step-check">
-        <div class="step-item">2</div>
-        <div class="step-text">步驟名稱</div>
-        </div>
-        <div class="step-line">
-        <hr />
-        </div>
-        <div class="step-check">
-        <div class="step-item">3</div>
-        <div class="step-text">填寫資料</div>
-        </div>
-        <div class="step-line-check">
-        <hr />
-        </div>
-        <div class="step">
-        <div class="step-item">4</div>
-        <div class="step-text">步驟名稱</div>
-        </div> *@
-
-        <!-- <input type="text" class="input-item" placeholder="請輸入您想找的功能..." id="function-quick-search">
-
-        <button type="button" class="btn-style btn-c-red">
-          <img class="img" src="images/main-menu-icon-16.svg">
-          <span>清除</span>
-        </button> -->
+      
     </div>
     <form id="theForm" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -113,7 +82,7 @@
                             </li>
                             <li>
                                 <div class="title-size-1 input-style input-title-blue ">
-                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantName)
+                                    @Html.DisplayNameFor(m => m.BbViewModel.ApplicantDept)
                                 </div>
                                 <input asp-for="BbViewModel.ApplicantDept" class="input-size-1 input-gray input-style" readonly />
                             </li>

@@ -4,7 +4,7 @@
 		<TargetFramework>net7.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<UserSecretsId>aspnet-OASWeb-083fb65c-e940-4139-99d4-0d5b8a391006</UserSecretsId>
+		<UserSecretsId>aspnet-SyscomBPM-083fb65c-e940-4139-99d4-0d5b8a391006</UserSecretsId>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<NoWarn>$(NoWarn);1591</NoWarn>
 	</PropertyGroup>
@@ -39,6 +39,8 @@
 	  <Compile Include="ViewModels\CheckOptionModel.cs" />
 	  <Compile Include="ViewModels\OAS0002\BbViewModel.cs" />
 	  <Compile Include="ViewModels\OAS0002\OAS0002ViewModel.cs" />
+	  <Compile Include="ViewModels\S200F020001\BbViewModel.cs" />
+	  <Compile Include="ViewModels\S200F020001\F020001ViewModel.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -2184,9 +2186,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Reference Include="BPMService">
-	    <HintPath>obj\Release\net7.0\BPMService.dll</HintPath>
-	  </Reference>	  
+	  <ProjectReference Include="..\BPMService\BPMService.csproj" />
 	</ItemGroup>
 
 

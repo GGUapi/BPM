@@ -182,8 +182,8 @@
                                             var pathUrl = "/" + item.SystemType + "/" + item.Identify;
                                             //  if (string.IsNullOrEmpty(item.RedirectURL))
                                             // {
-                                            <b class="mobile-content">@(Html.DisplayNameFor(modelItem => item.SerialID))</b>
-                                                <a asp-page="@(pathUrl)/Approve" asp-route-id="@item.RequisitionID" asp-route-identify="@item.Identify">@Html.DisplayFor(modelItem => item.SerialID) </a>
+                                                                <b class="mobile-content">@(Html.DisplayNameFor(modelItem => item.SerialID))</b>
+                                                                    <a asp-page="@(pathUrl)/Approve" asp-route-id="@item.RequisitionID" asp-route-identify="@item.Identify">@Html.DisplayFor(modelItem => item.SerialID) </a>
                                             // }
                                             // else
                                             // {
@@ -204,8 +204,8 @@
                                            // var pathUrl = "/" + item.SystemType + "/" + item.Identify;
                                             //  if (string.IsNullOrEmpty(item.RedirectURL))
                                             //{
-                                            <b class="mobile-content">@(Html.DisplayNameFor(modelItem => item.DiagramName))</b>
-                                            <a asp-page="@(pathUrl)/Approve" asp-route-id="@item.RequisitionID" asp-route-identify="@item.Identify">@(Html.DisplayFor(modelItem => item.DiagramName)) ( @Html.DisplayFor(modelItem => item.DiagramID) )</a>
+                                                                <b class="mobile-content">@(Html.DisplayNameFor(modelItem => item.DiagramName))</b>
+                                                                <a asp-page="@(pathUrl)/Approve" asp-route-id="@item.RequisitionID" asp-route-identify="@item.Identify">@(Html.DisplayFor(modelItem => item.DiagramName)) ( @Html.DisplayFor(modelItem => item.DiagramID) )</a>
                                             // }
                                             //else
                                             // {
@@ -269,3 +269,6 @@
     <!--TABLE列表-->
 </div>
 
+@section scripts{
+    
+}

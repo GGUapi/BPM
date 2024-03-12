@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using BPMService.ApiModels.Flow;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -208,7 +209,39 @@ namespace SyscomBPM.Pages.OAS200.OAS0002
                 var flowStartRes = _bpmService.ApplicantStart(User.Identity.Name, BbViewModel.RequisitionID, BbViewModel.Identify, renderdata);
                 if (flowStartRes.flowExec != null && flowStartRes.flowExec.result.status == "")
                 {
-                    TempData["success"] = "申請單已送出";
+                    List<Toaster> toasterList = new List<Toaster>(); //讓前端葉面顯示右上角 Toastr 資訊
+                    var flowReached = flowStartRes.flowExec.result.flowReached;
+                    var flowReachedResult = flowReached.result;
+                    string successStr = "申請單已送出";
+                    if (!string.IsNullOrEmpty(flowReachedResult))
+                    {
+
+                        var flowReachedResult2 = JsonConvert.DeserializeObject<BPMService.ApiModels.Flow.FlowReachedResult>(flowReachedResult);
+                        if (flowReachedResult2 != null)
+                        {
+                            var flowReachedResult3 = flowReachedResult2.FlowServiceFlowReached.result;
+                            if (flowReachedResult3 != null)
+                            {
+                                var eventInfo = flowReachedResult3.EventInfo;
+                                var nextApprovers = eventInfo.NextApprovers;
+                                MessageProvider messageProvider = flowReachedResult3.MessageProvider;
+                                toasterList = messageProvider.Toaster;
+                                if (nextApprovers.Count == 0)
+                                {
+                                    successStr = "申請單同意結束";
+                                }
+                                string toastContent = "";
+                                foreach (var t in toasterList)
+                                {
+
+                                    toastContent += t.Footer;
+                                }
+                                //successStr +="\n"+ toastContent;
+                                TempData["successContent"] = toastContent;
+                            }
+                        }
+                    }
+                    TempData["success"] = successStr;
                     return RedirectToPage("/NextApprove/Index");
                 }
                 else
@@ -258,7 +291,39 @@ namespace SyscomBPM.Pages.OAS200.OAS0002
                 var saveResult = _bpmService.SaveDraft(User!.Identity!.Name, BbViewModel.RequisitionID, BbViewModel.Identify, renderData, BbViewModel.Comments ?? "");
                 if (saveResult.flowExec != null && saveResult.flowExec.result.status == "")
                 {
-                    TempData["success"] = "申請單已儲存";
+                    List<Toaster> toasterList = new List<Toaster>(); //讓前端葉面顯示右上角 Toastr 資訊
+                    var flowReached = saveResult.flowExec.result.flowReached;
+                    var flowReachedResult = flowReached.result;
+                    string successStr = "申請單已儲存";
+                    if (!string.IsNullOrEmpty(flowReachedResult))
+                    {
+
+                        var flowReachedResult2 = JsonConvert.DeserializeObject<BPMService.ApiModels.Flow.FlowReachedResult>(flowReachedResult);
+                        if (flowReachedResult2 != null)
+                        {
+                            var flowReachedResult3 = flowReachedResult2.FlowServiceFlowReached.result;
+                            if (flowReachedResult3 != null)
+                            {
+                                var eventInfo = flowReachedResult3.EventInfo;
+                                var nextApprovers = eventInfo.NextApprovers;
+                                MessageProvider messageProvider = flowReachedResult3.MessageProvider;
+                                toasterList = messageProvider.Toaster;
+                                if (nextApprovers.Count == 0)
+                                {
+                                    successStr = "申請單同意結束";
+                                }
+                                string toastContent = "";
+                                foreach (var t in toasterList)
+                                {
+
+                                    toastContent += t.Footer;
+                                }
+                                //successStr +="\n"+ toastContent;
+                                TempData["successContent"] = toastContent;
+                            }
+                        }
+                    }
+                    TempData["success"] = successStr;
                     return Redirect("/Draft/Index");
                 }
                 else
