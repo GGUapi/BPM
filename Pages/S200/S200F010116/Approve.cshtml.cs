@@ -1,18 +1,16 @@
 ﻿using BPMService.ApiModels.Flow;
+using BPMService.ApiModels.GetFormUI;
+using BPMService.ApiModels.Org;
+using BPMService.ApiModels.StageUI;
+using BPMService.ApiModels.UIBpmProfile;
+using BPMService.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
-using OASWeb.ApiModels.Flow;
-using OASWeb.ApiModels.GetFormUI;
-using OASWeb.ApiModels.Org;
-using OASWeb.ApiModels.StageUI;
-using OASWeb.ApiModels.UIBpmProfile;
-using OASWeb.Services;
 using SyscomBPM.Models;
-using SyscomBPM.Pages;
 using SyscomBPM.ViewModels;
 using SyscomBPM.ViewModels.OAS0002;
 using System.Text.Encodings.Web;
@@ -24,8 +22,8 @@ namespace SyscomBPM.Pages.S200.S200F010116
         private readonly OasDB _context;
         public List<CheckOptionModel> BroadcastAreas = new List<CheckOptionModel>();
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
-        private readonly ILogger<IndexModel> _logger;
-        private readonly IBPMService _bpmService;
+        private readonly ILogger<ApproveModel> _logger;
+        private readonly IBpmService _bpmService;
         private readonly UserManager<IdentityUser> _userManager;
         public List<Body> UIElements = new List<Body>();
         public IList<BpmHistoryData> BpmSignedHistory = new List<BpmHistoryData>();
@@ -38,7 +36,7 @@ namespace SyscomBPM.Pages.S200.S200F010116
         public IList<SelectListItem> CandidateAgentList { get; set; }
         public bool isDraft = false;
 
-        public ApproveModel(OasDB context, IBPMService service, UserManager<IdentityUser> userManager, ILogger<IndexModel> logger)
+        public ApproveModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<ApproveModel> logger)
         {
             _context = context;
             _bpmService = service;
@@ -54,7 +52,8 @@ namespace SyscomBPM.Pages.S200.S200F010116
 
         [BindProperty]
         public string? CandidateApproverID { get; set; }
-
+        [BindProperty]
+        public string? Candidate2FrontApproverID { get; set; }
         [BindProperty]
         public BbViewModel BbViewModel { get; set; } = default!;
         public OAS0002ViewModel a200F010116ViewModel { get; set; }
@@ -108,6 +107,7 @@ namespace SyscomBPM.Pages.S200.S200F010116
                         }
 
                         BbViewModel = new BbViewModel();
+                        BbViewModel.SerialID = requisitionInfo.SerialID;
                         BbViewModel.RequisitionID = id;
                         BbViewModel.Identify = identify;
                         BbViewModel.Applicant = formMaster.getBpmFormMaster.data[0].applicantID;
@@ -813,6 +813,61 @@ namespace SyscomBPM.Pages.S200.S200F010116
             }
             return Redirect("/NextApprove/Index");
             //return RedirectToPage("/Index");
+        }
+
+        /// <summary>
+        /// 臨時向前加簽
+        /// </summary>
+        /// <returns></returns>
+        public async Task<IActionResult> OnPostCandidate2FrontAsync()
+        {
+
+            BroadcastAreas = await _context.BroadCastAreas.Select(x => new CheckOptionModel
+            {
+                Id = "" + x.Id,
+                Name = x.Desc,
+            }).ToListAsync();
+            Languages = await _context.LanguageTypes.Select(x => new CheckOptionModel
+            {
+                Id = "" + x.Id,
+                Name = x.Desc,
+            }).ToListAsync();
+            TransferAgentList = _bpmService.GetTransferAgentList(BbViewModel.RequisitionID, User!.Identity!.Name, "");
+            CandidateAgentList = _bpmService.GetCandidateAgentList(BbViewModel.RequisitionID, User!.Identity!.Name, "");
+            RollbackAgentList = _bpmService.GetRollbackAgentList(BbViewModel.RequisitionID, User!.Identity!.Name);
+            BpmSignedHistory = _bpmService.GetBpmSignedHistory(BbViewModel.RequisitionID);
+            if (!ModelState.IsValid || BbViewModel == null)
+            {
+                return Page();
+            }
+
+            if (!string.IsNullOrEmpty(BbViewModel.RequisitionID))
+            {
+                //讀取UI資料
+                var user = await _context.AspNetUsers.Where(x => x.UserName == User.Identity!.Name).FirstOrDefaultAsync();
+                ProcessUpdateRenderData();
+                var candidateApproverInfo = _bpmService.GetMemberInfo(Candidate2FrontApproverID ?? "");
+                var approveRes = _bpmService.AssignCandidate2Front(User.Identity!.Name, Candidate2FrontApproverID, BbViewModel.RequisitionID);
+                if (approveRes != null && approveRes.approveCandidateList.result.successful)
+                {
+                    TempData["success"] = "申請單已加簽給[" + candidateApproverInfo.accountName + "]";
+                    //加簽後 回到 簽核畫面
+                    return Redirect("Approve?id=" + BbViewModel.RequisitionID + "&identify=" + BbViewModel.Identify);
+                }
+                else
+                {
+                    TempData["error"] = "申請單加簽給[" + candidateApproverInfo.accountName + "]失敗";
+                    return Page();
+                }
+            }
+            else
+            {
+                Console.WriteLine("RequisitionID:" + BbViewModel.RequisitionID);
+                var candidateApproverInfo = _bpmService.GetMemberInfo(Candidate2FrontApproverID ?? "");
+                TempData["error"] = "申請單加簽給[" + candidateApproverInfo.accountName + "]失敗";
+            }
+
+            return Page();
         }
 
         /// <summary>

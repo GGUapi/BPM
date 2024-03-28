@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using BPMService.Services;
+using BPMService.ViewModels;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using OASWeb.Services;
-using OASWeb.ViewModels;
 using SyscomBPM.Models;
 
 namespace SyscomBPM.Pages.Form
@@ -15,9 +9,9 @@ namespace SyscomBPM.Pages.Form
     public class IndexModel : PageModel
     {
         private readonly OasDB _context;
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         private readonly UserManager<IdentityUser> _userManager;
-        public IndexModel(OasDB context, IBPMService bPMService, UserManager<IdentityUser> userManager)
+        public IndexModel(OasDB context, IBpmService bPMService, UserManager<IdentityUser> userManager)
         {
             _context = context;
             _bpmService = bPMService;

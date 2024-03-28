@@ -1,15 +1,13 @@
 ﻿using System.Text.Encodings.Web;
 using BPMService.ApiModels.Flow;
+using BPMService.ApiModels.GetFormUI;
+using BPMService.ApiModels.StageUI;
+using BPMService.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
-using OASWeb.ApiModels.Flow;
-using OASWeb.ApiModels.FlowStart;
-using OASWeb.ApiModels.GetFormUI;
-using OASWeb.ApiModels.StageUI;
-using OASWeb.Services;
 using SyscomBPM.Models;
 using SyscomBPM.ViewModels;
 using SyscomBPM.ViewModels.S200F02001;
@@ -22,12 +20,12 @@ namespace SyscomBPM.Pages.S200.S200F020001
         public List<CheckOptionModel> BroadcastAreas = new List<CheckOptionModel>();
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
         public F020001ViewModel f020001ViewModel { get; set; }
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         private readonly UserManager<IdentityUser> _userManager;
-        private readonly ILogger<IndexModel> _logger;
+        private readonly ILogger<CreateModel> _logger;
         public List<Body> UIElements = new List<Body>();
         public Dictionary<string, FieldControl> SpecificUIControl = new Dictionary<string, FieldControl>();
-        public CreateModel(OasDB context, IBPMService service, UserManager<IdentityUser> userManager, ILogger<IndexModel> logger)
+        public CreateModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<CreateModel> logger)
         {
             _context = context;
             _bpmService = service;
@@ -89,7 +87,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
 
             try
             {
-                ProcessUpdateRenderData();
+             
                 try
                 {
                     string scheme = HttpContext.Request.Scheme; // http or https
@@ -104,6 +102,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
                 {
                     _logger.LogError(ex, "" + ex.Message);
                 }
+                ProcessUpdateRenderData();
                 var renderdata = "";
                 try
                 {

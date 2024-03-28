@@ -1,10 +1,11 @@
+using BPMService.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using OASWeb.Services;
 using RestSharp;
 using SyscomBPM.Data;
+using SyscomBPM.HrModels;
 using SyscomBPM.Models;
 using SyscomBPM.Services;
 using System.Reflection;
@@ -13,23 +14,35 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-
-//builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//    options.UseSqlServer(connectionString)); 
-//builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer(connectionString));
-
-//builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//    options.UseMySQL(connectionString)); 
-//builder.Services.AddDbContext<OasDB>(options => options.UseMySQL(connectionString));
+var hrConnectionString = builder.Configuration.GetConnectionString("HRConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseMySQL("Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true")); //"Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"
-builder.Services.AddDbContext<OasDB>(options => options.UseMySQL("Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"));//"Server=localhost;User ID=root;Password=12345678;Database=OASTIA;ConvertZeroDatetime=true;AllowZeroDateTime=true"
+    options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<HrDB>(options => options.UseSqlServer(hrConnectionString));
+
+
+#region 開發環境
+/*builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer("Server=localhost;Initial Catalog=OAS_TIA;Persist Security Info=False;User ID=sa;Password=P@ssw0rd;Encrypt=False;TrustServerCertificate=True")); 
+builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer("Server=localhost;Initial Catalog=OAS_TIA;Persist Security Info=False;User ID=sa;Password=P@ssw0rd;Encrypt=False;TrustServerCertificate=True"));
+builder.Services.AddDbContext<HrDB>(options => options.UseSqlServer("Server=localhost;Initial Catalog=HRIS_TIA;Persist Security Info=False;User ID=sa;Password=P@ssw0rd;Encrypt=False;TrustServerCertificate=True"));
+*/
+#endregion
+
+#region 桃機環境
+/*builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer("Server=localhost;Initial Catalog=OAS_TIA;Persist Security Info=False;User ID=NewType;Password=New@type;Encrypt=False;TrustServerCertificate=True"));
+builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer("Server=localhost;Initial Catalog=OAS_TIA;Persist Security Info=False;User ID=NewType;Password=New@type;Encrypt=False;TrustServerCertificate=True"));
+builder.Services.AddDbContext<HrDB>(options => options.UseSqlServer("Server=localhost;Initial Catalog=HRIS_TIA;Persist Security Info=False;User ID=NewType;Password=New@type;Encrypt=False;TrustServerCertificate=True"));
+*/
+#endregion
 
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddTransient<IMailService, MailService>();
-builder.Services.AddScoped<IBPMService, OASWeb.Services.BPMService>();
+builder.Services.AddScoped<IBpmService, BPMService.Services.BpmService>();
+builder.Services.AddScoped<ISyncService, BPMService.Services.SyncService>();
 //builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
 //    .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
@@ -123,7 +136,7 @@ builder.Services.AddSwaggerGen(c =>
         {
             Name = "Albert Hsu",
             Email = "kl_hsu@syscom.com.tw",
-           // Url = new Uri("https://igouist.github.io/about/"),
+            // Url = new Uri("https://igouist.github.io/about/"),
         }
         //License = new OpenApiLicense
         //{
@@ -143,7 +156,7 @@ builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.AddDebug();
 builder.Logging.AddEventSourceLogger();
-builder.Logging.AddFilter("Logs/oasweb-{Date}.txt",LogLevel.Debug); // 例如使用文件日誌
+builder.Logging.AddFilter("Logs/oasweb-{Date}.txt", LogLevel.Debug); // 例如使用文件日誌
 
 var app = builder.Build();
 app.UseSwagger();
@@ -152,7 +165,7 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment()||app.Environment.IsStaging())
+if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
 {
     app.UseMigrationsEndPoint();
     app.UseDeveloperExceptionPage();

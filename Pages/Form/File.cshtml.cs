@@ -1,23 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Http;
-using System;
-using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Threading.Tasks;
 using Newtonsoft.Json;
-using OASWeb.ApiModels.File;
-using System.Collections.Generic;
-using OASWeb.Services;
-using Microsoft.Extensions.Hosting;
+using BPMService.Services;
+using BPMService.ApiModels.File;
 namespace SyscomBPM.Pages.Form
 {
     public class FileModel : PageModel
     {
         private readonly IHttpClientFactory _clientFactory;
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         public readonly AlbumModel model;
-        public FileModel(IHttpClientFactory clientFactory, IBPMService bPMService)
+        public FileModel(IHttpClientFactory clientFactory, IBpmService bPMService)
         {
             _clientFactory = clientFactory;
             _bpmService = bPMService;

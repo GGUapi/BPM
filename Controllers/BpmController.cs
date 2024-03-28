@@ -1,14 +1,5 @@
-﻿using App_Code.ApiModels.Guid;
-using BPMService.ApiModels.Org;
-using Microsoft.AspNetCore.Http;
+﻿using BPMService.Services;
 using Microsoft.AspNetCore.Mvc;
-using OASWeb.ApiModels.FlowStart;
-using OASWeb.ApiModels.UIBpmProfile;
-using OASWeb.Services;
-using OASWeb.ViewModels;
-using OASWeb.ViewModels.ApproveList;
-using OASWeb.ViewModels.Draft;
-using OASWeb.ViewModels.Reject;
 //using Swashbuckle.AspNetCore.Annotations;
 
 namespace SyscomBPM.Controllers
@@ -21,9 +12,9 @@ namespace SyscomBPM.Controllers
     public class BpmController : ControllerBase
     {
 
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         private readonly ILogger<BpmController> _logger;
-        public BpmController(IBPMService bpmService, ILogger<BpmController> logger)
+        public BpmController(IBpmService bpmService, ILogger<BpmController> logger)
         {
             _bpmService = bpmService;
             _logger = logger;
@@ -65,7 +56,7 @@ namespace SyscomBPM.Controllers
         }
 
         /// <summary>
-        /// 刪除草稿
+        /// 刪除草稿，在申請單尚未送出簽核時才可以使用的Api
         /// </summary>
         /// <param name="accountID">填單人帳號</param>
         /// <param name="uniqueID">申請單序號 GUID</param>
@@ -126,12 +117,12 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 撤銷申請單
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="requisitionID"></param>
-        /// <param name="remark"></param>
+        /// <param name="accountID">申請人，簽核人帳號</param>
+        /// <param name="requisitionID">申請單序號</param>
+        /// <param name="remark">撤銷原因</param>
         /// <returns></returns>
         /// <remarks>
-        /// 
+        /// 簽核階段，申請人或簽核人可以使用此方法撤銷申請單
         /// 
         /// </remarks>
         /// <response code="200">回傳結果</response>
@@ -221,11 +212,11 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 申請單-駁回結束
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="requisitionID"></param>
-        /// <param name="identify"></param>
+        /// <param name="accountID">簽核人帳號</param>
+        /// <param name="requisitionID">申請單序號</param>
+        /// <param name="identify">申請單識別碼</param>
         /// <param name="comment">駁回意見(必填)</param>
-        /// <param name="renderData"></param>
+        /// <param name="renderData">申請單內容</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -253,10 +244,12 @@ namespace SyscomBPM.Controllers
 
         /// <summary>
         /// 申請單 向前 臨時加簽，需要其他人會簽時使用本 API,將申請單轉送給 指派的簽核人會簽
+        /// 向前加簽的邏輯是，如果你指定加簽給某個部門的人，該部門的人要先簽核後，才會回到原簽核人手上，同意後往下一關走。
+        /// 
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="candidateApproverID"></param>
-        /// <param name="requisitionID"></param>
+        /// <param name="accountID">簽核人帳號</param>
+        /// <param name="candidateApproverID">指定加簽人帳號</param>
+        /// <param name="requisitionID">申請單序號</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -264,7 +257,7 @@ namespace SyscomBPM.Controllers
         /// </remarks>
         /// <response code="200">回傳結果</response>
         /// <response code="500">系統錯誤</response>
-        [HttpPost("AssignCandidate")]
+        [HttpPost("AssignCandidate2Front")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public IActionResult AssignCandidate2Front(string accountID, string candidateApproverID, string requisitionID)
@@ -283,12 +276,12 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 申請單 臨時加簽，需要其他人會簽時使用本 API,將申請單轉送給 指派的簽核人會簽
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="candidateApproverID"></param>
-        /// <param name="requisitionID"></param>
+        /// <param name="accountID">簽核人帳號</param>
+        /// <param name="candidateApproverID">指定加簽人帳號</param>
+        /// <param name="requisitionID">申請單序號</param>
         /// <returns></returns>
         /// <remarks>
-        /// 
+        /// 申請單做此加簽操作時，如果指派給會簽的人後，自己要先做簽核同意，才會在被指定加簽的人畫面上看到這張待簽核表單，該員簽核後，送往該員的主管繼續簽核，完成最後一關時，為同意結束。       
         /// 
         /// </remarks>
         /// <response code="200">回傳結果</response>
@@ -311,7 +304,7 @@ namespace SyscomBPM.Controllers
         }
 
 
-        /// <summary>
+        /*/// <summary>
         /// 申請單簽核-同意
         /// </summary>
         /// <param name="approverID"></param>
@@ -325,30 +318,30 @@ namespace SyscomBPM.Controllers
         /// </remarks>
         /// <response code="200">回傳結果</response>
         /// <response code="500">系統錯誤</response>
-        [HttpPost("FlowApproveAgreeSimple")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult FlowApproveAgreeSimple(string approverID, string requisitionID, string comment, string renderData)
-        {
-            try
-            {
-                var result = _bpmService.FlowApproveAgreeSimple(approverID, requisitionID, comment, renderData);
-                return Ok(result);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error FlowApprove Agree");
-                return StatusCode(500, "Internal server error");
-            }
-        }
-
+        //[HttpPost("FlowApproveAgreeSimple")]
+        //[ProducesResponseType(StatusCodes.Status200OK)]
+        //[ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        //public IActionResult FlowApproveAgreeSimple(string approverID, string requisitionID, string comment, string renderData)
+        //{
+        //    try
+        //    {
+        //        var result = _bpmService.FlowApproveAgreeSimple(approverID, requisitionID, comment, renderData);
+        //        return Ok(result);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _logger.LogError(ex, "Error FlowApprove Agree");
+        //        return StatusCode(500, "Internal server error");
+        //    }
+        //}
+        */
         /// <summary>
         /// 申請單簽核-同意
         /// </summary>
-        /// <param name="approverID"></param>
-        /// <param name="requisitionID"></param>
-        /// <param name="comment"></param>
-        /// <param name="renderData"></param>
+        /// <param name="approverID">簽核人帳號</param>
+        /// <param name="requisitionID">申請單序號</param>
+        /// <param name="comment">簽核意見</param>
+        /// <param name="renderData">申請單內容</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -373,107 +366,6 @@ namespace SyscomBPM.Controllers
             }
         }
 
-        /// <summary>
-        /// 新增部門資料
-        /// </summary>
-        ///<param name="deptReq">部門資料</param>
-        /// <remarks>
-        /// 
-        /// 
-        /// 
-        /// </remarks>
-        /// <returns>
-        /// 
-        /// </returns>
-        /// <response code="200">回傳儲存結果</response>
-        /// <response code="500">系統錯誤</response>
-        [HttpPost("InsertDept")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult InsertDept(DeptInsertReq deptReq)
-        {
-            try
-            {
-                // <param name="accountID">登入使用者帳號</param>
-                // <param name="deptID">部門代碼</param>
-                // <param name="deptName">部門名稱</param>
-                // <param name="parentDeptID">上層部門</param>
-                // <param name="supervisorID">部門主管</param>
-                // <param name="remark">說明</param>
-                // <param name="isenabled">是否啟用 預設 1 啟用 0: 未啟用</param>
-                var result = _bpmService.InsertDept(deptReq.accountID, deptReq.deptID, deptReq.deptName, deptReq.parentDeptID ?? "", deptReq.supervisorID ?? "", deptReq.remark ?? "", deptReq.isenabled);
-                return Ok(result);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving applicant data list");
-                return StatusCode(500, "Internal server error");
-            }
-
-        }
-        /// <summary>
-        /// 修改部門資料
-        /// </summary>
-        ///<param name="deptReq">部門資料</param>      
-        /// <remarks>
-        /// 
-        /// 
-        /// 
-        /// </remarks>
-        /// <returns>
-        /// 
-        /// </returns>
-        /// <response code="200">回傳儲存結果</response>
-        /// <response code="500">系統錯誤</response>
-        [HttpPost("UpdateDept")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult UpdateDept(DeptUpdateReq deptReq)
-        {
-            try
-            {
-                // <param name="accountID">登入使用者帳號</param>        
-                // <param name="deptID">部門代碼</param>
-                // <param name="deptName">部門名稱</param>
-                // <param name="parentDeptID">上層部門代碼</param>
-                // <param name="supervisorID">主管帳號</param>
-                // <param name="remark">說明</param>
-                // <param name="isenabled">是否啟用，預設是 1 啟用</param>
-
-                var result = _bpmService.InsertDept(deptReq.accountID, deptReq.deptID, deptReq.deptName, deptReq.parentDeptID ?? "", deptReq.supervisorID ?? "", deptReq.remark ?? "", deptReq.isenabled);
-                return Ok(result);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving applicant data list");
-                return StatusCode(500, "Internal server error");
-            }
-
-        }
-
-        /// <summary>
-        /// 刪除部門資料
-        /// </summary>     
-        /// <param name="deptID">部門代碼</param>
-        /// <returns></returns>
-        /// <response code="200">回傳儲存結果</response>
-        /// <response code="500">系統錯誤</response>
-        [HttpPost("DeleteDept")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult DeleteDept(string deptID)
-        {
-            try
-            {
-                var result = _bpmService.DeleteDept(deptID);
-                return Ok(result);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving applicant data list");
-                return StatusCode(500, "Internal server error");
-            }
-        }
 
 
     }

@@ -2,23 +2,13 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 #nullable disable
 
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 using System.Text;
-using System.Text.Encodings.Web;
-using System.Threading;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
-using Microsoft.Extensions.Logging;
-using OASWeb.Services;
 using SyscomBPM.Models;
 
 namespace SyscomBPM.Areas.Identity.Pages.Account
@@ -92,7 +82,7 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
             //public string PhoneNumber { get; set; }
 
             [Required(ErrorMessage = "必填欄位")]
-            [StringLength(10, ErrorMessage = "{0} 必須介於 {2} 到 {1} 之間", MinimumLength = 6)]
+            [StringLength(16, ErrorMessage = "{0} 必須介於 {2} 到 {1} 之間", MinimumLength = 6)]
             [Display(Name = "員工編號")]
             public string EmpId { get; set; }
 

@@ -1,0 +1,244 @@
+﻿@page
+@model SyscomBPM.Pages.Dept.CreateModel
+
+@{
+    ViewData["Title"] = "新增部門資料";
+}
+<!-- 手機用breadcrumb -->
+<ul class="breadcrumb cellphone">
+    <li><a href="#">辦公室行政支援作業</a></li>
+    <li><a href="#">@ViewData["Title"]</a></li>
+    <li>
+        <a href="#" class="active page-list">辦公室行政支援作業</a>
+        <a href="#" class="active pageB">@ViewData["Title"]</a>
+    </li>
+</ul>
+
+<!-- 共用banner,其他區域 -->
+<div class="banner">
+</div>
+<div class="another-area page-addbox-flex">
+    <!--標題-->
+    <h2 class="page-list page-add-title">
+        <div class="page-titlebox">
+            <span class="page-title">@ViewData["Title"]</span>
+            <div class="line"></div>
+        </div>
+    </h2>
+    <!--標題end-->    
+    <form id="theForm" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="DeptViewModel.AutoCounter" type="hidden" />        
+        <!--頁面內容-->
+        <div class="wrapper page-content">
+            <div class="group-content">
+                <div class="group-content-box">
+                    <h2 class="page-list page-add-title">
+                        <div class="page-titlebox">
+                            @*   <span class="page-title">@ViewData["Title"]</span> *@
+                            <div class="line"></div>
+                        </div>
+                    </h2>
+                    <div class="inputbox-group">
+                        <ul>
+
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.DeptViewModel.DeptID)
+                                </div>
+                                <input asp-for="DeptViewModel.DeptID" class="input-size-1 input-gray input-style" />
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.DeptViewModel.DeptName)
+                                </div>
+                                <input asp-for="DeptViewModel.DeptName" class="input-size-1 input-gray input-style"/>
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.DeptViewModel.GradeID)
+                                </div>                                                                
+                                <select asp-for="DeptViewModel.GradeID" class="select-style input-large input-size-1" asp-items="Model.DeptGradeList">
+                                    <option value="">-- 選擇 --</option>
+                                </select>
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.DeptViewModel.Boss)
+                                </div>                                
+                                <select asp-for="DeptViewModel.Boss" class="select-style input-large input-size-1" asp-items="Model.BossList">
+                                    <option value="">-- 選擇 --</option>
+                                </select>
+                            </li>
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue ">
+                                    @Html.DisplayNameFor(m => m.DeptViewModel.Remark)
+                                </div>
+                                <textarea asp-for="DeptViewModel.Remark" class="input-size-1 input-gray input-style input-date" />
+                            </li>                                                   
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!--頁面內容end-->       
+        <!--按鈕-->
+        <div class="page-add-btnbox  ">
+            <div class="line"></div>           
+            <div class="group">
+                <button type="button" id="btnSubmit" class="btn-style btn-c-green btn-p-w" asp-page-handler="Create">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>送出申請單</span>
+                </button>
+                <button type="button" id="btnSaveDraft" class="btn-style btn-c-green btn-p-w" asp-page-handler="SaveDraft">
+                    <i class="fa-regular fa-floppy-disk"></i>
+                    <span>儲存草稿</span>
+                </button>
+                <button type="button" id="btnForeseeNextSigner" class="btn-style btn-c-blue btn-p-w">
+                    <i class="fa-regular fa-eye"></i>
+                    <span>檢視下一步驟簽核人</span>
+                </button>
+                <button type="button" id="btnForeseeSigners" class="btn-style btn-c-blue btn-p-w" onclick="viewForeseeSigners()">
+                    <i class="fa-regular fa-eye"></i>
+                    <span>預見所有簽核人</span>
+                </button>
+                <span class="button-group">
+                    <button type="reset" class="btn-style btn-c-gray-deep btn-p-w">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>重設</span>
+                    </button>
+                    <button type="button" class="btn-style btn-c-green  btn-p-w" onclick="location.href='/Form/Index'">
+                        <i class="fa-solid fa-list"></i>
+                        <span>回到列表頁</span>
+                    </button>                    
+                </span>
+            </div>
+        </div>
+        <!--按鈕-->
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-datepicker.min.css" asp-append-version="true" />
+    <link href="~/lib/fontawesome-free-6.5.1-web/css/all.css" rel="stylesheet" />
+    <script src="~/lib/bootstrap/bootstrap-datepicker.min.js"></script>
+    <script src="~/lib/fontawesome-free-6.5.1-web/js/all.js"></script>
+    <script src="~/js/sweetalert2.all.min.js"></script>
+    <link href="~/css/sweetalert2.min.css" rel="stylesheet" />
+    <style>
+        .input-group-append {
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+
+
+        $(function () {
+            $.fn.datepicker.defaults.format = "yyyy-mm-dd";
+            $('#datepicker').datepicker({
+                dateFormat: "yyyy-mm-dd"
+            });
+            $('#datepicker2').datepicker({
+                dateFormat: "yyyy-mm-dd"
+            });
+           
+
+            $("#btnSubmit").click(function () {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: "btn btn-success",
+                        cancelButton: "btn btn-danger"
+                    },
+                    buttonsStyling: true
+                });
+                swalWithBootstrapButtons.fire({
+                    title: "新增部門",
+                    html: "是否新增部門",
+                    icon: "info",
+                    showCancelButton: true,
+                    confirmButtonText: "是",
+                    cancelButtonText: "取消",
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        //Ajax 送出表單資料
+                        var f = $("#theForm");
+                        f.attr('action', 'Create?handler=Create');
+                        f.submit();
+                    } else if (
+                        /* Read more about handling dismissals below */
+                        result.dismiss === Swal.DismissReason.cancel
+                    ) {
+                    }
+                });
+
+
+            });
+        });
+
+        function viewForeseeSigners() {
+            console.log("viewForeseeSigners...................");
+        
+        }
+    </script>
+}
+@section toast {
+
+    @if (TempData["success"] != null)
+    {
+        <script type="text/javascript">
+            $(function () {
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: "top-end",
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.onmouseenter = Swal.stopTimer;
+                        toast.onmouseleave = Swal.resumeTimer;
+                    }
+                });
+                Toast.fire({
+                    icon: "success",
+                    title: "@TempData["success"]"
+                });
+            });
+        </script>
+        
+        TempData["success"] = null;
+    }
+    @if (TempData["error"] != null)
+    {
+        <script type="text/javascript">
+            $(function () {
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: "top-end",
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.onmouseenter = Swal.stopTimer;
+                        toast.onmouseleave = Swal.resumeTimer;
+                    }
+                });
+                Toast.fire({
+                    icon: "error",
+                    title: "@TempData["error"]"
+                });
+            });
+        </script>
+        TempData["error"] = null;
+    }
+
+
+}

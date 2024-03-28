@@ -1,15 +1,13 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using BPMService.ApiModels.GetFormUI;
+using BPMService.ApiModels.StageUI;
+using BPMService.ApiModels.UIBpmProfile;
+using BPMService.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
-using OASWeb.ApiModels.GetFormUI;
-using OASWeb.ApiModels.NextApprove;
-using OASWeb.ApiModels.StageUI;
-using OASWeb.ApiModels.UIBpmProfile;
-using OASWeb.Services;
 using SyscomBPM.Models;
-using SyscomBPM.Pages;
 using SyscomBPM.ViewModels;
 using SyscomBPM.ViewModels.OAS0002;
 
@@ -21,15 +19,15 @@ namespace SyscomBPM.Pages.S200.S200F020001
         public List<CheckOptionModel> BroadcastAreas = new List<CheckOptionModel>();
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
         public IList<BpmHistoryData> BpmSignedHistory = new List<BpmHistoryData>();
-        private readonly IBPMService _bpmService;
-        private readonly ILogger<IndexModel> _logger;
+        private readonly IBpmService _bpmService;
+        private readonly ILogger<DetailModel> _logger;
         private readonly UserManager<IdentityUser> _userManager;
         public List<Body> UIElements = new List<Body>();
         public string ReturnURL { get; set; }
         public Dictionary<string, FieldControl> SpecificUIControl = new Dictionary<string, FieldControl>();
         public bool isDraft = false;
 
-        public DetailModel(OasDB context, IBPMService service, UserManager<IdentityUser> userManager, ILogger<IndexModel> logger)
+        public DetailModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<DetailModel> logger)
         {
             _context = context;
             _bpmService = service;

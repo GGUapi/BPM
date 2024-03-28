@@ -1,4 +1,6 @@
 ﻿@using System.Globalization
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
 <!DOCTYPE html>
 <html lang="zh-tw">
 
@@ -187,8 +189,10 @@
                 }
             });
 
-            var readToasterBankUrl = 'https://localhost:7288/api/bpmQuery/ReadToasterBank'; //'(Model._configuration["ReadToasterBankUrl"] ?? "")';
-            //var readToasterBankUrl = 'https://172.16.123.172:85/api/bpmQuery/ReadToasterBank';
+            
+            var readToasterBankUrl = 'http://172.16.123.172:85/api/bpmQuery/ReadToasterBank';// '@(Configuration["ReadToasterBankUrl"] ?? "")';
+            console.log("readToasterBankUrl >>>" + readToasterBankUrl);
+            
             var acct = '@(User!.Identity!.Name)';
             if (acct != '') {
                 var settings = {

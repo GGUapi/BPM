@@ -1,16 +1,14 @@
 ﻿using BPMService.ApiModels.Flow;
+using BPMService.ApiModels.GetFormUI;
+using BPMService.ApiModels.StageUI;
+using BPMService.ApiModels.UIBpmProfile;
+using BPMService.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
-using OASWeb.ApiModels.Flow;
-using OASWeb.ApiModels.GetFormUI;
-using OASWeb.ApiModels.StageUI;
-using OASWeb.ApiModels.UIBpmProfile;
-using OASWeb.Services;
 using SyscomBPM.Models;
-using SyscomBPM.Pages;
 using SyscomBPM.ViewModels;
 using SyscomBPM.ViewModels.OAS0002;
 using System.Text.Encodings.Web;
@@ -22,15 +20,15 @@ namespace SyscomBPM.Pages.S200.S200F010116
         private readonly OasDB _context;
         public List<CheckOptionModel> BroadcastAreas = new List<CheckOptionModel>();
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
-        private readonly IBPMService _bpmService;
-        private readonly ILogger<IndexModel> _logger;
+        private readonly IBpmService _bpmService;
+        private readonly ILogger<EditModel> _logger;
         private readonly UserManager<IdentityUser> _userManager;
         public IList<BpmHistoryData> BpmSignedHistory = new List<BpmHistoryData>();
         public List<Body> UIElements = new List<Body>();
         public Dictionary<string, FieldControl> SpecificUIControl = new Dictionary<string, FieldControl>();
         [BindProperty]
         public string? DynamicApproverID { get; set; }
-        public EditModel(OasDB context, IBPMService service, UserManager<IdentityUser> userManager, ILogger<IndexModel> logger)
+        public EditModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<EditModel> logger)
         {
             _context = context;
             _bpmService = service;

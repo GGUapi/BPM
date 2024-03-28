@@ -8,6 +8,9 @@ namespace SyscomBPM.ViewModels.S200F02001
     public class BbViewModel
     {
 
+        [DisplayName("新人類申請單編號")]
+        public string? SerialID { get; set; }
+
         [DisplayName("表單唯一識別碼")]
         public string? RequisitionID { get; set; }
 

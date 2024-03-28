@@ -1,0 +1,59 @@
+﻿@page
+@model SyscomBPM.Pages.Shared.Components.Toastr.IndexModel
+@section scripts {
+
+    <script>
+        $(document).ready(function () {
+            toasterNotify();
+        });
+
+        function toasterNotify() {
+            const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.onmouseenter = Swal.stopTimer;
+                    toast.onmouseleave = Swal.resumeTimer;
+                }
+            });
+
+
+            var readToasterBankUrl = '@(ViewData["ReadToasterBankUrl"])';
+            console.log("readToasterBankUrl======" + readToasterBankUrl);
+            var acct = '@(User!.Identity!.Name)';
+            if (acct != '') {
+                var settings = {
+                    "url": readToasterBankUrl + "?accountID=" + acct,
+                    "method": "GET",
+                    "timeout": 0,
+                };
+                $.ajax(settings).done(function (response) {
+                    console.log("response>>>>> " + JSON.stringify(response));
+                    //{ "readToasterBank": { "data": [], "successful": true, "message": null } }
+                    var resDataList = response.readToasterBank.data;
+                    if (resDataList.length > 0) {
+                        $.each(resDataList, function (index, item) {
+                            Toast.fire({
+                                icon: "success",// item.toasterType,
+                                //type: 'info';// item.toasterType,
+                                title: item.title,
+                                html: item.message
+                            });
+                        });
+
+
+
+                    }
+                });
+            }
+        }
+
+
+
+    </script>
+
+
+}

@@ -1,12 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
+using BPMService.Services;
+using BPMService.ViewModels.Draft;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using OASWeb.Services;
-using OASWeb.ViewModels.ApproveList;
-using OASWeb.ViewModels.Draft;
-using OASWeb.ViewModels.Reject;
-using OASWeb.ViewModels;
-using OASWeb.ApiModels.NextApprove;
-using Org.BouncyCastle.Utilities;
 using SyscomBPM.Models;
 
 namespace SyscomBPM.Pages.Draft
@@ -14,9 +8,9 @@ namespace SyscomBPM.Pages.Draft
     public class IndexModel : PageModel
     {
         private readonly OasDB _context;
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         public IList<DraftViewModel> Drafts = new List<DraftViewModel>();
-        public IndexModel(OasDB context, IBPMService bpmService)
+        public IndexModel(OasDB context, IBpmService bpmService)
         {
             _context = context;
             _bpmService = bpmService;

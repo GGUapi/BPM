@@ -7,24 +7,33 @@
 		<UserSecretsId>aspnet-SyscomBPM-083fb65c-e940-4139-99d4-0d5b8a391006</UserSecretsId>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<NoWarn>$(NoWarn);1591</NoWarn>
+		<Configurations>Debug;Release;TIA_UAT;TIA_PROD;Development</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='TIA_PROD|AnyCPU'">
+	  <Optimize>True</Optimize>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<Compile Remove="ApiModels\**" />
 		<Compile Remove="Data\Migrations\**" />
 		<Compile Remove="Migrations\MySQlMigrate\**" />
+		<Compile Remove="Pages\OAS200\**" />
 		<Compile Remove="ViewModels\**" />
 		<Content Remove="ApiModels\**" />
 		<Content Remove="Data\Migrations\**" />
 		<Content Remove="Migrations\MySQlMigrate\**" />
+		<Content Remove="Pages\OAS200\**" />
 		<Content Remove="ViewModels\**" />
 		<EmbeddedResource Remove="ApiModels\**" />
 		<EmbeddedResource Remove="Data\Migrations\**" />
 		<EmbeddedResource Remove="Migrations\MySQlMigrate\**" />
+		<EmbeddedResource Remove="Pages\OAS200\**" />
 		<EmbeddedResource Remove="ViewModels\**" />
 		<None Remove="ApiModels\**" />
 		<None Remove="Data\Migrations\**" />
 		<None Remove="Migrations\MySQlMigrate\**" />
+		<None Remove="Pages\OAS200\**" />
 		<None Remove="ViewModels\**" />
 	</ItemGroup>
 
@@ -37,6 +46,7 @@
 
 	<ItemGroup>
 	  <Compile Include="ViewModels\CheckOptionModel.cs" />
+	  <Compile Include="ViewModels\Dept\DeptViewModel.cs" />
 	  <Compile Include="ViewModels\OAS0002\BbViewModel.cs" />
 	  <Compile Include="ViewModels\OAS0002\OAS0002ViewModel.cs" />
 	  <Compile Include="ViewModels\S200F020001\BbViewModel.cs" />
@@ -85,7 +95,9 @@
 	<ItemGroup>
 		<Folder Include="Migrations\" />
 		<Folder Include="Migrations\MySQlAppMigrate\" />
-		<Folder Include="Pages\OAS200\OAS0001\" />
+		<Folder Include="Models\Hr\" />
+		<Folder Include="HrModels\" />
+		<Folder Include="Pages\S200\S200F020002\" />
 		<Folder Include="ViewModels\S200F010116\" />
 		<Folder Include="wwwroot\uploads\" />
 	</ItemGroup>

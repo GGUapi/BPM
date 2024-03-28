@@ -1,0 +1,257 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace SyscomBPM.HrModels;
+
+public partial class EmpOvertimeRelay
+{
+    public int Id { get; set; }
+
+    /// <summary>
+    /// 表單編號
+    /// </summary>
+    public string? FormNo { get; set; }
+
+    /// <summary>
+    /// 員工代碼
+    /// </summary>
+    public int EmpDataId { get; set; }
+
+    /// <summary>
+    /// 開始日期
+    /// </summary>
+    public DateTime BeginTime { get; set; }
+
+    /// <summary>
+    /// 結束日期
+    /// </summary>
+    public DateTime EndTime { get; set; }
+
+    /// <summary>
+    /// 出勤部門代碼
+    /// </summary>
+    public int? SupportDeptId { get; set; }
+
+    /// <summary>
+    /// 加班原因代碼
+    /// </summary>
+    public int? OvertimeId { get; set; }
+
+    /// <summary>
+    /// 檢查註記
+    /// </summary>
+    public bool CheckFlag { get; set; }
+
+    /// <summary>
+    /// 加班申請時數
+    /// </summary>
+    public double? OvertimeApplication { get; set; }
+
+    /// <summary>
+    /// 加班實際時數
+    /// </summary>
+    public double? OvertimeReal { get; set; }
+
+    /// <summary>
+    /// 加班時數
+    /// </summary>
+    public double? OvertimeHours { get; set; }
+
+    /// <summary>
+    /// 核准(y:是/n:否)
+    /// </summary>
+    public string? Approved { get; set; }
+
+    /// <summary>
+    /// 是否轉補休
+    /// </summary>
+    public bool ToRest { get; set; }
+
+    public bool ToPay { get; set; }
+
+    /// <summary>
+    /// 是否用餐
+    /// </summary>
+    public string? HaveDinning { get; set; }
+
+    /// <summary>
+    /// 誤餐費
+    /// </summary>
+    public bool EatFee { get; set; }
+
+    /// <summary>
+    /// 免稅加班時數
+    /// </summary>
+    public double? H1 { get; set; }
+
+    /// <summary>
+    /// 免稅加班時數
+    /// </summary>
+    public double? H2 { get; set; }
+
+    /// <summary>
+    /// 免稅加班時數
+    /// </summary>
+    public double? H3 { get; set; }
+
+    /// <summary>
+    /// 免稅加班時數
+    /// </summary>
+    public double? H4 { get; set; }
+
+    /// <summary>
+    /// 免稅加班時數
+    /// </summary>
+    public double? H5 { get; set; }
+
+    /// <summary>
+    /// 應稅加班時數
+    /// </summary>
+    public double? Th1 { get; set; }
+
+    /// <summary>
+    /// 應稅加班時數
+    /// </summary>
+    public double? Th2 { get; set; }
+
+    /// <summary>
+    /// 應稅加班時數
+    /// </summary>
+    public double? Th3 { get; set; }
+
+    /// <summary>
+    /// 應稅加班時數
+    /// </summary>
+    public double? Th4 { get; set; }
+
+    /// <summary>
+    /// 應稅加班時數
+    /// </summary>
+    public double? Th5 { get; set; }
+
+    /// <summary>
+    /// 各級加班費率
+    /// </summary>
+    public double? Rate1 { get; set; }
+
+    /// <summary>
+    /// 各級加班費率
+    /// </summary>
+    public double? Rate2 { get; set; }
+
+    /// <summary>
+    /// 各級加班費率
+    /// </summary>
+    public double? Rate3 { get; set; }
+
+    /// <summary>
+    /// 各級加班費率
+    /// </summary>
+    public double? Rate4 { get; set; }
+
+    /// <summary>
+    /// 各級加班費率
+    /// </summary>
+    public double? Rate5 { get; set; }
+
+    /// <summary>
+    /// 建立日期
+    /// </summary>
+    public DateTime? CreateDate { get; set; }
+
+    /// <summary>
+    /// 建立人員代碼
+    /// </summary>
+    public int? CreateUserId { get; set; }
+
+    /// <summary>
+    /// 已付款註記
+    /// </summary>
+    public string? PayFlag { get; set; }
+
+    /// <summary>
+    /// 發薪批號
+    /// </summary>
+    public string? SalaryFormNo { get; set; }
+
+    /// <summary>
+    /// 是否需上班
+    /// </summary>
+    public bool? WorkFlag { get; set; }
+
+    public string? OffType { get; set; }
+
+    /// <summary>
+    /// 自動註記
+    /// </summary>
+    public string? AutoFlag { get; set; }
+
+    /// <summary>
+    /// 用餐時間
+    /// </summary>
+    public double? CutTime { get; set; }
+
+    /// <summary>
+    /// 備註
+    /// </summary>
+    public string? Remark { get; set; }
+
+    /// <summary>
+    /// 工作時數
+    /// </summary>
+    public double? WorkHours { get; set; }
+
+    /// <summary>
+    /// 應稅金額
+    /// </summary>
+    public double? TaxAmt { get; set; }
+
+    /// <summary>
+    /// 免稅金額
+    /// </summary>
+    public double? NtaxAmt { get; set; }
+
+    public int? SignEmpDataId { get; set; }
+
+    public DateTime? AssignedDate { get; set; }
+
+    public DateTime? ApprovedDate { get; set; }
+
+    public string? SignStatus { get; set; }
+
+    /// <summary>
+    /// 代申請人員工代碼
+    /// </summary>
+    public int? ApplyEmpDataId { get; set; }
+
+    /// <summary>
+    /// 註銷狀態(1:後台刪除 2:員工銷單)
+    /// </summary>
+    public string? Cancel { get; set; }
+
+    /// <summary>
+    /// 員工班表明細ID
+    /// </summary>
+    public int? EmpScheduleDetailId { get; set; }
+
+    /// <summary>
+    /// 作息類別代碼
+    /// </summary>
+    public int? TimetableId { get; set; }
+
+    public virtual EmpDatum? ApplyEmpData { get; set; }
+
+    public virtual User? CreateUser { get; set; }
+
+    public virtual EmpDatum EmpData { get; set; } = null!;
+
+    public virtual ICollection<EmpOvertime> EmpOvertimes { get; set; } = new List<EmpOvertime>();
+
+    public virtual EmpScheduleDetail? EmpScheduleDetail { get; set; }
+
+    public virtual Overtime? Overtime { get; set; }
+
+    public virtual Dept? SupportDept { get; set; }
+
+    public virtual Timetable? Timetable { get; set; }
+}

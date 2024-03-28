@@ -1,11 +1,5 @@
-﻿using BPMService.ApiModels.Org;
-using Microsoft.AspNetCore.Http;
+﻿using BPMService.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Identity.Client;
-using OASWeb.ApiModels.FlowStart;
-using OASWeb.ApiModels.UIBpmProfile;
-using OASWeb.Services;
-using System;
 
 namespace SyscomBPM.Controllers
 {
@@ -17,9 +11,9 @@ namespace SyscomBPM.Controllers
     public class BpmQueryController : ControllerBase
     {
 
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         private readonly ILogger<BpmQueryController> _logger;
-        public BpmQueryController(IBPMService bpmService, ILogger<BpmQueryController> logger)
+        public BpmQueryController(IBpmService bpmService, ILogger<BpmQueryController> logger)
         {
             _bpmService = bpmService;
             _logger = logger;
@@ -58,12 +52,12 @@ namespace SyscomBPM.Controllers
             }
         }
         /// <summary>
-        /// 
+        /// 查詢待簽核申請單
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="systemType"></param>
-        /// <param name="page"></param>
-        /// <param name="pageSize"></param>
+        /// <param name="accountID">登入帳號</param>
+        /// <param name="systemType">系統代碼</param>
+        /// <param name="page">頁次</param>
+        /// <param name="pageSize">每頁幾筆資料</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -88,12 +82,12 @@ namespace SyscomBPM.Controllers
         }
 
         /// <summary>
-        /// 
+        /// 已駁回申請單
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="systemType"></param>
-        /// <param name="page"></param>
-        /// <param name="pageSize"></param>
+        /// <param name="accountID">登入帳號</param>
+        /// <param name="systemType">系統別</param>
+        /// <param name="page">頁次</param>
+        /// <param name="pageSize">每頁幾筆資料</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -118,12 +112,12 @@ namespace SyscomBPM.Controllers
         }
 
         /// <summary>
-        /// 
+        /// 草稿申請單
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="systemType"></param>
-        /// <param name="page"></param>
-        /// <param name="pageSize"></param>
+        /// <param name="accountID">登入帳號</param>
+        /// <param name="systemType">系統別</param>
+        /// <param name="page">頁次</param>
+        /// <param name="pageSize">每頁幾筆資料</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -148,12 +142,12 @@ namespace SyscomBPM.Controllers
         }
 
         /// <summary>
-        /// 
+        /// 已簽核申請單
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="systemType"></param>
-        /// <param name="page"></param>
-        /// <param name="pageSize"></param>
+        /// <param name="accountID">登入帳號</param>
+        /// <param name="systemType">系統別</param>
+        /// <param name="page">頁次</param>
+        /// <param name="pageSize">每頁幾筆資料</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -178,12 +172,12 @@ namespace SyscomBPM.Controllers
         }
 
         /// <summary>
-        /// 
+        /// 處理中申請單
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="systemType"></param>
-        /// <param name="page"></param>
-        /// <param name="pageSize"></param>
+        /// <param name="accountID">登入帳號</param>
+        /// <param name="systemType">系統別</param>
+        /// <param name="page">頁次</param>
+        /// <param name="pageSize">每頁幾筆</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -208,12 +202,12 @@ namespace SyscomBPM.Controllers
         }
 
         /// <summary>
-        /// 
+        /// 已完結申請單
         /// </summary>
-        /// <param name="accountID"></param>
-        /// <param name="systemType"></param>
-        /// <param name="page"></param>
-        /// <param name="pageSize"></param>
+        /// <param name="accountID">登入帳號</param>
+        /// <param name="systemType">系統別</param>
+        /// <param name="page">頁次</param>
+        /// <param name="pageSize">每頁資料筆數</param>
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -860,57 +854,7 @@ namespace SyscomBPM.Controllers
             }
         }
 
-        /// <summary>
-        /// 檢查部門資料是否存在，如果要做新增或刪除部門資料都要先呼叫這個API
-        /// 檢查存在狀態
-        /// </summary>
-        /// <param name="deptID"></param>        
-        /// <returns></returns>        
-        /// <remarks>
-        /// 
-        /// 
-        /// 
-        /// </remarks>
-        /// <response code="200">回傳儲存結果</response>
-        /// <response code="500">系統錯誤</response>
-        [HttpGet("CheckDeptDataExist")]
-        public IActionResult CheckDeptDataExist(string deptID)
-        {
-            try
-            {
-                var result = _bpmService.CheckDeptDataExist(deptID);
-                return Ok(result);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving applicant data list");
-                return StatusCode(500, "Internal server error");
-            }
-
-        }
-     
-        /// <summary>
-        /// 檢查部門是否有勾稽其他部門或帳號，刪除前要呼叫這個方法檢查
-        /// </summary>
-        /// <param name="deptID">部門代碼</param>
-        /// <returns>回傳 true 為有勾稽其他資料，不能做刪除的動作</returns>  
-        /// <response code="200">回傳儲存結果</response>
-        /// <response code="500">系統錯誤</response>
-        [HttpGet("DeptUseCheck")]
-        public IActionResult DeptUseCheck(string deptID)
-        {
-            try
-            {
-                var result = _bpmService.DeptUseCheck(deptID);
-                return Ok(result);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving applicant data list");
-                return StatusCode(500, "Internal server error");
-            }
-
-        }
+      
 
     }
 }

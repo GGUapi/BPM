@@ -3,12 +3,12 @@
 #nullable disable
 
 using System.ComponentModel.DataAnnotations;
+using BPMService.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using OASWeb.Services;
 using SyscomBPM.Models;
 
 namespace SyscomBPM.Areas.Identity.Pages.Account
@@ -18,8 +18,8 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
         private readonly OasDB _context;
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly ILogger<LoginModel> _logger;
-        private readonly IBPMService _bpmService;
-        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger, IBPMService bpmService, OasDB context)
+        private readonly IBpmService _bpmService;
+        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger, IBpmService bpmService, OasDB context)
         {
             _signInManager = signInManager;
             _logger = logger;

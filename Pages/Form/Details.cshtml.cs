@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using BPMService.Services;
+using BPMService.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using OASWeb.ApiModels.GetFormUI;
-using OASWeb.Services;
-using OASWeb.ViewModels;
 using SyscomBPM.Models;
 
 namespace SyscomBPM.Pages.Form
@@ -15,9 +9,9 @@ namespace SyscomBPM.Pages.Form
     public class DetailsModel : PageModel
     {
         private readonly OasDB _context;
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         public GetUIDataViewModel UIData;
-        public DetailsModel(OasDB context, IBPMService bpmService)
+        public DetailsModel(OasDB context, IBpmService bpmService)
         {
             _context = context;
             _bpmService = bpmService;

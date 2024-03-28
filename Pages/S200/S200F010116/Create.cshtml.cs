@@ -1,27 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography.Xml;
-using System.Text.Encodings.Web;
-using System.Threading.Tasks;
+﻿using System.Text.Encodings.Web;
 using BPMService.ApiModels.Flow;
+using BPMService.ApiModels.GetFormUI;
+using BPMService.ApiModels.StageUI;
+using BPMService.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
-using OASWeb.ApiModels.Diagram;
-using OASWeb.ApiModels.Draft;
-using OASWeb.ApiModels.Flow;
-using OASWeb.ApiModels.FlowStart;
-using OASWeb.ApiModels.GetFormUI;
-using OASWeb.ApiModels.StageUI;
-using OASWeb.ApiModels.UIBpmProfile;
-using OASWeb.Services;
-using OASWeb.ViewModels;
 using SyscomBPM.Models;
-using SyscomBPM.Pages;
 using SyscomBPM.ViewModels;
 using SyscomBPM.ViewModels.OAS0002;
 
@@ -33,12 +20,12 @@ namespace SyscomBPM.Pages.S200.S200F010116
         public List<CheckOptionModel> BroadcastAreas = new List<CheckOptionModel>();
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
         public OAS0002ViewModel a200F010116ViewModel { get; set; }
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         private readonly UserManager<IdentityUser> _userManager;
-        private readonly ILogger<IndexModel> _logger;
+        private readonly ILogger<CreateModel> _logger;
         public List<Body> UIElements = new List<Body>();
         public Dictionary<string, FieldControl> SpecificUIControl = new Dictionary<string, FieldControl>();
-        public CreateModel(OasDB context, IBPMService service, UserManager<IdentityUser> userManager, ILogger<IndexModel> logger)
+        public CreateModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<CreateModel> logger)
         {
             _context = context;
             _bpmService = service;
@@ -138,7 +125,7 @@ namespace SyscomBPM.Pages.S200.S200F010116
 
             try
             {
-                ProcessUpdateRenderData();
+              
                 try
                 {
                     string scheme = HttpContext.Request.Scheme; // http or https
@@ -153,6 +140,7 @@ namespace SyscomBPM.Pages.S200.S200F010116
                 {
                     _logger.LogError(ex, "" + ex.Message);
                 }
+                ProcessUpdateRenderData();
                 var renderdata = "";
                 try
                 {

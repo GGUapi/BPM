@@ -1,7 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
+using BPMService.Services;
+using BPMService.ViewModels.Reject;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using OASWeb.Services;
-using OASWeb.ViewModels.Reject;
 using SyscomBPM.Models;
 
 namespace SyscomBPM.Pages.Reject
@@ -9,9 +8,9 @@ namespace SyscomBPM.Pages.Reject
     public class IndexModel : PageModel
     {
         private readonly OasDB _context;
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         public IList<RejectViewModel> Rejects = new List<RejectViewModel>();
-        public IndexModel(OasDB context, IBPMService bPMService)
+        public IndexModel(OasDB context, IBpmService bPMService)
         {
             _context = context;
             _bpmService = bPMService;

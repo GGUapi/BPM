@@ -38,7 +38,7 @@
                 // <hr />
                 <div class="step-check">
                     <div class="step-item"><i class="fa @b.Icon"></i></div>
-                    <div class="step-text">@b.SignedProcessName @b.ResultPrompt</div>
+                    <div class="step-text">@b.SignedProcessName @b.ResultPrompt  @b.Comment</div>
                 </div>
                 if (Model.BpmSignedHistory.Count - 1 != k)
                 {
@@ -66,7 +66,11 @@
                         </div>
                     </h2>
                     <div class="inputbox-group">
-                        <ul>
+                        <ul>                                                        
+                            <li>
+                                <div class="title-size-1 input-style input-title-blue">@Html.DisplayNameFor(m => m.BbViewModel.SerialID)</div>
+                                <input asp-for="BbViewModel.SerialID" class="input-size-1 input-gray input-style" readonly />
+                            </li>
                             <li>
                                 <div class="title-size-1 input-style input-title-blue ">
                                     @Html.DisplayNameFor(m => m.BbViewModel.Applicant)
@@ -134,6 +138,11 @@
                     <i class="fa-solid fa-people-arrows"></i>
                     <span>代理簽核</span>
                 </button>
+                <button type="button" id="btnCandidate2Front" rel="modal:open" class="btn-style btn-c-blue btn-p-w">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>向前加簽</span>
+                </button>
+
                 <button type="button" id="btnCandidate" rel="modal:open" class="btn-style btn-c-blue btn-p-w">
                     <i class="fa-solid fa-user-plus"></i>
                     <span>臨時加簽</span>
@@ -173,6 +182,7 @@
                 </button>
                 <input type="hidden" asp-for="DynamicApproverID" />
                 <input type="hidden" asp-for="CandidateApproverID" />
+                <input type="hidden" asp-for="Candidate2FrontApproverID" />                
                 <input type="hidden" asp-for="RollbackApproverID" />
 
             </div>
@@ -194,6 +204,27 @@
                 <span>確認</span>
             </button>
 
+        </div>
+        
+        <div id="mCandidate2FrontAgentList" class="modal">
+            <div class="inputbox-group">
+                <label for="Select-Candidate2FrontApproverID">向前加簽人員</label>
+                <select id="Select-Candidate2FrontApproverID" asp-items="Model.CandidateAgentList">
+                    <option value="">-- 選擇簽核人 --</option>
+                </select>
+                <br />
+                <br />
+            </div>
+            <div class="page-add-btnbox  ">
+                <div class="line"></div>
+                <div class="group">
+                    @* <a href="#" rel="modal:close">Close</a> *@
+                    <button type="button" id="btnConfirmCandidate2Front" class="btn-style btn-c-blue btn-p-w">
+                        <i class="fa-solid fa-check"></i>
+                        <span>確認</span>
+                    </button>
+                </div>
+            </div>
         </div>
         <div id="mCandidateAgentList" class="modal">
             <div class="inputbox-group">
@@ -301,6 +332,16 @@
                 f.attr('action', 'Approve?handler=Candidate');
                 f.submit();
             });
+            $('#mCandidate2FrontAgentList').on('click', '#btnConfirmCandidate2Front', function () {
+                var selVal = $("#Select-Candidate2FrontApproverID").val();
+                var candidateApproverIDVal = $("#Candidate2FrontApproverID").val();
+                $("#Candidate2FrontApproverID").val(selVal);
+                var f = $("#theForm");
+                f.attr('action', 'Approve?handler=Candidate2Front');
+                f.submit();
+            });
+
+            
             $('#mRollbackAgentList').on('click', '#btnConfirmPostReject2Previous', function () {
                 var selVal = $("#Select-RollbackApproverID").val();
                 var rollbackApproverIDVal = $("#RollbackApproverID").val();
@@ -319,6 +360,12 @@
                     closeExisting: false
                 });
             });
+            $("#btnCandidate2Front").click(function () {
+                $('#mCandidate2FrontAgentList').modal({
+                    closeExisting: false
+                });
+            });
+            
             $("#btnRollback").click(function () {
                 $('#mRollbackAgentList').modal({
                     closeExisting: false

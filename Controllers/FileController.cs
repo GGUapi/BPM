@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OASWeb.Services;
+﻿using BPMService.Services;
+using Microsoft.AspNetCore.Mvc;
 using RestSharp;
 
 namespace SyscomBPM.Controllers
@@ -8,7 +8,7 @@ namespace SyscomBPM.Controllers
     [ApiController]
     public class FileController : ControllerBase
     {
-        private readonly IBPMService _bpmService;
+        private readonly IBpmService _bpmService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<FileController> _logger;
         //private readonly static Dictionary<string, string> _contentTypes = new Dictionary<string, string>
@@ -31,7 +31,7 @@ namespace SyscomBPM.Controllers
         //};
 
         [Obsolete]
-        public FileController(IBPMService bpmService, ILogger<FileController> logger, IConfiguration configuration)
+        public FileController(IBpmService bpmService, ILogger<FileController> logger, IConfiguration configuration)
         {
             _bpmService = bpmService;
             _logger = logger;

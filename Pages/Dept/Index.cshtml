@@ -1,0 +1,162 @@
+﻿@page
+@using BPMService.ApiModels.Org
+@using System.Web
+@model SyscomBPM.Pages.Dept.IndexModel
+@{
+}
+
+@{
+    ViewData["Title"] = "組織管理";
+
+    string recurChild(List<DeptInfoDatum> child)
+    {
+        string s = "";
+        if (child != null && child.Count > 0)
+        {
+            s += " <table class=\"dataTable-child\" style=\"width:100%;border: 1px solid black;border-collapse: collapse;\" >";
+            @foreach (var c in child)
+            {
+                s += "<tr>";
+                s += "<td style='width:100%'>" + c.deptname + "</td>";
+                s += "<td>" + (recurChild(c.children)) + "</td>";
+                s += "</tr>";
+            }
+
+            s += "</table>";
+
+        }
+
+        return s;
+    }
+}
+<!-- 手機用breadcrumb -->
+<ul class="breadcrumb cellphone">
+    <li><a href="#">公版開發用Demo</a></li>
+    <li><a href="#">@ViewData["Title"]</a></li>
+    <li>
+        <a href="#" class="active page-list">資料查詢</a>
+        <a href="#" class="active pageB">@ViewData["Title"]</a>
+    </li>
+</ul>
+
+<!-- 共用banner,其他區域 -->
+<div class="banner">
+</div>
+<div class="another-area page-addbox-flex">
+
+    <h2 class="page-list">
+        <div class="page-titlebox">
+            <span class="page-title">@ViewData["Title"]</span>
+            <img class="vector" src="~/images/vector-150-1.svg">
+        </div>
+
+        <button type="button" class="btn-style btn-style-green tag">
+            <img class="img" src="~/images/button-icon24-5.svg">
+            <span>設為捷徑</span>
+        </button>
+    </h2>
+
+    <!--TABLE列表-->
+    <div class="table-group">
+        <div class="table-groupbox">
+            <div class="overflowbox">
+                <form id="theForm" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>                    
+                    <button type="button" id="PostConsolidateDeptBtn" class="btn-style btn-c-green btn-p-w" asp-page-handler="PostConsolidateDept">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>同步組織部門資料</span>
+                    </button>
+                </form>
+                <!--讓橫向卷軸有效果的div-->
+                <div class="table-ul-group">
+                    <table class="dataTable-company" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th> 公司別</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var rootComp = Model.RootCompany;
+                                foreach (var comp in rootComp)
+                                {
+                                    <tr>
+                                        <td>
+                                            @comp.deptname
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+
+
+                    </table>
+                    <table class="dataTable" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th> 部門</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var depts = Model.DeptInfoDataList;
+                                foreach (var dept in depts)
+                                {
+                                    <tr>
+                                        <td style="width:100%">
+                                            @dept.deptname <br />
+                                            @Html.Raw(HttpUtility.HtmlDecode(recurChild(dept.children)))
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!--頁碼層-->
+        <div class="list-page-control">
+            <div class="frame-text">
+                <div class="element-wrapper">
+                    <p class="element">
+                        <span class="span">顯示 </span>
+                        <b>1 </b>
+                        <span class="span">至 </span>
+                        <b>50</b>
+                        <span class="span"> 筆，共 </span>
+                        <b>5 </b>
+                        <span class="span">筆資料</span>
+                    </p>
+                </div>
+                <div class="frame-number">
+                    <button>
+                        <img class="number-img" src="~/images/main-menu-icon-30.svg">
+                    </button>
+                    <button>
+                        <img class="number-img" src="~/images/main-menu-icon-29.svg">
+                    </button>
+                    <div class="number-text">1</div>
+                    <button><img class="number-img" src="~/images/main-menu-icon-11.svg"></button>
+                    <button>
+                        <img class="number-img" src="~/images/main-menu-icon-10.svg">
+                    </button>
+                </div>
+                <div class="page-control">
+                    <select class="select-style text-wrapper-select">
+                        <option>
+                            10
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+        <!--頁碼層-->
+    </div>
+    <!--TABLE列表-->
+</div>

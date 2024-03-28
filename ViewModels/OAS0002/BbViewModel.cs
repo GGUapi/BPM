@@ -7,6 +7,8 @@ namespace SyscomBPM.ViewModels.OAS0002
     [PrimaryKey("RequisitionID")]
     public class BbViewModel
     {
+        [DisplayName("新人類申請單編號")]
+        public string? SerialID { get; set; }
 
         [DisplayName("表單唯一識別碼")]
         public string? RequisitionID { get; set; }
