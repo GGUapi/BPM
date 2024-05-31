@@ -13,16 +13,18 @@ namespace SyscomBPM.Pages.Dept
     {
         private readonly OasDB _context;
         private readonly IBpmService _bpmService;
+        private readonly IBpmQueryService _bpmQueryService;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly ILogger<CreateModel> _logger;
         public IList<SelectListItem> BossList { get; set; }
         public IList<SelectListItem> DeptGradeList { get; set; }
-        public CreateModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<CreateModel> logger)
+        public CreateModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<CreateModel> logger, IBpmQueryService bpmQueryService)
         {
             _context = context;
             _bpmService = service;
             _userManager = userManager;
             _logger = logger;
+            _bpmQueryService = bpmQueryService;
         }
 
         public async Task<IActionResult> OnGet(string selDeptID="")
@@ -30,7 +32,7 @@ namespace SyscomBPM.Pages.Dept
             var user = await _context.AspNetUsers.Where(x => x.UserName == User.Identity.Name).FirstOrDefaultAsync();
             if (user != null)
             {
-                var memberInfo = _bpmService.GetMemberInfo(User.Identity.Name);
+                var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity.Name);
                 DeptViewModel = new DeptViewModel();
                 DeptViewModel.AutoCounter = 0;
                 DeptViewModel.DeptID = "";

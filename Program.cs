@@ -1,5 +1,8 @@
 using BPMService.Services;
+using Hangfire;
+using Hangfire.SqlServer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
@@ -15,7 +18,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 var hrConnectionString = builder.Configuration.GetConnectionString("HRConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-
+var scheduleConectionString = builder.Configuration.GetConnectionString("ScheduleConection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer(connectionString));
@@ -41,6 +44,8 @@ builder.Services.AddDbContext<HrDB>(options => options.UseSqlServer("Server=loca
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddTransient<IMailService, MailService>();
+builder.Services.AddScoped<IBpmQueryService, BPMService.Services.BpmQueryService>();
+builder.Services.AddScoped<IBpmFileService, BPMService.Services.BpmFileService>();
 builder.Services.AddScoped<IBpmService, BPMService.Services.BpmService>();
 builder.Services.AddScoped<ISyncService, BPMService.Services.SyncService>();
 //builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
@@ -158,7 +163,44 @@ builder.Logging.AddDebug();
 builder.Logging.AddEventSourceLogger();
 builder.Logging.AddFilter("Logs/oasweb-{Date}.txt", LogLevel.Debug); // 例如使用文件日誌
 
+
+//Hangfire Service
+//builder.Services.AddHangfire(config => {
+//    config.UseInMemoryStorage();
+//});
+
+builder.Services.AddHangfire(configuration => configuration
+.SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
+.UseSimpleAssemblyNameTypeSerializer()
+.UseRecommendedSerializerSettings()
+.UseSqlServerStorage(scheduleConectionString, new SqlServerStorageOptions
+{
+    CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
+    SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
+    QueuePollInterval = TimeSpan.Zero,
+    UseRecommendedIsolationLevel = true,
+    DisableGlobalLocks = true
+}));
+//builder.Services.AddHangfire(config => {
+//    config.UseInMemoryStorage();
+//});
+//註冊hangfire要使用的伺服器，伺服器就是上面所寫的使用記憶體當伺服器
+builder.Services.AddHangfireServer();
+builder.WebHost.UseKestrel(options =>
+{
+    options.Limits.MaxRequestLineSize = int.MaxValue;
+    options.Limits.MaxRequestBufferSize = int.MaxValue;
+    options.Limits.MaxRequestBodySize = int.MaxValue;
+});
+builder.Services.Configure<FormOptions>(x =>
+{
+    x.ValueLengthLimit = int.MaxValue;
+    x.MultipartBodyLengthLimit = int.MaxValue;
+});
+
 var app = builder.Build();
+//HangFire Dashboard
+app.UseHangfireDashboard();
 app.UseSwagger();
 // Specify the Swagger JSON endpoint and set the route prefix so it doesn't use the root
 //app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "BPM API V1"));

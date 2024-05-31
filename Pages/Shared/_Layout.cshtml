@@ -189,8 +189,9 @@
                 }
             });
 
-            
-            var readToasterBankUrl = 'http://172.16.123.172:85/api/bpmQuery/ReadToasterBank';// '@(Configuration["ReadToasterBankUrl"] ?? "")';
+           
+            var readToasterBankUrl = 'http://tomtomtinghome.fortidyndns.com:11389';
+            //var readToasterBankUrl = 'http://172.16.123.172:88/api/bpmQuery/ReadToasterBank';// '@(Configuration["ReadToasterBankUrl"] ?? "")';
             console.log("readToasterBankUrl >>>" + readToasterBankUrl);
             
             var acct = '@(User!.Identity!.Name)';
@@ -206,6 +207,7 @@
                     var resDataList = response.readToasterBank.data;
                     if (resDataList.length > 0) {
                         $.each(resDataList, function (index, item) {
+                            console.log('index:' + index + "   item.title: " + item.title + "   message:" + item.message);
                             Toast.fire({
                                 icon: "success",// item.toasterType,
                                 //type: 'info';// item.toasterType,
@@ -213,9 +215,6 @@
                                 html: item.message
                             });
                         });
-
-
-
                     }
                 });
             }

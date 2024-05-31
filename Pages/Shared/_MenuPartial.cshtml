@@ -4,6 +4,7 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 @inject IBpmService _bpmService
+@inject IBpmQueryService _bpmQueryService
 @{
 }
 <nav class="desktop">
@@ -16,7 +17,7 @@
                 <div class="txt">
                     @if (SignInManager.IsSignedIn(User))
                     {
-                        var memberInfo = _bpmService.GetMemberInfo(User.Identity!.Name);
+                        var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity!.Name);
                         if (memberInfo != null)
                         {
                             <div class="office">@(memberInfo.job.deptName)</div>

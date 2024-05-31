@@ -1,4 +1,9 @@
-﻿using BPMService.Services;
+﻿using BPMService.ApiModels.Candicate;
+using BPMService.ApiModels.Draft;
+using BPMService.ApiModels.Flow;
+using BPMService.ApiModels.FlowStart;
+using BPMService.ApiModels.Withdraw;
+using BPMService.Services;
 using Microsoft.AspNetCore.Mvc;
 //using Swashbuckle.AspNetCore.Annotations;
 
@@ -24,11 +29,7 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 儲存草稿
         /// </summary>
-        /// <param name="accountID">帳號</param>
-        /// <param name="requisitionID">申請單序號 GUID</param>
-        /// <param name="identify">表單識別碼</param>
-        /// <param name="renderData">表單UI內容</param>
-        /// <param name="comment">簽核意見</param>
+        /// <param name="saveDraftReq">草稿內容</param>        
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -41,11 +42,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("SaveDraft")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult SaveDraft(string accountID, string requisitionID, string identify, string renderData, string comment = "")
+        public IActionResult SaveDraft(SaveDraftReq saveDraftReq)
         {
             try
             {
-                var result = _bpmService.SaveDraft(accountID, requisitionID, identify, renderData, comment);
+                var result = _bpmService.SaveDraft(saveDraftReq.accountID, saveDraftReq.requisitionID, saveDraftReq.identify, saveDraftReq.renderData, saveDraftReq.comment??"");
                 return Ok(result);
             }
             catch (Exception ex)
@@ -86,10 +87,7 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 送出申請單-起單
         /// </summary>
-        /// <param name="accountID">申請人帳號</param>
-        /// <param name="requisitionID">申請單序號 GUID</param>
-        /// <param name="identify">申請單識別碼</param>
-        /// <param name="renderData">表單內容</param>
+        /// <param name="applicantStartReq">申請單資訊</param>        
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -100,11 +98,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("ApplicantStart")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult ApplicantStart(string accountID, string requisitionID, string identify, string renderData)
+        public IActionResult ApplicantStart(ApplicantStartReq applicantStartReq)
         {
             try
             {
-                var result = _bpmService.ApplicantStart(accountID, requisitionID, identify, renderData);
+                var result = _bpmService.ApplicantStart(applicantStartReq.accountID, applicantStartReq.requisitionID, applicantStartReq.identify, applicantStartReq.renderData);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -117,9 +115,8 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 撤銷申請單
         /// </summary>
-        /// <param name="accountID">申請人，簽核人帳號</param>
-        /// <param name="requisitionID">申請單序號</param>
-        /// <param name="remark">撤銷原因</param>
+        /// <param name="withdrawReq">撤單內容</param>
+
         /// <returns></returns>
         /// <remarks>
         /// 簽核階段，申請人或簽核人可以使用此方法撤銷申請單
@@ -130,11 +127,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("Withdraw")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult Withdraw(string accountID, string requisitionID, string remark)
+        public IActionResult Withdraw(WithdrawRq withdrawReq)
         {
             try
             {
-                var result = _bpmService.Withdraw(accountID, requisitionID, remark);
+                var result = _bpmService.Withdraw(withdrawReq.accountID, withdrawReq.requisitionID, withdrawReq.remark);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -147,11 +144,7 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 申請單-指派代理人簽核
         /// </summary>
-        /// <param name="accountID">簽核人帳號</param>
-        /// <param name="transferAccountID">指派代理人帳號</param>
-        /// <param name="requisitionID">申請單序號</param>        
-        /// <param name="comment">簽核意見</param>
-        /// <param name="renderData">表單資料</param>
+        /// <param name="candidateReq">指派代理簽核內容</param>        
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -162,11 +155,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("FlowApproveTransfer")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult FlowApproveTransfer(string accountID, string transferAccountID, string requisitionID, string? comment, string renderData)
+        public IActionResult FlowApproveTransfer(CandidateReq candidateReq)
         {
             try
             {
-                var result = _bpmService.FlowApproveTransfer(accountID, transferAccountID, requisitionID, comment, renderData);
+                var result = _bpmService.FlowApproveTransfer(candidateReq.accountID, candidateReq.transferAccountID, candidateReq.requisitionID, candidateReq.comment, candidateReq.renderData);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -179,12 +172,7 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 申請單-駁回至指定步驟
         /// </summary>
-        /// <param name="accountID">簽核人帳號</param>
-        /// <param name="rollbackApprover">退回指定使用者帳號</param>
-        /// <param name="requisitionID">申請單序號</param>
-        /// <param name="identify">表單識別碼</param>
-        /// <param name="comment">駁回意見(必填)</param>
-        /// <param name="renderData">表單資料</param>
+        /// <param name="flowRejectReq">駁回內容</param>        
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -195,11 +183,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("FlowReject2Previous")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult FlowReject2Previous(string accountID, string rollbackApprover, string requisitionID, string identify, string comment, string renderData)
+        public IActionResult FlowReject2Previous(FlowRejectReq flowRejectReq)
         {
             try
             {
-                var result = _bpmService.FlowReject2Previous(accountID, rollbackApprover, requisitionID, identify, comment, renderData);
+                var result = _bpmService.FlowReject2Previous(flowRejectReq.accountID, flowRejectReq.rollbackApprover, flowRejectReq.requisitionID,flowRejectReq.comment, flowRejectReq.renderData);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -212,11 +200,7 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 申請單-駁回結束
         /// </summary>
-        /// <param name="accountID">簽核人帳號</param>
-        /// <param name="requisitionID">申請單序號</param>
-        /// <param name="identify">申請單識別碼</param>
-        /// <param name="comment">駁回意見(必填)</param>
-        /// <param name="renderData">申請單內容</param>
+        /// <param name="flowRejectReq">駁回內容</param>        
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -227,11 +211,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("FlowReject2End")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult FlowReject2End(string accountID, string requisitionID, string identify, string comment, string renderData)
+        public IActionResult FlowReject2End(FlowReject2EndReq flowRejectReq)
         {
             try
             {
-                var result = _bpmService.FlowReject2End(accountID, requisitionID, identify, comment, renderData);
+                var result = _bpmService.FlowReject2End(flowRejectReq.accountID, flowRejectReq.requisitionID, flowRejectReq.comment, flowRejectReq.renderData);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -247,9 +231,7 @@ namespace SyscomBPM.Controllers
         /// 向前加簽的邏輯是，如果你指定加簽給某個部門的人，該部門的人要先簽核後，才會回到原簽核人手上，同意後往下一關走。
         /// 
         /// </summary>
-        /// <param name="accountID">簽核人帳號</param>
-        /// <param name="candidateApproverID">指定加簽人帳號</param>
-        /// <param name="requisitionID">申請單序號</param>
+        /// <param name="candidate2FrontReq">加簽內容</param>        
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -260,11 +242,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("AssignCandidate2Front")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult AssignCandidate2Front(string accountID, string candidateApproverID, string requisitionID)
+        public IActionResult AssignCandidate2Front(Candidate2FrontReq candidate2FrontReq)
         {
             try
             {
-                var result = _bpmService.AssignCandidate2Front(accountID, candidateApproverID, requisitionID);
+                var result = _bpmService.AssignCandidate2Front(candidate2FrontReq.accountID, candidate2FrontReq.candidateApproverID, candidate2FrontReq.requisitionID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -276,9 +258,7 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 申請單 臨時加簽，需要其他人會簽時使用本 API,將申請單轉送給 指派的簽核人會簽
         /// </summary>
-        /// <param name="accountID">簽核人帳號</param>
-        /// <param name="candidateApproverID">指定加簽人帳號</param>
-        /// <param name="requisitionID">申請單序號</param>
+        /// <param name="candidate2BackReq">指派加簽內容</param>        
         /// <returns></returns>
         /// <remarks>
         /// 申請單做此加簽操作時，如果指派給會簽的人後，自己要先做簽核同意，才會在被指定加簽的人畫面上看到這張待簽核表單，該員簽核後，送往該員的主管繼續簽核，完成最後一關時，為同意結束。       
@@ -289,11 +269,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("AssignCandidate")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult AssignCandidate(string accountID, string candidateApproverID, string requisitionID)
+        public IActionResult AssignCandidate(Candidate2BackReq candidate2BackReq)
         {
             try
             {
-                var result = _bpmService.AssignCandidate(accountID, candidateApproverID, requisitionID);
+                var result = _bpmService.AssignCandidate(candidate2BackReq.accountID, candidate2BackReq.candidateApproverID, candidate2BackReq.requisitionID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -338,10 +318,7 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 申請單簽核-同意
         /// </summary>
-        /// <param name="approverID">簽核人帳號</param>
-        /// <param name="requisitionID">申請單序號</param>
-        /// <param name="comment">簽核意見</param>
-        /// <param name="renderData">申請單內容</param>
+        /// <param name="flowAgreeReq">簽核同意內容</param>        
         /// <returns></returns>
         /// <remarks>
         /// 
@@ -352,11 +329,11 @@ namespace SyscomBPM.Controllers
         [HttpPost("FlowApproveAgree")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult FlowApproveAgree(string approverID, string requisitionID, string comment, string renderData)
+        public IActionResult FlowApproveAgree(FlowAgreeReq flowAgreeReq)
         {
             try
             {
-                var result = _bpmService.FlowApproveAgree(approverID, requisitionID, comment, renderData);
+                var result = _bpmService.FlowApproveAgree(flowAgreeReq.approverID, flowAgreeReq.requisitionID, flowAgreeReq.comment, flowAgreeReq.renderData);
                 return Ok(result);
             }
             catch (Exception ex)

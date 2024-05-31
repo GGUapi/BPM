@@ -21,6 +21,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
         public IList<BpmHistoryData> BpmSignedHistory = new List<BpmHistoryData>();
         private readonly IBpmService _bpmService;
+        private readonly IBpmQueryService _bpmQueryService;
         private readonly ILogger<ProcessDetailModel> _logger;
         private readonly UserManager<IdentityUser> _userManager;
         public List<Body> UIElements = new List<Body>();
@@ -28,12 +29,13 @@ namespace SyscomBPM.Pages.S200.S200F020001
         public Dictionary<string, FieldControl> SpecificUIControl = new Dictionary<string, FieldControl>();
         public bool isDraft = false;
 
-        public ProcessDetailModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<ProcessDetailModel> logger)
+        public ProcessDetailModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<ProcessDetailModel> logger, IBpmQueryService bpmQueryService)
         {
             _context = context;
             _bpmService = service;
             _userManager = userManager;
             _logger = logger;
+            _bpmQueryService = bpmQueryService;
         }
         [BindProperty]
         public SyscomBPM.ViewModels.S200F02001.BbViewModel BbViewModel { get; set; } = default!;
@@ -50,15 +52,15 @@ namespace SyscomBPM.Pages.S200.S200F020001
                     if (!string.IsNullOrEmpty(id))
                     {
                         ReturnURL = returnURL;
-                        var memberInfo = _bpmService.GetMemberInfo(User.Identity.Name);
+                        var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity.Name);
                         //還沒送出申請的單
-                        var viewSysRequisition = _bpmService.GetViewRequisitionInfo(id);
+                        var viewSysRequisition = _bpmQueryService.GetViewRequisitionInfo(id);
                         string identify = viewSysRequisition.Identify;
                         //讀取UI資料
                         //var diagramInfo = _bpmService.GetBpmDiagramInfo(identify);
-                        var formMaster = _bpmService.GetFormMasterData(id, identify);
-                        BpmSignedHistory = _bpmService.GetBpmSignedHistory(id);
-                        var uiData = _bpmService.LoadUIData(memberInfo.accountID, id, identify);
+                        var formMaster = _bpmQueryService.GetFormMasterData(id, identify);
+                        BpmSignedHistory = _bpmQueryService.GetBpmSignedHistory(id);
+                        var uiData = _bpmQueryService.LoadUIData(memberInfo.accountID, id, identify);
                         if (uiData != null && uiData.loadUIData != null && uiData.loadUIData.successful)
                         {
                             var result = uiData.loadUIData.result;
@@ -81,9 +83,9 @@ namespace SyscomBPM.Pages.S200.S200F020001
                         BbViewModel.ApplicantDeptName = formMaster.getBpmFormMaster.data[0].applicantDeptName;
                       
                         //處理額外欄位是否要隱藏的設定
-                        var formViewModels = _bpmService.GetApplicantList(memberInfo.accountID);
-                        var bpmProfileRes = _bpmService.GetUIBpmProfle(identify);
-                        StageUIRes uiSchemaRes = _bpmService.GetBpmFormUISchemaData(bpmProfileRes.UiUniqueID);
+                        var formViewModels = _bpmQueryService.GetApplicantList(memberInfo.accountID);
+                        var bpmProfileRes = _bpmQueryService.GetUIBpmProfle(identify);
+                        StageUIRes uiSchemaRes = _bpmQueryService.GetBpmFormUISchemaData(bpmProfileRes.UiUniqueID);
                         UIElements = uiSchemaRes.body;
                         Console.WriteLine("tester.....");
                     }
@@ -119,9 +121,9 @@ namespace SyscomBPM.Pages.S200.S200F020001
                 Id = "" + x.Id,
                 Name = x.Desc,
             }).ToListAsync();
-            TransferAgentList = _bpmService.GetTransferAgentList(BbViewModel.RequisitionID, User!.Identity!.Name, "");
-            CandidateAgentList = _bpmService.GetCandidateAgentList(BbViewModel.RequisitionID, User!.Identity!.Name, "");
-            RollbackAgentList = _bpmService.GetRollbackAgentList(BbViewModel.RequisitionID, User!.Identity!.Name);
+            TransferAgentList = _bpmQueryService.GetTransferAgentList(BbViewModel.RequisitionID, User!.Identity!.Name, "");
+            CandidateAgentList = _bpmQueryService.GetCandidateAgentList(BbViewModel.RequisitionID, User!.Identity!.Name, "");
+            RollbackAgentList = _bpmQueryService.GetRollbackAgentList(BbViewModel.RequisitionID, User!.Identity!.Name);
             
             if (ModelState.IsValid)
             {

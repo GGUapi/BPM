@@ -21,6 +21,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
         public List<CheckOptionModel> BroadcastAreas = new List<CheckOptionModel>();
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
         private readonly IBpmService _bpmService;
+        private readonly IBpmQueryService _bpmQueryService;
         private readonly ILogger<EditModel> _logger;
         private readonly UserManager<IdentityUser> _userManager;
         public IList<BpmHistoryData> BpmSignedHistory = new List<BpmHistoryData>();
@@ -28,12 +29,13 @@ namespace SyscomBPM.Pages.S200.S200F020001
         public Dictionary<string, FieldControl> SpecificUIControl = new Dictionary<string, FieldControl>();
         [BindProperty]
         public string? DynamicApproverID { get; set; }
-        public EditModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<EditModel> logger)
+        public EditModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<EditModel> logger, IBpmQueryService bpmQueryService)
         {
             _context = context;
             _bpmService = service;
             _userManager = userManager;
             _logger = logger;
+            _bpmQueryService = bpmQueryService;
         }
 
         [BindProperty]
@@ -53,11 +55,11 @@ namespace SyscomBPM.Pages.S200.S200F020001
                     //檢查這個 requisitionID 的簽核人資料
                     if (!string.IsNullOrEmpty(id))
                     {
-                        var memberInfo = _bpmService.GetMemberInfo(User.Identity.Name);
-                        BpmSignedHistory = _bpmService.GetBpmSignedHistory(id);
+                        var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity.Name);
+                        BpmSignedHistory = _bpmQueryService.GetBpmSignedHistory(id);
                         //讀取UI資料                        
-                        var formMaster = _bpmService.GetFormMasterData(id, identify);
-                        var uiData = _bpmService.LoadUIData(memberInfo.accountID, id, identify);
+                        var formMaster = _bpmQueryService.GetFormMasterData(id, identify);
+                        var uiData = _bpmQueryService.LoadUIData(memberInfo.accountID, id, identify);
                         if (uiData != null && uiData.loadUIData != null && uiData.loadUIData.successful)
                         {
                             var result = uiData.loadUIData.result;
@@ -86,8 +88,8 @@ namespace SyscomBPM.Pages.S200.S200F020001
                         BbViewModel.ApplicantDate = string.Format("{0:yyyy-MM-dd HH:mm:ss}", formMaster.getBpmFormMaster.data[0].applicantDateTime);
                         BbViewModel.ApplicantDeptName = formMaster.getBpmFormMaster.data[0].applicantDeptName;                       
                         //處理額外欄位是否要隱藏的設定
-                        var bpmProfileRes = _bpmService.GetUIBpmProfle(identify);
-                        StageUIRes uiSchemaRes = _bpmService.GetBpmFormUISchemaData(bpmProfileRes.UiUniqueID);
+                        var bpmProfileRes = _bpmQueryService.GetUIBpmProfle(identify);
+                        StageUIRes uiSchemaRes = _bpmQueryService.GetBpmFormUISchemaData(bpmProfileRes.UiUniqueID);
                         UIElements = uiSchemaRes.body;
                         Console.WriteLine("tester.....");
                     }
@@ -288,9 +290,9 @@ namespace SyscomBPM.Pages.S200.S200F020001
         /// <returns></returns>
         public async Task<IActionResult> OnPostDeleteDraftAsync()
         {
-            var draftInfo = _bpmService.GetDraftInfo(BbViewModel.RequisitionID);
+            var draftInfo = _bpmQueryService.GetDraftInfo(BbViewModel.RequisitionID);
             var user = await _context.AspNetUsers.Where(x => x.UserName == User.Identity!.Name).FirstOrDefaultAsync();
-            var memberInfo = _bpmService.GetMemberInfo(User.Identity.Name);
+            var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity.Name);
             var removeResult = _bpmService.RemoveDraft(memberInfo.accountID, draftInfo.UniqueID);
             if (removeResult != null && removeResult.removeDraft.result.resultMesg[0].status == 1)
             {
@@ -307,7 +309,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
         {
             //讀取UI資料
             var user = _context.AspNetUsers.Where(x => x.UserName == User.Identity!.Name).FirstOrDefault();
-            var uiData = _bpmService.LoadUIData(User.Identity!.Name, BbViewModel.RequisitionID, BbViewModel.Identify);
+            var uiData = _bpmQueryService.LoadUIData(User.Identity!.Name, BbViewModel.RequisitionID, BbViewModel.Identify);
             if (uiData != null && uiData.loadUIData != null && uiData.loadUIData.successful)
             {
                 var result = uiData.loadUIData.result;
@@ -320,7 +322,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
             //組成送給BPM的 renderData 資料中一定要有這一塊
             if (oldRenderData.DefaultApplication1 == null)
             {
-                var memberInfo = _bpmService.GetMemberInfo(User.Identity!.Name);
+                var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity!.Name);
                 oldRenderData.DefaultApplication1 = new SyscomBPM.ViewModels.S200F02001.DefaultApplication()
                 {
                     data = new SyscomBPM.ViewModels.S200F02001.DefaultApplicationData()
@@ -339,7 +341,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
                 };
             }
             f020001ViewModel.data = oldRenderData;
-            f020001ViewModel.bpm = _bpmService.GetApplicantStartRenderdataBpmInfo(User.Identity!.Name, BbViewModel.RequisitionID, BbViewModel.Identify);
+            f020001ViewModel.bpm = _bpmQueryService.GetApplicantStartRenderdataBpmInfo(User.Identity!.Name, BbViewModel.RequisitionID, BbViewModel.Identify);
 
         }
         public JsonResult OnGetForeseeSigners(string identify)
@@ -347,8 +349,8 @@ namespace SyscomBPM.Pages.S200.S200F020001
             IList<ForeseeData> list = new List<ForeseeData>();
             try
             {
-                var diaInfo = _bpmService.GetBpmDiagramInfo(identify);
-                list = _bpmService.Foresee(User.Identity.Name, diaInfo.diagramID);
+                var diaInfo = _bpmQueryService.GetBpmDiagramInfo(identify);
+                list = _bpmQueryService.Foresee(User.Identity.Name, diaInfo.diagramID);
 
             }
             catch (Exception e)
@@ -362,8 +364,8 @@ namespace SyscomBPM.Pages.S200.S200F020001
         {
             try
             {
-                var diaInfo = _bpmService.GetBpmDiagramInfo(identify);
-                var data = _bpmService.ViewNextSignerBeforeSubmit(User.Identity.Name, diaInfo.diagramID);
+                var diaInfo = _bpmQueryService.GetBpmDiagramInfo(identify);
+                var data = _bpmQueryService.ViewNextSignerBeforeSubmit(User.Identity.Name, diaInfo.diagramID);
                 return new JsonResult(data);
             }
             catch (Exception e)

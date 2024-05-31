@@ -1,9 +1,11 @@
-﻿using BPMService.Services;
+﻿using BPMService.ApiModels.ProcessList;
+using BPMService.Services;
 using BPMService.ViewModels;
 using BPMService.ViewModels.ApproveList;
 using BPMService.ViewModels.Draft;
 using BPMService.ViewModels.Reject;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MimeKit.Cryptography;
 using SyscomBPM.HrModels;
 using SyscomBPM.Models;
 
@@ -15,6 +17,7 @@ namespace SyscomBPM.Pages
         private readonly HrDB _hrDB;
         private readonly IBpmService _bpmService;
         private readonly ISyncService _syncService;
+        private readonly IBpmQueryService _bpmQueryService;
         private readonly ILogger<IndexModel> _logger;
         public readonly IConfiguration _configuration;
         public IList<RejectViewModel> Rejects = new List<RejectViewModel>();
@@ -22,7 +25,7 @@ namespace SyscomBPM.Pages
         public IList<ApproveDataViewModel> Approveds = new List<ApproveDataViewModel>();
         public IList<DraftViewModel> Drafts = new List<DraftViewModel>();
         public IList<ProcessDataViewModel> ProcessList = new List<ProcessDataViewModel>();
-        public IndexModel(OasDB context, HrDB hrDB, IConfiguration configuration, IBpmService bpmService,ISyncService syncService, ILogger<IndexModel> logger)
+        public IndexModel(OasDB context, HrDB hrDB, IConfiguration configuration, IBpmService bpmService, ISyncService syncService, ILogger<IndexModel> logger, IBpmQueryService bpmQueryService)
         {
             _context = context;
             _hrDB = hrDB;
@@ -30,6 +33,7 @@ namespace SyscomBPM.Pages
             _bpmService = bpmService;
             _syncService = syncService;
             _logger = logger;
+            _bpmQueryService = bpmQueryService;
         }
 
 
@@ -141,18 +145,45 @@ namespace SyscomBPM.Pages
         public async Task OnGetAsync()
         {
             var userName = User.Identity.Name;
-            var nt = _bpmService.GetNextApproveDataList(userName, "S200", 1, 9999);
+            NextApproveDataReq nextReq = new NextApproveDataReq();
+            nextReq.accountID = userName;
+            nextReq.systemType = "S200";
+            nextReq.page = 1;
+            nextReq.pageSize = 99999;
+            var nt = _bpmQueryService.GetNextApproveDataList(nextReq);
             NextApproves = nt.Items;
 
-            var rt = _bpmService.GetRejectDataList(userName, "S200", 1, 9999);
+            RejectedDataReq rejReq = new RejectedDataReq();
+            rejReq.accountID = userName;
+            rejReq.systemType = "S200";
+            rejReq.page = 1;
+            rejReq.pageSize = 99999;
+            var rt = _bpmQueryService.GetRejectDataList(rejReq);
             Rejects = rt.Items;
 
-            var at = _bpmService.GetApprovedDataList(userName, "S200", 1, 9999);
+            ApprovedDataReq approvedDataReq = new ApprovedDataReq();
+            approvedDataReq.accountID = userName;
+            approvedDataReq.systemType = "S200";
+            approvedDataReq.page = 1;
+            approvedDataReq.pageSize = 99999;
+            var at = _bpmQueryService.GetApprovedDataList(approvedDataReq);
             Approveds = at.Items;
 
-            var dt = _bpmService.GetDraftDataList(userName, "S200", 1, 99999);
+            DraftDataReq draftDataReq = new DraftDataReq();
+            draftDataReq.accountID = userName;
+            draftDataReq.systemType = "S200";
+            draftDataReq.page = 1;
+            draftDataReq.pageSize = 99999;
+            var dt = _bpmQueryService.GetDraftDataList(draftDataReq);
             Drafts = dt.Items;
-            var pt = _bpmService.GetProcessDataList(userName, "S200", 1, 9999);
+
+            ProcessDataReq processDataReq = new ProcessDataReq();
+            processDataReq.accountID = userName;
+            processDataReq.systemType = "S200";
+            processDataReq.page = 1;
+            processDataReq.pageSize = 99999;
+
+            var pt = _bpmQueryService.GetProcessDataList(processDataReq);
             ProcessList = pt.Items;
 
             var depts = _hrDB.Depts.ToList();
@@ -185,10 +216,10 @@ namespace SyscomBPM.Pages
             //1.先建立BPM 上組織 部門 YYYMMDD 今天日期的部門
             //string today = "20240318";
             //SyncRootDeptData(today);
-           // _syncService.SyncRootDeptData(User!.Identity!.Name!,"20240318");
+            // _syncService.SyncRootDeptData(User!.Identity!.Name!,"20240318");
             //同步職稱層級資料
             //SyncJobGradeData();
-           // _syncService.SyncJobGradeData(User!.Identity!.Name!);
+            // _syncService.SyncJobGradeData(User!.Identity!.Name!);
             //同步員工資料
             //await  SyncEmpData();
             //_syncService.SyncEmpData();

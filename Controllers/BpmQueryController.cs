@@ -1,4 +1,5 @@
-﻿using BPMService.Services;
+﻿using BPMService.ApiModels.ProcessList;
+using BPMService.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace SyscomBPM.Controllers
@@ -11,12 +12,12 @@ namespace SyscomBPM.Controllers
     public class BpmQueryController : ControllerBase
     {
 
-        private readonly IBpmService _bpmService;
+        private readonly IBpmQueryService _bpmQueryService;
         private readonly ILogger<BpmQueryController> _logger;
-        public BpmQueryController(IBpmService bpmService, ILogger<BpmQueryController> logger)
+        public BpmQueryController(ILogger<BpmQueryController> logger, IBpmQueryService bpmQueryService)
         {
-            _bpmService = bpmService;
             _logger = logger;
+            _bpmQueryService = bpmQueryService;
         }
 
         /// <summary>
@@ -42,7 +43,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetApplicantDataList(accountID, systemType, page, pageSize);
+                var result = _bpmQueryService.GetApplicantDataList(accountID, systemType, page, pageSize);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -56,6 +57,8 @@ namespace SyscomBPM.Controllers
         /// </summary>
         /// <param name="accountID">登入帳號</param>
         /// <param name="systemType">系統代碼</param>
+        /// <param name="startDate">申請日期-起日 yyyy-mm-dd </param>
+        /// <param name="endDate">申請日期-訖日 yyyy-mm-dd </param>
         /// <param name="page">頁次</param>
         /// <param name="pageSize">每頁幾筆資料</param>
         /// <returns></returns>
@@ -67,11 +70,95 @@ namespace SyscomBPM.Controllers
         /// <response code="200">回傳儲存結果</response>
         /// <response code="500">系統錯誤</response>
         [HttpGet("GetNextApproveDataList")]
-        public IActionResult GetNextApproveDataList(string accountID, string systemType, int page = 1, int pageSize = 10)
+        public IActionResult GetNextApproveDataList(string accountID, string systemType, string startDate = "", string endDate = "", int page = 1, int pageSize = 10)
         {
             try
             {
-                var result = _bpmService.GetNextApproveDataList(accountID, systemType, page, pageSize);
+                NextApproveDataReq req = new NextApproveDataReq();
+                req.accountID = accountID;
+                req.systemType = systemType;
+                req.startDate = startDate;
+                req.endDate = endDate;
+                req.page = page;
+                req.pageSize = pageSize;
+                var result = _bpmQueryService.GetNextApproveDataList(req);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+        /// <summary>
+        /// 查詢待簽核申請單
+        /// </summary>
+        /// <param name="req">資料請求物件</param>
+        /// <returns></returns>
+        /// <remarks>
+        ///  req 物件的參數 ex:   <br/>
+        /// 
+        ///  { <br/>
+        ///     "accountID": "使用者帳號", <br/>
+        ///     "systemType": "系統代碼",<br/>
+        ///     "startDate": "申請日期-起日 yyyy-mm-dd",<br/>
+        ///     "endDate": "申請日期-訖日 yyyy-mm-dd",<br/>
+        ///     "formIdentifyList": [<br/>
+        ///                         "HR0001","HR0003","OAS0001"<br/>
+        ///      ],<br/>
+        ///     "page": 1,<br/>
+        ///     "pageSize": 10<br/>
+        /// }<br/>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpPost("GetNextApproveDataAdvanceList")]
+        public IActionResult GetNextApproveDataAdvanceList(NextApproveDataReq req)
+        {
+            try
+            {
+                var result = _bpmQueryService.GetNextApproveDataList(req);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+        /// <summary>
+        /// 已駁回申請單
+        /// </summary>
+        /// <param name="accountID">登入帳號</param>
+        /// <param name="systemType">系統別</param>
+        /// <param name="startDate">申請日期-起日 yyyy-mm-dd </param>
+        /// <param name="endDate">申請日期-訖日 yyyy-mm-dd </param>
+        /// <param name="page">頁次</param>
+        /// <param name="pageSize">每頁幾筆資料</param>
+        /// <returns></returns>
+        /// <remarks>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpGet("GetRejectDataList")]
+        public IActionResult GetRejectDataList(string accountID, string systemType, string startDate = "", string endDate = "", int page = 1, int pageSize = 10)
+        {
+            try
+            {
+                RejectedDataReq req = new RejectedDataReq();
+                req.accountID=accountID;
+                req.systemType=systemType;
+                req.startDate=startDate;
+                req.endDate=endDate;
+                req.page=page;
+                req.pageSize=pageSize;
+                var result = _bpmQueryService.GetRejectDataList(req);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -84,24 +171,34 @@ namespace SyscomBPM.Controllers
         /// <summary>
         /// 已駁回申請單
         /// </summary>
-        /// <param name="accountID">登入帳號</param>
-        /// <param name="systemType">系統別</param>
-        /// <param name="page">頁次</param>
-        /// <param name="pageSize">每頁幾筆資料</param>
+        /// <param name="req">資料請求物件</param>
         /// <returns></returns>
         /// <remarks>
+        ///  req 物件的參數 ex:   <br/>
+        /// 
+        ///  { <br/>
+        ///     "accountID": "使用者帳號", <br/>
+        ///     "systemType": "系統代碼",<br/>
+        ///     "startDate": "申請日期-起日 yyyy-mm-dd",<br/>
+        ///     "endDate": "申請日期-訖日 yyyy-mm-dd",<br/>
+        ///     "formIdentifyList": [<br/>
+        ///                         "HR0001","HR0003","OAS0001"<br/>
+        ///      ],<br/>
+        ///     "page": 1,<br/>
+        ///     "pageSize": 10<br/>
+        /// }<br/>
         /// 
         /// 
         /// 
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
         /// <response code="500">系統錯誤</response>
-        [HttpGet("GetRejectDataList")]
-        public IActionResult GetRejectDataList(string accountID, string systemType, int page = 1, int pageSize = 10)
+        [HttpPost("GetRejectDataAdvanceList")]
+        public IActionResult GetRejectDataAdvanceList(RejectedDataReq req)
         {
             try
             {
-                var result = _bpmService.GetRejectDataList(accountID, systemType, page, pageSize);
+                var result = _bpmQueryService.GetRejectDataList(req);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -116,6 +213,8 @@ namespace SyscomBPM.Controllers
         /// </summary>
         /// <param name="accountID">登入帳號</param>
         /// <param name="systemType">系統別</param>
+        /// <param name="startDate">儲存日期-起日 yyyy-mm-dd </param>
+        /// <param name="endDate">儲存日期-訖日 yyyy-mm-dd </param>
         /// <param name="page">頁次</param>
         /// <param name="pageSize">每頁幾筆資料</param>
         /// <returns></returns>
@@ -127,11 +226,58 @@ namespace SyscomBPM.Controllers
         /// <response code="200">回傳儲存結果</response>
         /// <response code="500">系統錯誤</response>
         [HttpGet("GetDraftDataList")]
-        public IActionResult GetDraftDataList(string accountID, string systemType, int page = 1, int pageSize = 10)
+        public IActionResult GetDraftDataList(string accountID, string systemType, string startDate = "", string endDate = "", int page = 1, int pageSize = 10)
         {
             try
             {
-                var result = _bpmService.GetDraftDataList(accountID, systemType, page, pageSize);
+                DraftDataReq req = new DraftDataReq();
+                req.startDate = startDate;
+                req.endDate = endDate;
+                req.page = page;
+                req.pageSize = pageSize;
+                req.systemType = systemType;
+                req.accountID= accountID;                
+                var result = _bpmQueryService.GetDraftDataList(req);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        /// <summary>
+        /// 草稿申請單
+        /// </summary>
+        /// <param name="req">資料請求物件</param>
+        /// <returns></returns>
+        /// <remarks>
+        ///  req 物件的參數 ex:   <br/>
+        /// 
+        ///  { <br/>
+        ///     "accountID": "使用者帳號", <br/>
+        ///     "systemType": "系統代碼",<br/>
+        ///     "startDate": "儲存日期-起日 yyyy-mm-dd",<br/>
+        ///     "endDate": "儲存日期-訖日 yyyy-mm-dd",<br/>
+        ///     "formIdentifyList": [<br/>
+        ///                         "HR0001","HR0003","OAS0001"<br/>
+        ///      ],<br/>
+        ///     "page": 1,<br/>
+        ///     "pageSize": 10<br/>
+        /// }<br/>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpPost("GetDraftDataAdvanceList")]
+        public IActionResult GetDraftDataAdvanceList(DraftDataReq req)
+        {
+            try
+            {             
+                var result = _bpmQueryService.GetDraftDataList(req);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -146,6 +292,8 @@ namespace SyscomBPM.Controllers
         /// </summary>
         /// <param name="accountID">登入帳號</param>
         /// <param name="systemType">系統別</param>
+        /// <param name="startDate">簽核日期-起日 yyyy-mm-dd </param>
+        /// <param name="endDate">簽核日期-訖日 yyyy-mm-dd </param>
         /// <param name="page">頁次</param>
         /// <param name="pageSize">每頁幾筆資料</param>
         /// <returns></returns>
@@ -157,11 +305,57 @@ namespace SyscomBPM.Controllers
         /// <response code="200">回傳儲存結果</response>
         /// <response code="500">系統錯誤</response>
         [HttpGet("GetApprovedDataList")]
-        public IActionResult GetApprovedDataList(string accountID, string systemType, int page = 1, int pageSize = 10)
+        public IActionResult GetApprovedDataList(string accountID, string systemType, string startDate = "", string endDate = "", int page = 1, int pageSize = 10)
         {
             try
             {
-                var result = _bpmService.GetApprovedDataList(accountID, systemType, page, pageSize);
+                ApprovedDataReq req = new ApprovedDataReq();
+                req.endDate = endDate;
+                req.startDate = startDate;
+                req.systemType = systemType;
+                req.page = page;
+                req.pageSize = pageSize;
+                req.accountID = accountID;
+                var result = _bpmQueryService.GetApprovedDataList(req);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+        /// <summary>
+        /// 已簽核申請單
+        /// </summary>
+        /// <param name="req">資料請求物件</param>
+        /// <returns></returns>
+        /// <remarks>
+        ///  req 物件的參數 ex:   <br/>
+        /// 
+        ///  { <br/>
+        ///     "accountID": "使用者帳號", <br/>
+        ///     "systemType": "系統代碼",<br/>
+        ///     "startDate": "簽核日期-起日 yyyy-mm-dd",<br/>
+        ///     "endDate": "簽核日期-訖日 yyyy-mm-dd",<br/>
+        ///     "formIdentifyList": [<br/>
+        ///                         "HR0001","HR0003","OAS0001"<br/>
+        ///      ],<br/>
+        ///     "page": 1,<br/>
+        ///     "pageSize": 10<br/>
+        /// }<br/>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpPost("GetApprovedDataAdvanceList")]
+        public IActionResult GetApprovedDataAdvanceList(ApprovedDataReq req)
+        {
+            try
+            {
+                var result = _bpmQueryService.GetApprovedDataList(req);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -176,6 +370,8 @@ namespace SyscomBPM.Controllers
         /// </summary>
         /// <param name="accountID">登入帳號</param>
         /// <param name="systemType">系統別</param>
+        /// <param name="startDate">申請日期-起日 yyyy-mm-dd </param>
+        /// <param name="endDate">申請日期-訖日 yyyy-mm-dd </param>
         /// <param name="page">頁次</param>
         /// <param name="pageSize">每頁幾筆</param>
         /// <returns></returns>
@@ -187,11 +383,58 @@ namespace SyscomBPM.Controllers
         /// <response code="200">回傳儲存結果</response>
         /// <response code="500">系統錯誤</response>
         [HttpGet("GetProcessDataList")]
-        public IActionResult GetProcessDataList(string accountID, string systemType, int page = 1, int pageSize = 10)
+        public IActionResult GetProcessDataList(string accountID, string systemType, string startDate = "", string endDate = "", int page = 1, int pageSize = 10)
         {
             try
             {
-                var result = _bpmService.GetProcessDataList(accountID, systemType, page, pageSize);
+                ProcessDataReq req = new ProcessDataReq();
+                req.accountID=accountID;
+                req.systemType=systemType;
+                req.startDate=startDate;
+                req.endDate=endDate;
+                req.page=page;
+                req.pageSize=pageSize;
+                var result = _bpmQueryService.GetProcessDataList(req);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        /// <summary>
+        /// 處理中申請單
+        /// </summary>
+        /// <param name="req">查詢處理中申請單請求物件</param>
+        /// <returns></returns>
+        /// <remarks>
+        ///  req 物件的參數 ex:   <br/>
+        /// 
+        ///  { <br/>
+        ///     "accountID": "使用者帳號", <br/>
+        ///     "systemType": "系統代碼",<br/>
+        ///     "startDate": "申請日期-起日 yyyy-mm-dd",<br/>
+        ///     "endDate": "申請日期-訖日 yyyy-mm-dd",<br/>
+        ///     "formIdentifyList": [<br/>
+        ///                         "HR0001","HR0003","OAS0001"<br/>
+        ///      ],<br/>
+        ///     "page": 1,<br/>
+        ///     "pageSize": 10<br/>
+        /// }<br/>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpPost("GetProcessDataAdvenceList")]
+        public IActionResult GetProcessDataAdvenceList(ProcessDataReq req)
+        {
+            try
+            {
+                var result = _bpmQueryService.GetProcessDataList(req);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -206,6 +449,8 @@ namespace SyscomBPM.Controllers
         /// </summary>
         /// <param name="accountID">登入帳號</param>
         /// <param name="systemType">系統別</param>
+        /// <param name="startDate">簽核日期-起日 yyyy-mm-dd </param>
+        /// <param name="endDate">簽核日期-訖日 yyyy-mm-dd </param>
         /// <param name="page">頁次</param>
         /// <param name="pageSize">每頁資料筆數</param>
         /// <returns></returns>
@@ -217,11 +462,18 @@ namespace SyscomBPM.Controllers
         /// <response code="200">回傳儲存結果</response>
         /// <response code="500">系統錯誤</response>
         [HttpGet("GetClosedDataList")]
-        public IActionResult GetClosedDataList(string accountID, string systemType, int page = 1, int pageSize = 10)
+        public IActionResult GetClosedDataList(string accountID, string systemType, string startDate = "", string endDate = "", int page = 1, int pageSize = 10)
         {
             try
             {
-                var result = _bpmService.GetClosedDataList(accountID, systemType, page, pageSize);
+                ClosedDataReq req = new ClosedDataReq();
+                req.accountID=accountID;
+                req.systemType=systemType;
+                req.startDate=startDate;
+                req.endDate=endDate;
+                req.page=page;
+                req.pageSize=pageSize;
+                var result = _bpmQueryService.GetClosedDataList(req);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -230,7 +482,45 @@ namespace SyscomBPM.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
-
+        /// <summary>
+        /// 已完結申請單
+        /// </summary>
+        /// <param name="req">資料請求物建</param>
+        /// <returns></returns>
+        /// <remarks>
+        ///  req 物件的參數 ex:   <br/>
+        /// 
+        ///  { <br/>
+        ///     "accountID": "使用者帳號", <br/>
+        ///     "systemType": "系統代碼",<br/>
+        ///     "startDate": "簽核日期-起日 yyyy-mm-dd",<br/>
+        ///     "endDate": "簽核日期-訖日 yyyy-mm-dd",<br/>
+        ///     "formIdentifyList": [<br/>
+        ///                         "HR0001","HR0003","OAS0001"<br/>
+        ///      ],<br/>
+        ///     "page": 1,<br/>
+        ///     "pageSize": 10<br/>
+        /// }<br/>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpPost("GetClosedDataAdvanceList")]
+        public IActionResult GetClosedDataAdvanceList(ClosedDataReq req)
+        {
+            try
+            {
+                var result = _bpmQueryService.GetClosedDataList(req);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
         /// <summary>
         /// 取得表單設定基本資料
         /// </summary>
@@ -248,7 +538,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetUIBpmProfle(identify);
+                var result = _bpmQueryService.GetUIBpmProfle(identify);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -275,7 +565,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetBpmDiagramInfo(identify);
+                var result = _bpmQueryService.GetBpmDiagramInfo(identify);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -302,7 +592,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetBpmFormUISchemaData(uniqueID);
+                var result = _bpmQueryService.GetBpmFormUISchemaData(uniqueID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -348,7 +638,21 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.LoadUIData(accountID, requisitionID, identify);
+                var result = _bpmQueryService.LoadUIData(accountID, requisitionID, identify);
+                if (result != null && result.loadUIData != null && result.loadUIData.successful)
+                {
+                    var uiResult = result.loadUIData.result;
+                    var processFieldControl = uiResult.processFieldControl;
+                    if (processFieldControl != null)
+                    {
+                        string fc = processFieldControl.ToString().Replace("\r\n", "");
+                        //var newfc= JsonConvert.DeserializeObject<object>(fc);
+                        uiResult.processFieldControl = fc;
+                        result.loadUIData.result = uiResult;
+                    }
+                    Console.WriteLine("test");
+                }
+
                 return Ok(result);
             }
             catch (Exception ex)
@@ -412,7 +716,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetMemberInfo(accountID);
+                var result = _bpmQueryService.GetMemberInfo(accountID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -440,7 +744,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetViewRequisitionInfo(requisitionID);
+                var result = _bpmQueryService.GetViewRequisitionInfo(requisitionID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -492,7 +796,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetFormMasterData(requisitionID, identify);
+                var result = _bpmQueryService.GetFormMasterData(requisitionID, identify);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -521,7 +825,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetBpmRedirectUrl(requisitionID);
+                var result = _bpmQueryService.GetBpmRedirectUrl(requisitionID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -549,7 +853,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetDraftInfo(requisitionID);
+                var result = _bpmQueryService.GetDraftInfo(requisitionID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -581,7 +885,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetFlowApproveRenderdataBpmInfo(accountID, requisitionID, identify);
+                var result = _bpmQueryService.GetFlowApproveRenderdataBpmInfo(accountID, requisitionID, identify);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -610,7 +914,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetApplicantStartRenderdataBpmInfo(accountID, requisitionID, identify);
+                var result = _bpmQueryService.GetApplicantStartRenderdataBpmInfo(accountID, requisitionID, identify);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -665,7 +969,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetBpmSignedHistory(requisitionID);
+                var result = _bpmQueryService.GetBpmSignedHistory(requisitionID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -705,7 +1009,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.GetRollbackAccountInfo(accountID, rollbackApprover, requisitionID);
+                var result = _bpmQueryService.GetRollbackAccountInfo(accountID, rollbackApprover, requisitionID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -734,7 +1038,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.Foresee(accountID, diagramID);
+                var result = _bpmQueryService.Foresee(accountID, diagramID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -762,7 +1066,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.ViewNextSigner(requisitionID, accountID);
+                var result = _bpmQueryService.ViewNextSigner(requisitionID, accountID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -789,7 +1093,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.ViewNextSignerBeforeSubmit(accountID, diagramID);
+                var result = _bpmQueryService.ViewNextSignerBeforeSubmit(accountID, diagramID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -817,7 +1121,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.ViewSigner(requisitionID, accountID);
+                var result = _bpmQueryService.ViewSigner(requisitionID, accountID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -844,7 +1148,7 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var result = _bpmService.ReadToasterBank(accountID);
+                var result = _bpmQueryService.ReadToasterBank(accountID);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -854,7 +1158,7 @@ namespace SyscomBPM.Controllers
             }
         }
 
-      
+
 
     }
 }

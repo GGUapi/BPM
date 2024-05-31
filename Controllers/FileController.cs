@@ -1,6 +1,12 @@
 ﻿using BPMService.Services;
+using Humanizer;
 using Microsoft.AspNetCore.Mvc;
+using NuGet.DependencyResolver;
 using RestSharp;
+using static System.Net.Mime.MediaTypeNames;
+using System.Net.Mail;
+using System.Text.Unicode;
+using ZstdSharp;
 
 namespace SyscomBPM.Controllers
 {
@@ -8,7 +14,7 @@ namespace SyscomBPM.Controllers
     [ApiController]
     public class FileController : ControllerBase
     {
-        private readonly IBpmService _bpmService;
+        private readonly IBpmFileService _bpmFileService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<FileController> _logger;
         //private readonly static Dictionary<string, string> _contentTypes = new Dictionary<string, string>
@@ -31,9 +37,9 @@ namespace SyscomBPM.Controllers
         //};
 
         [Obsolete]
-        public FileController(IBpmService bpmService, ILogger<FileController> logger, IConfiguration configuration)
+        public FileController(IBpmFileService bpmFileService, ILogger<FileController> logger, IConfiguration configuration)
         {
-            _bpmService = bpmService;
+            _bpmFileService = bpmFileService;
             _logger = logger;
             _configuration = configuration;
         }
@@ -43,7 +49,28 @@ namespace SyscomBPM.Controllers
         {
             try
             {
-                var resContnet = await _bpmService.UploadFile(files);
+                var resContnet = await _bpmFileService.UploadFile(files);
+                var size = files.Sum(f => f.Length);
+                return Ok(resContnet);
+            }
+            catch (Exception e)
+            {
+                return NotFound();
+            }
+        }
+
+        /// <summary>
+        /// 上傳檔案 經過清洗作業
+        /// </summary>
+        /// <param name="systemType"></param>
+        /// <param name="files"></param>
+        /// <returns></returns>
+        [HttpPost("UploadCdr")]
+        public async Task<IActionResult> UploadCdr(string systemType,List<IFormFile> files)
+        {
+            try
+            {
+                var resContnet = await _bpmFileService.UploadFileCDR(systemType,files);
                 var size = files.Sum(f => f.Length);
                 return Ok(resContnet);
             }
@@ -69,6 +96,51 @@ namespace SyscomBPM.Controllers
                 if (response != null)
                 {
                     var contentType = response.ContentType ?? "application/force-download";
+                    var rawBytes = response.RawBytes ?? new byte[0];
+                    var fileNameValue = "file_" + contentType.Split("/")[1];
+                    if (response.ContentHeaders != null)
+                    {
+                        var fileName = response.ContentHeaders.Where(x => x.Name == "Content-Disposition").FirstOrDefault();
+                        fileNameValue = fileName.Value.ToString().Split(";")[1].Split("=")[1].Replace("\"", "");
+                    }
+                    return File(rawBytes, contentType, fileNameValue);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, ex.Message);
+            }
+            return NotFound();
+        }
+
+        /// <summary>
+        /// 檔案 CDR 下載
+        /// </summary>
+        /// <param name="uniqueID">檔案序號</param>
+        /// <returns></returns>
+        [HttpGet("DownloadCdr/{uniqueID}")]
+        public async Task<IActionResult> DownloadCdr(string uniqueID)
+        {
+            if (string.IsNullOrEmpty(uniqueID))
+            {
+                return NotFound();
+            }
+            try
+            {
+                var bpmUrl = _configuration["DownloadFileCDRLocation"] ?? "";
+                var client = new RestClient(bpmUrl + "/FileServer/GetFile");
+                var request = new RestRequest("", Method.Get);
+                request.AddQueryParameter("uniqueID", uniqueID);
+                var response = await client.ExecuteAsync(request);
+                if (response != null)
+                {
+                    var contentType = response.ContentType ?? "application/force-download";
+ //                   content - disposition: attachment; filename = NUP_0311.zip; filename *= UTF - 8''NUP_0311.zip
+ //content - length: 411033318
+ //content - type: application / x - zip - compressed
+ //date: Mon,13 May 2024 10:07:43 GMT
+ //server: Kestrel
+ //x - powered - by: ASP.NET
                     var rawBytes = response.RawBytes ?? new byte[0];
                     var fileNameValue = "file_" + contentType.Split("/")[1];
                     if (response.ContentHeaders != null)

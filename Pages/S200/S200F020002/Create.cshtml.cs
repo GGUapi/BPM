@@ -22,16 +22,18 @@ namespace SyscomBPM.Pages.S200.S200F020002
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
         public F020001ViewModel f020001ViewModel { get; set; }
         private readonly IBpmService _bpmService;
+        private readonly IBpmQueryService _bpmQueryService;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly ILogger<CreateModel> _logger;
         public List<Body> UIElements = new List<Body>();
         public Dictionary<string, FieldControl> SpecificUIControl = new Dictionary<string, FieldControl>();
-        public CreateModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<CreateModel> logger)
+        public CreateModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<CreateModel> logger, IBpmQueryService bpmQueryService)
         {
             _context = context;
             _bpmService = service;
             _userManager = userManager;
             _logger = logger;
+            _bpmQueryService = bpmQueryService;
         }
 
         public async Task<IActionResult> OnGet(string identify)
@@ -40,9 +42,9 @@ namespace SyscomBPM.Pages.S200.S200F020002
             var user = await _context.AspNetUsers.Where(x => x.UserName == User.Identity.Name).FirstOrDefaultAsync();
             if (user != null)
             {
-                var memberInfo = _bpmService.GetMemberInfo(User.Identity.Name);
-                var bpmProfileRes = _bpmService.GetUIBpmProfle(identify);
-                StageUIRes uiSchemaRes = _bpmService.GetBpmFormUISchemaData(bpmProfileRes.UiUniqueID);
+                var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity.Name);
+                var bpmProfileRes = _bpmQueryService.GetUIBpmProfle(identify);
+                StageUIRes uiSchemaRes = _bpmQueryService.GetBpmFormUISchemaData(bpmProfileRes.UiUniqueID);
                 UIElements = uiSchemaRes.body;
                 BbViewModel = new SyscomBPM.ViewModels.S200F02001.BbViewModel();
                 BbViewModel.RequisitionID = Guid.NewGuid().ToString();
@@ -264,11 +266,11 @@ namespace SyscomBPM.Pages.S200.S200F020002
             {
                 //讀取UI資料
                 var user = _context.AspNetUsers.Where(x => x.UserName == User.Identity!.Name).FirstOrDefault();
-                var memberInfo = _bpmService.GetMemberInfo(User.Identity!.Name);
-                var diagramInfo = _bpmService.GetBpmDiagramInfo(BbViewModel.Identify);
-                var bpmProfileRes = _bpmService.GetUIBpmProfle(BbViewModel.Identify);
+                var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity!.Name);
+                var diagramInfo = _bpmQueryService.GetBpmDiagramInfo(BbViewModel.Identify);
+                var bpmProfileRes = _bpmQueryService.GetUIBpmProfle(BbViewModel.Identify);
                 //新增申請單時，初始資料這個 uiData 會拿不到資料是正常的
-                var uiData = _bpmService.LoadUIData(memberInfo.accountID, BbViewModel.RequisitionID, BbViewModel.Identify);
+                var uiData = _bpmQueryService.LoadUIData(memberInfo.accountID, BbViewModel.RequisitionID, BbViewModel.Identify);
                 if (uiData != null && uiData.loadUIData != null && uiData.loadUIData.successful)
                 {
                     var result = uiData.loadUIData.result;
@@ -306,7 +308,7 @@ namespace SyscomBPM.Pages.S200.S200F020002
                 };
                 f020001ViewModel.data = oldRenderData;
                 //組成送給BPM的資料中一定要有這一塊
-                f020001ViewModel.bpm = _bpmService.GetApplicantStartRenderdataBpmInfo(memberInfo.accountID, BbViewModel.RequisitionID, BbViewModel.Identify);
+                f020001ViewModel.bpm = _bpmQueryService.GetApplicantStartRenderdataBpmInfo(memberInfo.accountID, BbViewModel.RequisitionID, BbViewModel.Identify);
 
             }
             catch (Exception e)
@@ -323,8 +325,8 @@ namespace SyscomBPM.Pages.S200.S200F020002
             IList<ForeseeData> list = new List<ForeseeData>();
             try
             {
-                var diaInfo = _bpmService.GetBpmDiagramInfo(identify);
-                list = _bpmService.Foresee(User.Identity.Name, diaInfo.diagramID);
+                var diaInfo = _bpmQueryService.GetBpmDiagramInfo(identify);
+                list = _bpmQueryService.Foresee(User.Identity.Name, diaInfo.diagramID);
 
             }
             catch (Exception e)
@@ -339,8 +341,8 @@ namespace SyscomBPM.Pages.S200.S200F020002
         {
             try
             {
-                var diaInfo = _bpmService.GetBpmDiagramInfo(identify);
-                var list = _bpmService.ViewNextSignerBeforeSubmit(User.Identity.Name, diaInfo.diagramID);
+                var diaInfo = _bpmQueryService.GetBpmDiagramInfo(identify);
+                var list = _bpmQueryService.ViewNextSignerBeforeSubmit(User.Identity.Name, diaInfo.diagramID);
                 return new JsonResult(list);
             }
             catch (Exception e)
