@@ -64,8 +64,43 @@ namespace SyscomBPM.Controllers
         /// <returns></returns>
         /// <remarks>
         /// 
-        /// 
-        /// 
+        /// Response Content:<br/>
+        /// {<br/>
+        /// "items": [<br/>
+        ///   {<br/>
+        ///     "requisitionID": "aaf40051-aba6-4380-93a6-b89a054d38b0",<br/>
+        ///     "approverID": "E35700",<br/>
+        ///     "approverDept": "d02",<br/>
+        ///     "applicantDateTime": "2024-05-03 11:51:50",<br/>
+        ///     "diagramID": "S200F020001P",<br/>
+        ///     "diagramName": "Test\\只走流程申請單",<br/>
+        ///     "approverName": "余崇立",<br/>
+        ///     "approverDeptName": "資通處",<br/>
+        ///     "applicantID": "H23340",<br/>
+        ///     "applicantDept": "sa01",<br/>
+        ///     "applicantName": "于泳",<br/>
+        ///     "applicantDeptName": "系統服務科",<br/>
+        ///     "hrStatus": null,<br/>
+        ///     "redirectURL": "test",<br/>
+        ///     "systemType": "S200",<br/>
+        ///     "systemName": null,<br/>
+        ///     "totalCount": 0,<br/>
+        ///     "identify": "S200F020001",<br/>
+        ///     "serialID": "2024-05-001",<br/>
+        ///     "statusDesc": null,<br/>
+        ///     "processName": "處長"<br/>
+        ///    },<br/>
+        ///   ],<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 1,<br/>
+        ///   "pageSize": 10,<br/>
+        ///   "lastPage": 1,<br/>
+        ///   "nextPage": 1,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": true<br/>
+        ///    }<br/>
+        /// <br/>
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
         /// <response code="500">系統錯誤</response>
@@ -152,12 +187,12 @@ namespace SyscomBPM.Controllers
             try
             {
                 RejectedDataReq req = new RejectedDataReq();
-                req.accountID=accountID;
-                req.systemType=systemType;
-                req.startDate=startDate;
-                req.endDate=endDate;
-                req.page=page;
-                req.pageSize=pageSize;
+                req.accountID = accountID;
+                req.systemType = systemType;
+                req.startDate = startDate;
+                req.endDate = endDate;
+                req.page = page;
+                req.pageSize = pageSize;
                 var result = _bpmQueryService.GetRejectDataList(req);
                 return Ok(result);
             }
@@ -219,8 +254,40 @@ namespace SyscomBPM.Controllers
         /// <param name="pageSize">每頁幾筆資料</param>
         /// <returns></returns>
         /// <remarks>
-        /// 
-        /// 
+        /// Response Data:<br/>
+        /// {<br/>
+        ///   "items": [<br/>
+        ///     {<br/>
+        ///       "totalCount": 0,<br/>
+        ///       "savedTime": "2024-06-03T10:55:55",<br/>
+        ///       "uniqueID": 128,<br/>
+        ///       "refill": 0,<br/>
+        ///       "requisitionID": "4a984874-5dcc-4120-8fdc-37991d604200",<br/>
+        ///       "identify": "S200F020001",<br/>
+        ///       "displayName": "Test\\只走流程申請單",<br/>
+        ///       "formSubject": "",<br/>
+        ///       "refill1": 0,<br/>
+        ///       "formSubject1": "",<br/>
+        ///       "webGenerator": 0,<br/>
+        ///       "applicantFormLink": "NUPPro/BPM/Common/Applicant?EinB64=UmVxdWlzaXRpb25JRD00YTk4NDg3NC01ZGNjLTQxMjAtOGZkYy0zNzk5MWQ2MDQyMDAmSWRlbnRpZnk9UzIwMEYwMjAwMDEmRGlzcGxheU5hbWU9VGVzdCU1YyVlNSU4ZiVhYSVlOCViNSViMCVlNiViNSU4MSVlNyVhOCU4YiVlNyU5NCViMyVlOCVhYiU4YiVlNSU5NiVhZQ==",<br/>
+        ///       "systemType": "S200",<br/>
+        ///       "systemName": "辦公室行政支援系統",<br/>
+        ///       "redirectURL": ""<br/>
+        ///       "fillerID": "H23340",<br/>
+        ///       "fillerName": "于泳",<br/>
+        ///       "fillerDeptID": "sa01",<br/>
+        ///       "fillerDeptName": "系統服務科"<br/>
+        ///     }<br/>
+        ///   ],<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 1,<br/>
+        ///   "pageSize": 10,<br/>
+        ///   "lastPage": 1,<br/>
+        ///   "nextPage": 1,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": true<br/>
+        ///     }<br/>
         /// 
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
@@ -236,7 +303,7 @@ namespace SyscomBPM.Controllers
                 req.page = page;
                 req.pageSize = pageSize;
                 req.systemType = systemType;
-                req.accountID= accountID;                
+                req.accountID = accountID;
                 var result = _bpmQueryService.GetDraftDataList(req);
                 return Ok(result);
             }
@@ -267,6 +334,40 @@ namespace SyscomBPM.Controllers
         ///     "pageSize": 10<br/>
         /// }<br/>
         /// 
+        /// Response Data:
+        /// {<br/>
+        ///   "items": [<br/>
+        ///     {<br/>
+        ///       "totalCount": 0,<br/>
+        ///       "savedTime": "2024-06-03T10:55:55",<br/>
+        ///       "uniqueID": 128,<br/>
+        ///       "refill": 0,<br/>
+        ///       "requisitionID": "4a984874-5dcc-4120-8fdc-37991d604200",<br/>
+        ///       "identify": "S200F020001",<br/>
+        ///       "displayName": "Test\\只走流程申請單",<br/>
+        ///       "formSubject": "",<br/>
+        ///       "refill1": 0,<br/>
+        ///       "formSubject1": "",<br/>
+        ///       "webGenerator": 0,<br/>
+        ///       "applicantFormLink": "NUPPro/BPM/Common/Applicant?EinB64=UmVxdWlzaXRpb25JRD00YTk4NDg3NC01ZGNjLTQxMjAtOGZkYy0zNzk5MWQ2MDQyMDAmSWRlbnRpZnk9UzIwMEYwMjAwMDEmRGlzcGxheU5hbWU9VGVzdCU1YyVlNSU4ZiVhYSVlOCViNSViMCVlNiViNSU4MSVlNyVhOCU4YiVlNyU5NCViMyVlOCVhYiU4YiVlNSU5NiVhZQ==",<br/>
+        ///       "systemType": "S200",<br/>
+        ///       "systemName": "辦公室行政支援系統",<br/>
+        ///       "redirectURL": ""<br/>
+        ///       "fillerID": "H23340",<br/>
+        ///       "fillerName": "于泳",<br/>
+        ///       "fillerDeptID": "sa01",<br/>
+        ///       "fillerDeptName": "系統服務科"<br/>
+        ///     }<br/>
+        ///   ],<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 1,<br/>
+        ///   "pageSize": 10,<br/>
+        ///   "lastPage": 1,<br/>
+        ///   "nextPage": 1,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": true<br/>
+        ///     }<br/>
         /// 
         /// 
         /// </remarks>
@@ -276,7 +377,7 @@ namespace SyscomBPM.Controllers
         public IActionResult GetDraftDataAdvanceList(DraftDataReq req)
         {
             try
-            {             
+            {
                 var result = _bpmQueryService.GetDraftDataList(req);
                 return Ok(result);
             }
@@ -299,7 +400,52 @@ namespace SyscomBPM.Controllers
         /// <returns></returns>
         /// <remarks>
         /// 
-        /// 
+        /// Response Data:
+        /// {<br/>
+        ///   "items": [<br/>
+        ///     {<br/>
+        ///       "currentStatus": [<br/>
+        ///         {<br/>
+        ///           "requisitionID": "78827ca4-2c81-4b97-afbc-c6e25b55623e",<br/>
+        ///           "status": 0,<br/>
+        ///           "hostRequisition": null,<br/>
+        ///           "processID": "GoSpcJbt02",<br/>
+        ///           "processName": "處長",<br/>
+        ///           "approverName": "余崇立",<br/>
+        ///           "closeType": 0,<br/>
+        ///           "closer": null,<br/>
+        ///           "diagramID": "S200F020001P"<br/>
+        ///     }<br/>
+        ///       ],<br/>
+        ///       "diagramID": "S200F020001P",<br/>
+        ///       "diagramName": "只走流程申請單",<br/>
+        ///       "identify": "S200F020001",<br/>
+        ///       "totalCount": 28,<br/>
+        ///       "fileCounts": 0,<br/>
+        ///       "priority": 0,<br/>
+        ///       "requisitionID": "78827ca4-2c81-4b97-afbc-c6e25b55623e",<br/>
+        ///       "serialID": "2024-04-003",<br/>
+        ///       "applicantDeptName": "系統服務科",<br/>
+        ///       "applicantName": "于泳",<br/>
+        ///       "signedProcessName": "科長",<br/>
+        ///       "arrivalTime": "2024-04-26 16:36:23",<br/>
+        ///       "resultPrompt": "同意",<br/>
+        ///       "approveTime": "2024-04-26 17:09:47",<br/>
+        ///       "formSubject": "",<br/>
+        ///       "systemType": "S200",<br/>
+        ///       "systemName": null,<br/>
+        ///       "redirectURL": ""<br/>
+        ///     }<br/>
+        ///   ],<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 40,<br/>
+        ///   "pageSize": 1,<br/>
+        ///   "lastPage": 40,<br/>
+        ///   "nextPage": 2,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": false<br/>
+        ///     }<br/>
         /// 
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
@@ -345,6 +491,52 @@ namespace SyscomBPM.Controllers
         ///     "pageSize": 10<br/>
         /// }<br/>
         /// 
+        /// Response Data:
+        /// {<br/>
+        ///   "items": [<br/>
+        ///     {<br/>
+        ///       "currentStatus": [<br/>
+        ///         {<br/>
+        ///           "requisitionID": "78827ca4-2c81-4b97-afbc-c6e25b55623e",<br/>
+        ///           "status": 0,<br/>
+        ///           "hostRequisition": null,<br/>
+        ///           "processID": "GoSpcJbt02",<br/>
+        ///           "processName": "處長",<br/>
+        ///           "approverName": "余崇立",<br/>
+        ///           "closeType": 0,<br/>
+        ///           "closer": null,<br/>
+        ///           "diagramID": "S200F020001P"<br/>
+        ///     }<br/>
+        ///       ],<br/>
+        ///       "diagramID": "S200F020001P",<br/>
+        ///       "diagramName": "只走流程申請單",<br/>
+        ///       "identify": "S200F020001",<br/>
+        ///       "totalCount": 28,<br/>
+        ///       "fileCounts": 0,<br/>
+        ///       "priority": 0,<br/>
+        ///       "requisitionID": "78827ca4-2c81-4b97-afbc-c6e25b55623e",<br/>
+        ///       "serialID": "2024-04-003",<br/>
+        ///       "applicantDeptName": "系統服務科",<br/>
+        ///       "applicantName": "于泳",<br/>
+        ///       "signedProcessName": "科長",<br/>
+        ///       "arrivalTime": "2024-04-26 16:36:23",<br/>
+        ///       "resultPrompt": "同意",<br/>
+        ///       "approveTime": "2024-04-26 17:09:47",<br/>
+        ///       "formSubject": "",<br/>
+        ///       "systemType": "S200",<br/>
+        ///       "systemName": null,<br/>
+        ///       "redirectURL": ""<br/>
+        ///     }<br/>
+        ///   ],<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 40,<br/>
+        ///   "pageSize": 1,<br/>
+        ///   "lastPage": 40,<br/>
+        ///   "nextPage": 2,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": false<br/>
+        ///     }<br/>
         /// 
         /// 
         /// </remarks>
@@ -377,7 +569,58 @@ namespace SyscomBPM.Controllers
         /// <returns></returns>
         /// <remarks>
         /// 
-        /// 
+        /// Response Data:<br/>
+        /// {<br/>
+        ///   "items": [<br/>
+        ///     {<br/>
+        ///       "currentStatus": [<br/>
+        ///         {<br/>
+        ///           "requisitionID": "aaf40051-aba6-4380-93a6-b89a054d38b0",<br/>
+        ///           "status": 0,<br/>
+        ///           "hostRequisition": null,<br/>
+        ///           "processID": "GoSpcJbt02",<br/>
+        ///           "processName": "處長",<br/>
+        ///           "approverName": "余崇立",<br/>
+        ///           "closeType": 0,<br/>
+        ///           "closer": null,<br/>
+        ///           "lang": "zh-tw",<br/>
+        ///           "hostProcessID": null,<br/>
+        ///           "diagramID": "S200F020001P",<br/>
+        ///           "hostDiagramID": null,<br/>
+        ///           "hostProcessName": null,<br/>
+        ///           "hostLangProcessName": null<br/>
+        ///     }<br/>
+        ///       ],<br/>
+        ///       "totalCount": 19,<br/>
+        ///       "serialID": "2024-05-001",<br/>
+        ///       "formSubject": "",<br/>
+        ///       "diagramID": "S200F020001P",<br/>
+        ///       "diagramName": "Test\\只走流程申請單",<br/>
+        ///       "applicantDateTime": "2024-05-03 11:51:50",<br/>
+        ///       "requisitionID": "aaf40051-aba6-4380-93a6-b89a054d38b0",<br/>
+        ///       "processing": "GoSpcJbt02]@[處長]@[余崇立",<br/>
+        ///       "identify": "S200F020001",<br/>
+        ///       "webGenerator": 0,<br/>
+        ///       "timeStart": "2024-05-03T11:51:50.903",<br/>
+        ///       "deptName": "系統服務科",<br/>
+        ///       "applicantName": "于泳",<br/>
+        ///       "applicantID": "H23340",<br/>
+        ///       "formContentLink": "NUPPro/BPM/Common/FormContent?EinB64=RGlhZ3JhbUlEPVMyMDBGMDIwMDAxUCZJZGVudGlmeT1TMjAwRjAyMDAwMSZSZXF1aXNpdGlvbklEPWFhZjQwMDUxLWFiYTYtNDM4MC05M2E2LWI4OWEwNTRkMzhiMCZSZXF1aXNpdGlvbklEPWFhZjQwMDUxLWFiYTYtNDM4MC05M2E2LWI4OWEwNTRkMzhiMCZEaWFncmFtTmFtZT1UZXN0JTVjJWU1JThmJWFhJWU4JWI1JWIwJWU2JWI1JTgxJWU3JWE4JThiJWU3JTk0JWIzJWU4JWFiJThiJWU1JTk2JWFl",<br/>
+        ///       "photograph": "",<br/>
+        ///       "systemType": "S200",<br/>
+        ///       "systemName": "辦公室行政支援系統",<br/>
+        ///       "redirectURL": "test"<br/>
+        ///     }<br/>
+        ///   ],<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 7,<br/>
+        ///   "pageSize": 1,<br/>
+        ///   "lastPage": 7,<br/>
+        ///   "nextPage": 2,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": false<br/>
+        ///     }<br/>
         /// 
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
@@ -388,12 +631,12 @@ namespace SyscomBPM.Controllers
             try
             {
                 ProcessDataReq req = new ProcessDataReq();
-                req.accountID=accountID;
-                req.systemType=systemType;
-                req.startDate=startDate;
-                req.endDate=endDate;
-                req.page=page;
-                req.pageSize=pageSize;
+                req.accountID = accountID;
+                req.systemType = systemType;
+                req.startDate = startDate;
+                req.endDate = endDate;
+                req.page = page;
+                req.pageSize = pageSize;
                 var result = _bpmQueryService.GetProcessDataList(req);
                 return Ok(result);
             }
@@ -424,6 +667,58 @@ namespace SyscomBPM.Controllers
         ///     "pageSize": 10<br/>
         /// }<br/>
         /// 
+        /// Response Data:<br/>
+        /// {<br/>
+        ///   "items": [<br/>
+        ///     {<br/>
+        ///       "currentStatus": [<br/>
+        ///         {<br/>
+        ///           "requisitionID": "aaf40051-aba6-4380-93a6-b89a054d38b0",<br/>
+        ///           "status": 0,<br/>
+        ///           "hostRequisition": null,<br/>
+        ///           "processID": "GoSpcJbt02",<br/>
+        ///           "processName": "處長",<br/>
+        ///           "approverName": "余崇立",<br/>
+        ///           "closeType": 0,<br/>
+        ///           "closer": null,<br/>
+        ///           "lang": "zh-tw",<br/>
+        ///           "hostProcessID": null,<br/>
+        ///           "diagramID": "S200F020001P",<br/>
+        ///           "hostDiagramID": null,<br/>
+        ///           "hostProcessName": null,<br/>
+        ///           "hostLangProcessName": null<br/>
+        ///     }<br/>
+        ///       ],<br/>
+        ///       "totalCount": 19,<br/>
+        ///       "serialID": "2024-05-001",<br/>
+        ///       "formSubject": "",<br/>
+        ///       "diagramID": "S200F020001P",<br/>
+        ///       "diagramName": "Test\\只走流程申請單",<br/>
+        ///       "applicantDateTime": "2024-05-03 11:51:50",<br/>
+        ///       "requisitionID": "aaf40051-aba6-4380-93a6-b89a054d38b0",<br/>
+        ///       "processing": "GoSpcJbt02]@[處長]@[余崇立",<br/>
+        ///       "identify": "S200F020001",<br/>
+        ///       "webGenerator": 0,<br/>
+        ///       "timeStart": "2024-05-03T11:51:50.903",<br/>
+        ///       "deptName": "系統服務科",<br/>
+        ///       "applicantName": "于泳",<br/>
+        ///       "applicantID": "H23340",<br/>
+        ///       "formContentLink": "NUPPro/BPM/Common/FormContent?EinB64=RGlhZ3JhbUlEPVMyMDBGMDIwMDAxUCZJZGVudGlmeT1TMjAwRjAyMDAwMSZSZXF1aXNpdGlvbklEPWFhZjQwMDUxLWFiYTYtNDM4MC05M2E2LWI4OWEwNTRkMzhiMCZSZXF1aXNpdGlvbklEPWFhZjQwMDUxLWFiYTYtNDM4MC05M2E2LWI4OWEwNTRkMzhiMCZEaWFncmFtTmFtZT1UZXN0JTVjJWU1JThmJWFhJWU4JWI1JWIwJWU2JWI1JTgxJWU3JWE4JThiJWU3JTk0JWIzJWU4JWFiJThiJWU1JTk2JWFl",<br/>
+        ///       "photograph": "",<br/>
+        ///       "systemType": "S200",<br/>
+        ///       "systemName": "辦公室行政支援系統",<br/>
+        ///       "redirectURL": "test"<br/>
+        ///     }<br/>
+        ///   ],<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 7,<br/>
+        ///   "pageSize": 1,<br/>
+        ///   "lastPage": 7,<br/>
+        ///   "nextPage": 2,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": false<br/>
+        ///     }<br/>
         /// 
         /// 
         /// </remarks>
@@ -456,7 +751,44 @@ namespace SyscomBPM.Controllers
         /// <returns></returns>
         /// <remarks>
         /// 
-        /// 
+        /// Response Data:<br/>
+        /// {<br/>
+        /// "items": [<br/>
+        ///   "diagramID": "S200F010116P",<br/>
+        ///   "diagramName": "OCC\\廣播設備使用申請單",<br/>
+        ///   "identify": "S200F010116",<br/>
+        ///   "totalCount": 11,<br/>
+        ///   "fileCounts": 0,<br/>
+        ///   "priority": 2,<br/>
+        ///   "requisitionID": "18e257b3-ac3d-4323-a616-a21e90aaf6e0",<br/>
+        ///   "serialID": "2024-02-009",<br/>
+        ///   "deptID": "sa01",<br/>
+        ///   "deptName": "系統服務科",<br/>
+        ///   "applicantName": "于泳",<br/>
+        ///   "applicantID": "H23340",<br/>
+        ///   "applicantDateTime": "2024-02-15 10:53:28",<br/>
+        ///   "closeType": 0,<br/>
+        ///   "closerName": null,<br/>
+        ///   "closeTime": null,<br/>
+        ///   "formSubject": "",<br/>
+        ///   "timeLastAction": "2024-03-04 16:08:10",<br/>
+        ///   "status": "1",<br/>
+        ///   "statusCaption": "同意結束",<br/>
+        ///   "formContentLink": "NUPPro/BPM/Common/FormContent?EinB64=RGlhZ3JhbUlEPVMyMDBGMDEwMTE2UCZJZGVudGlmeT1TMjAwRjAxMDExNiZSZXF1aXNpdGlvbklEPTE4ZTI1N2IzLWFjM2QtNDMyMy1hNjE2LWEyMWU5MGFhZjZlMCZSZXF1aXNpdGlvbklEPTE4ZTI1N2IzLWFjM2QtNDMyMy1hNjE2LWEyMWU5MGFhZjZlMCZEaWFncmFtTmFtZT1PQ0MlNWMlZTUlYmIlYTMlZTYlOTIlYWQlZTglYTglYWQlZTUlODIlOTklZTQlYmQlYmYlZTclOTQlYTglZTclOTQlYjMlZTglYWIlOGIlZTUlOTYlYWU=",<br/>
+        ///   "systemType": "S200",<br/>
+        ///   "systemName": "辦公室行政支援系統",<br/>
+        ///   "redirectURL": null[<br/>
+        ///   ]
+        ///   ,<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 37,<br/>
+        ///   "pageSize": 1,<br/>
+        ///   "lastPage": 37,<br/>
+        ///   "nextPage": 2,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": false<br/>
+        ///     }<br/>
         /// 
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
@@ -467,12 +799,12 @@ namespace SyscomBPM.Controllers
             try
             {
                 ClosedDataReq req = new ClosedDataReq();
-                req.accountID=accountID;
-                req.systemType=systemType;
-                req.startDate=startDate;
-                req.endDate=endDate;
-                req.page=page;
-                req.pageSize=pageSize;
+                req.accountID = accountID;
+                req.systemType = systemType;
+                req.startDate = startDate;
+                req.endDate = endDate;
+                req.page = page;
+                req.pageSize = pageSize;
                 var result = _bpmQueryService.GetClosedDataList(req);
                 return Ok(result);
             }
@@ -502,7 +834,44 @@ namespace SyscomBPM.Controllers
         ///     "pageSize": 10<br/>
         /// }<br/>
         /// 
-        /// 
+        /// Response Data:<br/>
+        /// {<br/>
+        /// "items": <br/>
+        ///   "diagramID": "S200F010116P",<br/>
+        ///   "diagramName": "OCC\\廣播設備使用申請單",<br/>
+        ///   "identify": "S200F010116",<br/>
+        ///   "totalCount": 11,<br/>
+        ///   "fileCounts": 0,<br/>
+        ///   "priority": 2,<br/>
+        ///   "requisitionID": "18e257b3-ac3d-4323-a616-a21e90aaf6e0",<br/>
+        ///   "serialID": "2024-02-009",<br/>
+        ///   "deptID": "sa01",<br/>
+        ///   "deptName": "系統服務科",<br/>
+        ///   "applicantName": "于泳",<br/>
+        ///   "applicantID": "H23340",<br/>
+        ///   "applicantDateTime": "2024-02-15 10:53:28",<br/>
+        ///   "closeType": 0,<br/>
+        ///   "closerName": null,<br/>
+        ///   "closeTime": null,<br/>
+        ///   "formSubject": "",<br/>
+        ///   "timeLastAction": "2024-03-04 16:08:10",<br/>
+        ///   "status": "1",<br/>
+        ///   "statusCaption": "同意結束",<br/>
+        ///   "formContentLink": "NUPPro/BPM/Common/FormContent?EinB64=RGlhZ3JhbUlEPVMyMDBGMDEwMTE2UCZJZGVudGlmeT1TMjAwRjAxMDExNiZSZXF1aXNpdGlvbklEPTE4ZTI1N2IzLWFjM2QtNDMyMy1hNjE2LWEyMWU5MGFhZjZlMCZSZXF1aXNpdGlvbklEPTE4ZTI1N2IzLWFjM2QtNDMyMy1hNjE2LWEyMWU5MGFhZjZlMCZEaWFncmFtTmFtZT1PQ0MlNWMlZTUlYmIlYTMlZTYlOTIlYWQlZTglYTglYWQlZTUlODIlOTklZTQlYmQlYmYlZTclOTQlYTglZTclOTQlYjMlZTglYWIlOGIlZTUlOTYlYWU=",<br/>
+        ///   "systemType": "S200",<br/>
+        ///   "systemName": "辦公室行政支援系統",<br/>
+        ///   "redirectURL": null[<br/>
+        ///   ]
+        ///   ,<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 37,<br/>
+        ///   "pageSize": 1,<br/>
+        ///   "lastPage": 37,<br/>
+        ///   "nextPage": 2,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": false<br/>
+        ///     }<br/>
         /// 
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
@@ -672,38 +1041,38 @@ namespace SyscomBPM.Controllers
         /// <remarks>
         /// 如果需要取得存在BPM 中的使用者帳戶資料，透過此方法取得
         /// <![CDATA[
-        /// {
-        ///    "accountID": "12345",
-        ///    "accountName": "John Doe",
-        ///    "job": {
-        ///        "grade": "Manager",
-        ///        "titleID": "MGR",
-        ///        "titleName": "Manager",
-        ///        "deptID": "D01",
-        ///        "deptName": "Human Resources"
-        ///    },
-        ///    "subJobs": [
-        ///        {
-        ///            "grade": "Assistant",
-        ///            "titleID": "AST",
-        ///            "titleName": "Assistant",
-        ///            "deptID": "D02",
-        ///            "deptName": "Finance"
-        ///        }
-        ///    ],
-        ///    "companyID": "C01",
-        ///    "inCompanyID": "IC01",
-        ///    "lang": "en",
-        ///    "auth": {
-        ///        "sysAdmin": false,
-        ///        "organAdmin": true,
-        ///        "formManager": false
-        ///    },
-        ///    "isMobile": "no",
-        ///    "WindowsLogin": "john.doe",
-        ///    "timezonePST": "PST8PDT",
-        ///    "timezoneSVR": "UTC"
-        ///}
+        /// {<br/>
+        ///    "accountID": "12345",<br/>
+        ///    "accountName": "John Doe",<br/>
+        ///    "job": {<br/>
+        ///        "grade": "Manager",<br/>
+        ///        "titleID": "MGR",<br/>
+        ///        "titleName": "Manager",<br/>
+        ///        "deptID": "D01",<br/>
+        ///        "deptName": "Human Resources"<br/>
+        ///    },<br/>
+        ///    "subJobs": [<br/>
+        ///        {<br/>
+        ///            "grade": "Assistant",<br/>
+        ///            "titleID": "AST",<br/>
+        ///            "titleName": "Assistant",<br/>
+        ///            "deptID": "D02",<br/>
+        ///            "deptName": "Finance"<br/>
+        ///        }<br/>
+        ///    ],<br/>
+        ///    "companyID": "C01",<br/>
+        ///    "inCompanyID": "IC01",<br/>
+        ///    "lang": "en",<br/>
+        ///    "auth": {<br/>
+        ///        "sysAdmin": false,<br/>
+        ///        "organAdmin": true,<br/>
+        ///        "formManager": false<br/>
+        ///    },<br/>
+        ///    "isMobile": "no",<br/>
+        ///    "WindowsLogin": "john.doe",<br/>
+        ///    "timezonePST": "PST8PDT",<br/>
+        ///    "timezoneSVR": "UTC"<br/>
+        ///} <br/>
         /// 
         /// ]]>
         /// 
@@ -1159,6 +1528,31 @@ namespace SyscomBPM.Controllers
         }
 
 
-
+        /// <summary>
+        /// 讀取待簽核人資料
+        /// </summary>
+        /// <param name="requisitionID">申請單序號</param>  
+        /// <returns></returns>        
+        /// <remarks>
+        /// 
+        /// 
+        /// 
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpGet("GetNextApproveInfo")]
+        public IActionResult GetNextApproveInfo(string requisitionID)
+        {
+            try
+            {
+                var result = _bpmQueryService.GetNextApproveInfo(requisitionID);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
     }
 }

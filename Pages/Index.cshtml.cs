@@ -14,7 +14,7 @@ namespace SyscomBPM.Pages
     public class IndexModel : PageModel
     {
         private readonly OasDB _context;
-        private readonly HrDB _hrDB;
+        //private readonly HrDB _hrDB;
         private readonly IBpmService _bpmService;
         private readonly ISyncService _syncService;
         private readonly IBpmQueryService _bpmQueryService;
@@ -25,10 +25,12 @@ namespace SyscomBPM.Pages
         public IList<ApproveDataViewModel> Approveds = new List<ApproveDataViewModel>();
         public IList<DraftViewModel> Drafts = new List<DraftViewModel>();
         public IList<ProcessDataViewModel> ProcessList = new List<ProcessDataViewModel>();
-        public IndexModel(OasDB context, HrDB hrDB, IConfiguration configuration, IBpmService bpmService, ISyncService syncService, ILogger<IndexModel> logger, IBpmQueryService bpmQueryService)
+        public IndexModel(OasDB context,
+            //HrDB hrDB,
+            IConfiguration configuration, IBpmService bpmService, ISyncService syncService, ILogger<IndexModel> logger, IBpmQueryService bpmQueryService)
         {
             _context = context;
-            _hrDB = hrDB;
+           // _hrDB = hrDB;
             _configuration = configuration;
             _bpmService = bpmService;
             _syncService = syncService;
@@ -186,8 +188,8 @@ namespace SyscomBPM.Pages
             var pt = _bpmQueryService.GetProcessDataList(processDataReq);
             ProcessList = pt.Items;
 
-            var depts = _hrDB.Depts.ToList();
-            _logger.LogDebug("depts {0}", depts);
+           // var depts = _hrDB.Depts.ToList();
+           //logger.LogDebug("depts {0}", depts);
 
 
             //部門代碼如有異動

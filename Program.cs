@@ -17,12 +17,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-var hrConnectionString = builder.Configuration.GetConnectionString("HRConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+//var hrConnectionString = builder.Configuration.GetConnectionString("HRConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 var scheduleConectionString = builder.Configuration.GetConnectionString("ScheduleConection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer(connectionString));
-builder.Services.AddDbContext<HrDB>(options => options.UseSqlServer(hrConnectionString));
+//builder.Services.AddDbContext<HrDB>(options => options.UseSqlServer(hrConnectionString));
 
 
 #region 開發環境
