@@ -10,6 +10,7 @@ using RestSharp;
 using SyscomBPM.Data;
 using SyscomBPM.HrModels;
 using SyscomBPM.Models;
+using SyscomBPM.NupModels;
 using SyscomBPM.Services;
 using System.Reflection;
 
@@ -18,10 +19,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 //var hrConnectionString = builder.Configuration.GetConnectionString("HRConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+var nupConnectionString = builder.Configuration.GetConnectionString("NUPConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 var scheduleConectionString = builder.Configuration.GetConnectionString("ScheduleConection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<NupDB>(options => options.UseSqlServer(nupConnectionString));
 //builder.Services.AddDbContext<HrDB>(options => options.UseSqlServer(hrConnectionString));
 
 

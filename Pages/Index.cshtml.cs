@@ -146,46 +146,52 @@ namespace SyscomBPM.Pages
         //}
         public async Task OnGetAsync()
         {
+            var systemType =_configuration["SystemType"] ?? "";
             var userName = User.Identity.Name;
             NextApproveDataReq nextReq = new NextApproveDataReq();
             nextReq.accountID = userName;
-            nextReq.systemType = "S200";
+            nextReq.systemType = systemType;
             nextReq.page = 1;
             nextReq.pageSize = 99999;
             var nt = _bpmQueryService.GetNextApproveDataList(nextReq);
+            nt.Items=nt.Items.OrderByDescending(x => x.ApplicantDateTime).ToList();
             NextApproves = nt.Items;
 
             RejectedDataReq rejReq = new RejectedDataReq();
             rejReq.accountID = userName;
-            rejReq.systemType = "S200";
+            rejReq.systemType = systemType;
             rejReq.page = 1;
             rejReq.pageSize = 99999;
             var rt = _bpmQueryService.GetRejectDataList(rejReq);
+            rt.Items = rt.Items.OrderByDescending(x => x.applicantDateTime).ToList();
             Rejects = rt.Items;
 
             ApprovedDataReq approvedDataReq = new ApprovedDataReq();
             approvedDataReq.accountID = userName;
-            approvedDataReq.systemType = "S200";
+            approvedDataReq.systemType = systemType;
             approvedDataReq.page = 1;
             approvedDataReq.pageSize = 99999;
             var at = _bpmQueryService.GetApprovedDataList(approvedDataReq);
+            at.Items = at.Items.OrderByDescending(x => x.applicantDateTime).ToList();
             Approveds = at.Items;
 
             DraftDataReq draftDataReq = new DraftDataReq();
             draftDataReq.accountID = userName;
-            draftDataReq.systemType = "S200";
+            draftDataReq.systemType = systemType;
             draftDataReq.page = 1;
             draftDataReq.pageSize = 99999;
             var dt = _bpmQueryService.GetDraftDataList(draftDataReq);
+            dt.Items = dt.Items.OrderByDescending(x => x.savedTime).ToList();
             Drafts = dt.Items;
 
             ProcessDataReq processDataReq = new ProcessDataReq();
             processDataReq.accountID = userName;
-            processDataReq.systemType = "S200";
+            processDataReq.systemType = systemType;
             processDataReq.page = 1;
             processDataReq.pageSize = 99999;
 
             var pt = _bpmQueryService.GetProcessDataList(processDataReq);
+            pt.Items = pt.Items.OrderByDescending(x => x.applicantDateTime).ToList();
             ProcessList = pt.Items;
 
            // var depts = _hrDB.Depts.ToList();

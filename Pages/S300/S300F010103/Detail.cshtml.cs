@@ -1,0 +1,102 @@
+﻿using BPMService.ApiModels.GetFormUI;
+using BPMService.ApiModels.StageUI;
+using BPMService.ApiModels.UIBpmProfile;
+using BPMService.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
+using SyscomBPM.Models;
+using SyscomBPM.ViewModels;
+using SyscomBPM.ViewModels.OAS0002;
+
+namespace SyscomBPM.Pages.S300.S300F010103
+{
+    public class DetailModel : PageModel
+    {
+        private readonly OasDB _context;
+        public List<CheckOptionModel> BroadcastAreas = new List<CheckOptionModel>();
+        public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
+        public IList<BpmHistoryData> BpmSignedHistory = new List<BpmHistoryData>();
+        private readonly IBpmService _bpmService;
+        private readonly IBpmQueryService _bpmQueryService;
+        private readonly ILogger<DetailModel> _logger;
+        private readonly UserManager<IdentityUser> _userManager;
+        public List<Body> UIElements = new List<Body>();
+        public string ReturnURL { get; set; }
+        public Dictionary<string, FieldControl> SpecificUIControl = new Dictionary<string, FieldControl>();
+        public bool isDraft = false;
+
+        public DetailModel(OasDB context, IBpmService service, UserManager<IdentityUser> userManager, ILogger<DetailModel> logger, IBpmQueryService bpmQueryService)
+        {
+            _context = context;
+            _bpmService = service;
+            _userManager = userManager;
+            _logger = logger;
+            _bpmQueryService = bpmQueryService;
+        }
+        [BindProperty]
+        public SyscomBPM.ViewModels.S300F010103.BbViewModel BbViewModel { get; set; } = default!;
+        public SyscomBPM.ViewModels.S300F010103.F010103ViewModel f020001ViewModel { get; set; }
+
+        public async Task<IActionResult> OnGetAsync(string id, string returnURL)
+        {
+            try
+            {             
+                var user = await _context.AspNetUsers.Where(x => x.UserName == User.Identity.Name).FirstOrDefaultAsync();
+                if (user != null)
+                {
+                    //檢查這個 requisitionID 的簽核人資料                    
+                    if (!string.IsNullOrEmpty(id))
+                    {
+                        ReturnURL = returnURL;
+                        var memberInfo = _bpmQueryService.GetMemberInfo(User.Identity.Name);
+                        //還沒送出申請的單
+                        var viewSysRequisition = _bpmQueryService.GetViewRequisitionInfo(id);
+                        string identify = viewSysRequisition.Identify;
+                        //讀取UI資料
+                        //var diagramInfo = _bpmService.GetBpmDiagramInfo(identify);
+                        var formMaster = _bpmQueryService.GetFormMasterData(id, identify);
+                        BpmSignedHistory = _bpmQueryService.GetBpmSignedHistory(id);
+                        var uiData = _bpmQueryService.LoadUIData(memberInfo.accountID, id, identify);
+                        if (uiData != null && uiData.loadUIData != null && uiData.loadUIData.successful)
+                        {
+                            var result = uiData.loadUIData.result;
+                            string uiRenderData = result.renderData;
+                            //把 uiRenderData 她轉成物件
+                            f020001ViewModel = JsonConvert.DeserializeObject< SyscomBPM.ViewModels.S300F010103.F010103ViewModel>(uiRenderData);
+                            Console.WriteLine(uiRenderData);
+
+                        }
+                        if (f020001ViewModel.data == null)
+                            f020001ViewModel.data = new SyscomBPM.ViewModels.S300F010103.F010103Data();
+
+                        BbViewModel = new SyscomBPM.ViewModels.S300F010103.BbViewModel();
+                        BbViewModel.RequisitionID = id;
+                        BbViewModel.Identify = identify;
+                        BbViewModel.Applicant = formMaster.getBpmFormMaster.data[0].applicantID;
+                        BbViewModel.ApplicantDept = formMaster.getBpmFormMaster.data[0].applicantDept;
+                        BbViewModel.ApplicantName = formMaster.getBpmFormMaster.data[0].applicantName;
+                        BbViewModel.ApplicantDate = string.Format("{0:yyyy-MM-dd HH:mm:ss}", formMaster.getBpmFormMaster.data[0].applicantDateTime);
+                        BbViewModel.ApplicantDeptName = formMaster.getBpmFormMaster.data[0].applicantDeptName;
+                      
+                        //處理額外欄位是否要隱藏的設定
+                        var formViewModels = _bpmQueryService.GetApplicantList(memberInfo.accountID);
+                        var bpmProfileRes = _bpmQueryService.GetUIBpmProfle(identify);
+                        StageUIRes uiSchemaRes = _bpmQueryService.GetBpmFormUISchemaData(bpmProfileRes.UiUniqueID);
+                        UIElements = uiSchemaRes.body;
+                        Console.WriteLine("tester.....");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("" + e.Message);
+                _logger.LogError(e, "" + e.Message);
+            }
+
+            return Page();
+        }
+    }
+}

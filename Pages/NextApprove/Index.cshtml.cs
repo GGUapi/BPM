@@ -12,21 +12,24 @@ namespace SyscomBPM.Pages.NextApprove
         private readonly IBpmService _bpmService;
         private readonly IBpmQueryService _bpmQueryService;
         private readonly ILogger<IndexModel> _logger;
-        public IndexModel(OasDB context, IBpmService bpmService,IBpmQueryService bpmQueryService)
+        public readonly IConfiguration _configuration;
+        public IndexModel(OasDB context, IBpmService bpmService,IBpmQueryService bpmQueryService, IConfiguration configuration)
         {
             _context = context;
             _bpmService = bpmService;
             _bpmQueryService = bpmQueryService;
+            _configuration = configuration;
         }
 
         public IList<NextApproveViewModel> NextApproves { get; set; } = default!;
 
         public async Task OnGetAsync()
         {
+            var systemType = _configuration["SystemType"] ?? "";
             var userName = User.Identity!.Name!;
             NextApproveDataReq req = new NextApproveDataReq();
             req.accountID = userName;
-            req.systemType = "S200";
+            req.systemType = systemType;
             req.page = 1;
             req.pageSize = 99999;
             var nt = _bpmQueryService.GetNextApproveDataList(req);

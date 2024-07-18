@@ -10,21 +10,28 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using SyscomBPM.Models;
+using SyscomBPM.NupModels;
 
 namespace SyscomBPM.Areas.Identity.Pages.Account
 {
     public class LoginModel : PageModel
     {
         private readonly OasDB _context;
+        private readonly NupDB _nupContext;
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly ILogger<LoginModel> _logger;
         private readonly IBpmService _bpmService;
-        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger, IBpmService bpmService, OasDB context)
+        private readonly UserManager<IdentityUser> _userManager;
+        private readonly IUserStore<IdentityUser> _userStore;
+        private readonly IUserEmailStore<IdentityUser> _emailStore;
+        private readonly ILogger<RegisterModel> _reglogger;
+        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger, IBpmService bpmService, OasDB context, NupDB nupContext)
         {
             _signInManager = signInManager;
             _logger = logger;
             _bpmService = bpmService;
             _context = context;
+            _nupContext = nupContext;
         }
 
         /// <summary>
@@ -102,14 +109,18 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
             }
 
             returnUrl ??= Url.Content("~/");
-            var orgList = _context.AspNetUsers.ToList();
+            //var orgList = _context.AspNetUsers.ToList();
+            //var orgList=_nupContext.Fse7enOrgMemberInfos.ToList();
+            var orgList = _nupContext.F7organViewCurrMembers.ToList();
             if (orgList != null && orgList.Count > 0)
             {
+                //var memberStruct = _nupContext.Fse7enOrgMemberStructs;
+
                 OrgAgentList = orgList.Select(x => new SelectListItem()
                 {
                     //Value = x.accountID + "@" + x.deptID,
-                    Value = x.UserName,
-                    Text = x.DisplayName + "(" + x.UserName + ")"
+                    Value = x.AccountId,
+                    Text = x.MemberName + "@" + x.DeptName + "(" + x.AccountId + "@" + x.DeptId + ")"
                 }).ToList();
             }
             // Clear the existing external cookie to ensure a clean login process
@@ -123,32 +134,53 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
+            var orgList = _nupContext.F7organViewCurrMembers.ToList();
+            if (orgList != null && orgList.Count > 0)
+            {
+                //var memberStruct = _nupContext.Fse7enOrgMemberStructs;
 
+                OrgAgentList = orgList.Select(x => new SelectListItem()
+                {
+                    //Value = x.accountID + "@" + x.deptID,
+                    Value = x.AccountId,
+                    Text = x.MemberName + "@" + x.DeptName + "(" + x.AccountId + "@" + x.DeptId + ")"
+                }).ToList();
+            }
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
             if (ModelState.IsValid)
             {
                 // This doesn't count login failures towards account lockout
                 // To enable password failures to trigger account lockout, set lockoutOnFailure: true                
-                var result = await _signInManager.PasswordSignInAsync(Input.EmpId, Input.EmpId, Input.RememberMe, lockoutOnFailure: false);
-                if (result.Succeeded)
-                {
-                    _logger.LogInformation("User logged in.");
-                    return LocalRedirect(returnUrl);
-                }
-                if (result.RequiresTwoFactor)
-                {
-                    return RedirectToPage("./LoginWith2fa", new { ReturnUrl = returnUrl, Input.RememberMe });
-                }
-                if (result.IsLockedOut)
-                {
-                    _logger.LogWarning("User account locked out.");
-                    return RedirectToPage("./Lockout");
-                }
-                else
+                var cuser = _context.AspNetUsers.Where(x => x.UserName == Input.EmpId).FirstOrDefault();
+                if (cuser == null)
                 {
                     ModelState.AddModelError(string.Empty, "Invalid login attempt.");
                     return Page();
+
+                }
+                else
+                {
+                    var result = await _signInManager.PasswordSignInAsync(Input.EmpId, Input.EmpId, Input.RememberMe, lockoutOnFailure: false);
+                    if (result.Succeeded)
+                    {
+                        _logger.LogInformation("User logged in.");
+                        return LocalRedirect(returnUrl);
+                    }
+                    if (result.RequiresTwoFactor)
+                    {
+                        return RedirectToPage("./LoginWith2fa", new { ReturnUrl = returnUrl, Input.RememberMe });
+                    }
+                    if (result.IsLockedOut)
+                    {
+                        _logger.LogWarning("User account locked out.");
+                        return RedirectToPage("./Lockout");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                        return Page();
+                    }
                 }
             }
 

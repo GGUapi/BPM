@@ -38,7 +38,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
         }
         [BindProperty]
         public SyscomBPM.ViewModels.S200F02001.BbViewModel BbViewModel { get; set; } = default!;
-        public SyscomBPM.ViewModels.S200F02001.F020001ViewModel f020001ViewModel { get; set; }
+        public SyscomBPM.ViewModels.S200F02001.F010116ViewModel f020001ViewModel { get; set; }
 
         public async Task<IActionResult> OnGetAsync(string id, string returnURL)
         {
@@ -65,12 +65,12 @@ namespace SyscomBPM.Pages.S200.S200F020001
                             var result = uiData.loadUIData.result;
                             string uiRenderData = result.renderData;
                             //把 uiRenderData 她轉成物件
-                            f020001ViewModel = JsonConvert.DeserializeObject< SyscomBPM.ViewModels.S200F02001.F020001ViewModel>(uiRenderData);
+                            f020001ViewModel = JsonConvert.DeserializeObject< SyscomBPM.ViewModels.S200F02001.F010116ViewModel>(uiRenderData);
                             Console.WriteLine(uiRenderData);
 
                         }
                         if (f020001ViewModel.data == null)
-                            f020001ViewModel.data = new SyscomBPM.ViewModels.S200F02001.F020001Data();
+                            f020001ViewModel.data = new SyscomBPM.ViewModels.S200F02001.F010116Data();
 
                         BbViewModel = new SyscomBPM.ViewModels.S200F02001.BbViewModel();
                         BbViewModel.RequisitionID = id;

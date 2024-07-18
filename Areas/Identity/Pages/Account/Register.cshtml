@@ -32,23 +32,31 @@
                     <div class="inputbox-group onefield">
 
                         <ul>
+
                             <li>
                                 <div class="title-size-1 input-style input-title-orange ">
+                                    <span class="font-mark">＊</span>登入帳號
+                                </div>
+                                <select asp-for="Input.EmpId" asp-items="Model.OrgAgentList">
+                                    <option value="">-- 選擇註冊帳號 --</option>
+                                </select>
+                                <span asp-validation-for="Input.EmpId" class="text-danger"></span> 
+                                @* <div class="title-size-1 input-style input-title-orange ">
                                     <label asp-for="Input.DisplayName">姓名</label>
                                 </div>
                                 <input asp-for="Input.DisplayName" class="form-control" autocomplete="displayName" aria-required="true" placeholder="陳曉明" />                               
-                                <span asp-validation-for="Input.DisplayName" class="text-danger"></span>
+                                <span asp-validation-for="Input.DisplayName" class="text-danger"></span> *@
                                 
                             </li>
-                            <li>
+                            @* <li>
                                 
                                 <div class="title-size-1 input-style input-title-orange ">
                                     <label asp-for="Input.EmpId">員工編號</label>
                                 </div>
                                 <input asp-for="Input.EmpId" class="form-control" autocomplete="empId" aria-required="true" placeholder="A123456" />
-                                <span asp-validation-for="Input.EmpId" class="text-danger"></span>
+                                <span asp-validation-for="Input.EmpId" class="text-danger"></span> 
 
-                            </li>                         
+                            </li>    *@                      
 
                         </ul>
 
@@ -68,4 +76,17 @@
 </div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/sweetalert2.all.min.js"></script>
+    <link href="~/css/sweetalert2.min.css" rel="stylesheet" />
+    <script src="~/js/jquery.modal.min.js"></script>
+    <link href="~/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="~/js/select2.min.js"></script>
+    <link href="~/css/select2.min.css" rel="stylesheet" />
+
+    <script>
+        $(function () {
+            $('select').select2();
+        });
+    </script>
+
 }

@@ -1,0 +1,9 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace SyscomBPM.NupModels;
+
+public partial class Messages0Id
+{
+    public long PayloadId { get; set; }
+}

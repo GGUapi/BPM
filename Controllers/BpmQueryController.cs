@@ -1,4 +1,6 @@
-﻿using BPMService.ApiModels.ProcessList;
+﻿using BPMService.ApiModels.AdvSearch;
+using BPMService.ApiModels.Data;
+using BPMService.ApiModels.ProcessList;
 using BPMService.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -483,7 +485,9 @@ namespace SyscomBPM.Controllers
         ///     "accountID": "使用者帳號", <br/>
         ///     "systemType": "系統代碼",<br/>
         ///     "startDate": "簽核日期-起日 yyyy-mm-dd",<br/>
-        ///     "endDate": "簽核日期-訖日 yyyy-mm-dd",<br/>
+        ///     "endDate": "簽核日期-訖日 yyyy-mm-dd",<br/>,
+        ///     "applicantStartDate":"申請日期-起日 yyyy-mm-dd",,<br/>
+        ///     "applicantEndDate":"申請日期-訖日 yyyy-mm-dd",,<br/>
         ///     "formIdentifyList": [<br/>
         ///                         "HR0001","HR0003","OAS0001"<br/>
         ///      ],<br/>
@@ -517,6 +521,7 @@ namespace SyscomBPM.Controllers
         ///       "requisitionID": "78827ca4-2c81-4b97-afbc-c6e25b55623e",<br/>
         ///       "serialID": "2024-04-003",<br/>
         ///       "applicantDeptName": "系統服務科",<br/>
+        ///       "applicantDateTime":"2024-02-02 10:00:00",<br/>
         ///       "applicantName": "于泳",<br/>
         ///       "signedProcessName": "科長",<br/>
         ///       "arrivalTime": "2024-04-26 16:36:23",<br/>
@@ -827,6 +832,8 @@ namespace SyscomBPM.Controllers
         ///     "systemType": "系統代碼",<br/>
         ///     "startDate": "簽核日期-起日 yyyy-mm-dd",<br/>
         ///     "endDate": "簽核日期-訖日 yyyy-mm-dd",<br/>
+        ///     "applicantStartDate": "申請日期-起日 yyyy-mm-dd",<br/>
+        ///     "applicantEndDate": "申請日期-訖日 yyyy-mm-dd",<br/>
         ///     "formIdentifyList": [<br/>
         ///                         "HR0001","HR0003","OAS0001"<br/>
         ///      ],<br/>
@@ -1418,7 +1425,7 @@ namespace SyscomBPM.Controllers
         }
 
         /// <summary>
-        /// 檢視後續簽核人
+        /// 檢視下一步驟簽核人(回傳結果只會告訴你下一關是誰)
         /// </summary>
         /// <param name="requisitionID">申請單序號GUID</param>
         /// <param name="accountID">本關卡簽核人帳號</param>
@@ -1426,7 +1433,13 @@ namespace SyscomBPM.Controllers
         /// <remarks>
         /// ex: 申請單GUID = cf7384b3-fd8a-474d-8431-50764623e2d2
         /// 
-        /// 
+        /// response content:<br/>
+        /// {<br/>
+        /// "name": "黃慧如",<br/>
+        /// "accountID": "H66261",<br/>
+        /// "deptName": "系統服務科",<br/>
+        /// "deptID": "sa01"<br/>
+        /// }<br/>
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
         /// <response code="500">系統錯誤</response>
@@ -1473,14 +1486,28 @@ namespace SyscomBPM.Controllers
         }
 
         /// <summary>
-        /// 檢視下一步驟簽核人
+        /// 檢視後續簽核人
         /// </summary>
         /// <param name="requisitionID">申請單序號GUID</param>
         /// <param name="accountID">本關卡簽核人帳號</param>
         /// <returns></returns>        
         /// <remarks>
         /// ex: 申請單GUID = cf7384b3-fd8a-474d-8431-50764623e2d2
-        /// 
+        /// <br/>
+        /// [<br/>
+        ///   {<br/>
+        ///     "name": "黃慧如",<br/>
+        ///     "accountID": "",<br/>
+        ///     "deptName": "系統服務科",<br/>
+        ///     "deptID": ""<br/>
+        ///     },<br/>
+        ///   {<br/>
+        ///     "name": " 余崇立",<br/>
+        ///     "accountID": "",<br/>
+        ///     "deptName": "資通處",<br/>
+        ///     "deptID": ""<br/>
+        ///     }<br/>
+        /// ]<br/>
         /// 
         /// </remarks>
         /// <response code="200">回傳儲存結果</response>
@@ -1554,5 +1581,258 @@ namespace SyscomBPM.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
+
+        /// <summary>
+        /// 進階搜尋各項狀態申請單
+        /// </summary>
+        /// <param name="req">查詢參數物件</param>
+        /// <returns></returns>
+        /// <remarks>
+        /// 查詢參數物件的欄位資訊<br/>
+        /// accountID 登入使用者的帳號 必填<br/>       
+        /// searchStatus 狀態，資料用逗號分隔 必填   <br/>
+        /// 0 進行中<br/>
+        /// 1 同意結束<br/>
+        /// 2 駁回結束<br/>
+        /// 3 逾期結束<br/>
+        /// 4 表單撤回<br/>
+        /// 32 異常表單<br/>
+        /// serialID 申請單編號 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        /// applicantDept 申請人部門代碼 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        /// applicantID 申請人帳號 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        /// applicantDateTimeStart 申請單起日 yyyy-MM-dd 選填，預設填空值，空值叫做 ""，不是 null  <br/>
+        /// applicantDateTimeEnd 申請單訖日 yyyy-MM-dd 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        /// sortField 排序欄位，ApplicantDept(申請單位代碼) ApplicantID(申請人帳號) FillerID(填單人帳號) ApplicantDateTime(申請單申請時間) ApplicantDeptName(申請單位名稱) ApplicantName(申請人姓名) FillerName(填單人姓名)<br/>
+        /// sortDepends ASC 升幂，DESC 降冪<br/>
+        /// formSubject 申請單主旨，可填入部分文字，模糊搜尋 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        /// pageSize 每頁幾筆資料
+        /// page   頁次
+        /// formIdentifyList 要篩選的表單識別碼
+        /// Request :
+        ///<![CDATA[ { 
+        /// "accountID": "",<br/>
+        /// "systemType": "S200",<br/>
+        /// "searchStatus": "",<br/>
+        /// "serialID": "",<br/>
+        /// "applicantDept": "",<br/>
+        /// "applicantID": "",<br/>
+        /// "applicantDateTimeStart": "",<br/>
+        /// "applicantDateTimeEnd": "",<br/>
+        /// "sortField": "",<br/>
+        /// "sortDepends": "",<br/>
+        /// "formSubject": "",<br/>
+        /// "pageSize": 0, <br/>
+        /// "page": 0, <br/>
+        /// "formIdentifyList": ["HR0001","S2000001"] <br/>
+        /// } <br/>
+        /// ]]><br/>
+        /// Response Content:<br/>
+        ///       {<br/>
+        ///      "items": [<br/>
+        ///              {<br/>
+        ///                 "rowNumber": 1,<br/>
+        ///                 "requisitionID": "36f01276-f9d2-4a46-9111-5a4061cc3439",<br/>
+        ///                 "applicantDateTime": "2024-03-11 16:22:19",<br/>
+        ///                 "applicantDeptID": "sa01",<br/>
+        ///                 "applicantDeptName": "系統服務科",<br/>
+        ///                 "applicantName": "于泳",<br/>
+        ///                 "applicantID": "H23340",<br/>
+        ///                 "fillerID": "H23340",<br/>
+        ///                 "fillerName": "于泳",<br/>
+        ///                 "serialID": "2024-03-025",<br/>
+        ///                 "systemType": "S200",<br/>
+        ///                 "systemName": "辦公室行政支援系統",<br/>
+        ///                 "redirectURL": "",<br/>
+        ///                 "identify": "S200F020001",<br/>
+        ///                 "bpmSignedHistory": [<br/>
+        ///                                     {<br/>
+        ///                                     "autoCounter": 90,<br/>
+        ///                                     "approverDeptName": "系統服務科",<br/>
+        ///                                     "approverName": "于泳",<br/>
+        ///                                     "date": "2024/03/11",<br/>
+        ///                                     "time": "16:22:21",<br/>
+        ///                                     "comment": "",<br/>
+        ///                                     "resultPrompt": "依自我簽核設定,自動同意",<br/>
+        ///                                     "signedProcessName": "申請人",<br/>
+        ///                                     "originerName": null,<br/>
+        ///                                     "processID": "AplSlf01",<br/>
+        ///                                     "approverID": "H23340",<br/>
+        ///                                     "approverDept": "sa01",<br/>
+        ///                                     "approveTime": "2024-03-11 16:22:21",<br/>
+        ///                                     "signature_Stamp": "",<br/>
+        ///                                     "stamp": "",<br/>
+        ///                                     "processName": "申請人",<br/>
+        ///                                     "diagramID": null,<br/>
+        ///                                     "identity": null,<br/>
+        ///                                     "identityName": null,<br/>
+        ///                                     "icon": "fa-caret-down",<br/>
+        ///                                     "iconClass": "bg-secondary"<br/>
+        ///                               },<br/>
+        ///                               {<br/>
+        ///                                     "autoCounter": 101,<br/>
+        ///                                     "approverDeptName": "系統服務科",<br/>
+        ///                                     "approverName": "黃慧如",<br/>
+        ///                                     "date": "2024/03/11",<br/>
+        ///                                     "time": "17:48:23",<br/>
+        ///                                     "comment": "執行向後加簽",<br/>
+        ///                                     "resultPrompt": "[臨時加簽]-黃慧如(系統服務科) 向後加簽 孫芳瑜(財務處)",<br/>
+        ///                                     "signedProcessName": "申請人",<br/>
+        ///                                     "originerName": null,<br/>
+        ///                                     "processID": "GoSpcJbt01",<br/>
+        ///                                     "approverID": "H66261",<br/>
+        ///                                     "approverDept": "sa01",<br/>
+        ///                                     "approveTime": "2024-03-11 17:48:23",<br/>
+        ///                                     "signature_Stamp": "",<br/>
+        ///                                     "stamp": "",<br/>
+        ///                                     "processName": "科長",<br/>
+        ///                                     "diagramID": null,<br/>
+        ///                                     "identity": null,<br/>
+        ///                                     "identityName": null,<br/>
+        ///                                     "icon": "fa-caret-down",<br/>
+        ///                                     "iconClass": "bg-secondary"<br/>
+        ///                               },<br/>
+        ///                               {<br/>
+        ///                                     "autoCounter": 102,<br/>
+        ///                                     "approverDeptName": "系統服務科",<br/>
+        ///                                     "approverName": "黃慧如",<br/>
+        ///                                     "date": "2024/03/11",
+        ///                                     "time": "17:48:57",<br/>
+        ///                                     "comment": "",<br/>
+        ///                                     "resultPrompt": "同意",<br/>
+        ///                                     "signedProcessName": "科長",<br/>
+        ///                                     "originerName": "",<br/>
+        ///                                     "processID": "GoSpcJbt01",<br/>
+        ///                                     "approverID": "H66261",<br/>
+        ///                                     "approverDept": "sa01",<br/>
+        ///                                     "approveTime": "2024-03-11 17:48:57",<br/>
+        ///                                     "signature_Stamp": "",<br/>
+        ///                                     "stamp": "",<br/>
+        ///                                     "processName": "科長",<br/>
+        ///                                     "diagramID": null,<br/>
+        ///                                     "identity": null,<br/>
+        ///                                     "identityName": null,<br/>
+        ///                                     "icon": "fa-check",<br/>
+        ///                                     "iconClass": "bg-success"<br/>
+        ///                               }<br/>
+        ///                              ]<br/>
+        ///     }   <br/> 
+        ///   ]<br/>
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 1,<br/>
+        ///   "pageSize": 10,<br/>
+        ///   "lastPage": 1,<br/>
+        ///   "nextPage": 1,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": true<br/>
+        ///     }<br/>
+        /// <br/>
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+        [HttpPost("AdvSearchApplicant")]
+        public IActionResult AdvSearchApplicant(AdvSearchApplicantReq req)
+        {
+            try
+            {
+                var result = _bpmQueryService.AdvSearchApplicant(req);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        /// <summary>
+        /// 進階搜尋簽核歷程各項狀態申請單
+        /// </summary>
+        /// <param name="req">查詢參數物件</param>
+        /// <returns></returns>
+        /// <remarks>
+        /// searchStatus 狀態，資料用逗號分隔 必填   <br/>
+        /// 0 進行中<br/>
+        /// 1 同意結束<br/>
+        /// 2 駁回結束<br/>
+        /// 3 逾期結束<br/>
+        /// 4 表單撤回<br/>
+        /// 32 異常表單<br/>
+        /// Request :
+        ///       <br/>
+        ///       {<br/>
+        ///         "accountID": "登入帳號 必填",<br/>
+        ///         "systemType": "系統代碼 ",<br/>
+        ///         "searchStatus": "狀態 0,1,2,3,4,32 必填至少一個",<br/>
+        ///         "serialID": "表單編號", 選填，預設填空值，空值叫做 ""，不是 null  <br/>
+        ///         "approveDept": "簽核單位代碼", 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        ///         "approveID": "簽核人帳號(指定要看誰簽核的，這裡要帶入)", 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        ///         "approveDateTimeStart": "簽核開始日期", 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        ///         "approveDateTimeEnd": "簽核結束日期", 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        ///         "sortField": "排序欄位預設 ApproverDept 必填",<br/>
+        ///         "sortDepends": "升降幂 ASC 必填",<br/>
+        ///         "formSubject": "主旨", 選填，預設填空值，空值叫做 ""，不是 null <br/>
+        ///         "pageSize":每頁幾筆資料 10 必填,<br/>
+        ///         "page":頁次 1 必填,<br/>
+        ///         "formIdentifyList": []<br/>
+        ///           }<br/>
+        /// <br/>
+        /// <br/>
+        /// 
+        /// Response Content:<br/>
+        /// {<br/>
+        ///     "items": [<br/>
+        ///       {<br/>
+        ///         "rowNumber": 1,<br/>
+        ///         "autoCounter": 2,<br/>
+        ///         "requisitionID": "c9a350f2-b42e-4d4d-92ea-f5a5cd34a07e",<br/>
+        ///         "arrivalTime": "2024-02-06 17:34:34",<br/>
+        ///         "approveTime": "2024-02-07 09:34:06",<br/>
+        ///         "approverDeptName": "系統服務科",<br/>
+        ///         "approverName": "黃慧如",<br/>
+        ///         "resultPrompt": "同意",<br/>
+        ///         "serialID": "2024-02-001",<br/>
+        ///         "applicantDateTime":"2024-02-07 09:34:06",<br/>
+        ///         "applicantDeptName": "系統服務科",<br/>
+        ///         "applicantDept": null,<br/>
+        ///         "applicantName": "于泳",<br/>
+        ///         "applicantID": "H23340",<br/>
+        ///         "fillerID": "H23340",<br/>
+        ///         "fillerName": "于泳",<br/>
+        ///         "systemType": "S200",<br/>
+        ///         "systemName": "辦公室行政支援系統",<br/>
+        ///         "redirectURL": "%2FS200%2FS200F010116%2FEdit%3Fid%3Dc9a350f2-b42e-4d4d-92ea-f5a5cd34a07e%26identify%3DS200F010116",<br/>
+        ///         "identify": "S200F010116",<br/>
+        ///     }],  
+        ///   "currentPage": 1,<br/>
+        ///   "totalPages": 1,<br/>
+        ///   "pageSize": 10,<br/>
+        ///   "lastPage": 1,<br/>
+        ///   "nextPage": 1,<br/>
+        ///   "previousPage": 1,<br/>
+        ///   "isFirstPage": true,<br/>
+        ///   "isLastPage": true<br/>
+        ///     }<br/>
+        /// <br/>
+        /// </remarks>
+        /// <response code="200">回傳儲存結果</response>
+        /// <response code="500">系統錯誤</response>
+
+        [HttpPost("AdvSearchApprove")]
+        public IActionResult AdvSearchApprove(AdvSearchApproveReq req)
+        {
+            try
+            {
+                var result = _bpmQueryService.AdvSearchApprove(req);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return StatusCode(500, "Internal server error");
+            }
+        }
     }
+
+
 }

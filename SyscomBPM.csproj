@@ -50,8 +50,14 @@
 	  <Compile Include="ViewModels\HelloJob.cs" />
 	  <Compile Include="ViewModels\OAS0002\BbViewModel.cs" />
 	  <Compile Include="ViewModels\OAS0002\OAS0002ViewModel.cs" />
+	  <Compile Include="ViewModels\S200F010112\BbViewModel.cs" />
+	  <Compile Include="ViewModels\S200F010112\F010112ViewModel.cs" />
+	  <Compile Include="ViewModels\S200F010116\F010116ViewModel.cs" />
 	  <Compile Include="ViewModels\S200F020001\BbViewModel.cs" />
 	  <Compile Include="ViewModels\S200F020001\F020001ViewModel.cs" />
+	  <Compile Include="ViewModels\S300F010103\BbViewModel.cs" />
+	  <Compile Include="ViewModels\S300F010103\F010103ViewModel.cs" />
+	  <Compile Include="ViewModels\S300F010401\F010401ViewModel.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -82,7 +88,7 @@
 		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Templating" Version="7.0.11" />
 		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Utils" Version="7.0.11" />
 		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGenerators.Mvc" Version="7.0.11" />
-		<PackageReference Include="MimeKit" Version="4.3.0" />
+		<PackageReference Include="MimeKit" Version="4.7.1" />
 		<PackageReference Include="MySql.Data" Version="8.2.0" />
 		<PackageReference Include="MySql.EntityFrameworkCore" Version="7.0.10" />
 		<PackageReference Include="MySqlConnector" Version="2.3.1" />
@@ -99,10 +105,9 @@
 	<ItemGroup>
 		<Folder Include="Migrations\" />
 		<Folder Include="Migrations\MySQlAppMigrate\" />
-		<Folder Include="Models\Hr\" />
 		<Folder Include="HrModels\" />
+		<Folder Include="Pages\S400\" />
 		<Folder Include="Pages\S200\S200F020002\" />
-		<Folder Include="ViewModels\S200F010116\" />
 		<Folder Include="wwwroot\uploads\" />
 	</ItemGroup>
 

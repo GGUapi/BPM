@@ -30,10 +30,10 @@
 
                 <div class="group-content-box">
                     @* <h2 class="page-list page-add-title">
-                        <div class="page-titlebox">
-                            <span class="page-title">@ViewData["Title"]</span>
-                            <div class="line"></div>
-                        </div>
+                    <div class="page-titlebox">
+                    <span class="page-title">@ViewData["Title"]</span>
+                    <div class="line"></div>
+                    </div>
                     </h2> *@
                     <div class="inputbox-group onefield">
 
@@ -42,9 +42,10 @@
                                 <div class="title-size-1 input-style input-title-orange ">
                                     <span class="font-mark">＊</span>登入帳號
                                 </div>
-                                <select asp-for="Input.EmpId" class="select-style input-large input-size-1" asp-items="Model.OrgAgentList">
+                                <select asp-for="Input.EmpId" asp-items="Model.OrgAgentList">
                                     <option value="">-- 選擇登入帳號 --</option>
                                 </select>
+                                
                             </li>
                             <li>
                                 <div class="title-size-1 input-style input-title-orange title-size-p-1">
@@ -52,18 +53,18 @@
                                 </div>
                                 <div class="input-size-3 input-style check-box">
                                     <div class="check-box-in">
-                                        <input  asp-for="Input.RememberMe" />                                                                             
+                                        <input asp-for="Input.RememberMe" />
                                     </div>
-                                    
-                                </div>
-                            </li>
-                            <li>                                
-                                <div class="input-size-3 input-style check-box">
-                                    <a  asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">註冊新帳號</a>
+
                                 </div>
                             </li>
                             <li>
-                               
+                                <div class="input-size-3 input-style check-box">
+                                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">註冊新帳號</a>
+                                </div>
+                            </li>
+                            <li>
+
                             </li>
 
                         </ul>
@@ -97,4 +98,17 @@
 </div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/sweetalert2.all.min.js"></script>
+    <link href="~/css/sweetalert2.min.css" rel="stylesheet" />
+    <script src="~/js/jquery.modal.min.js"></script>
+    <link href="~/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="~/js/select2.min.js"></script>
+    <link href="~/css/select2.min.css" rel="stylesheet" />
+
+    <script>
+        $(function () {
+            $('select').select2();
+        });
+    </script>
+
 }

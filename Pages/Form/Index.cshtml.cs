@@ -12,20 +12,22 @@ namespace SyscomBPM.Pages.Form
         private readonly IBpmService _bpmService;
         private readonly IBpmQueryService _bpmQueryService;
         private readonly UserManager<IdentityUser> _userManager;
-        public IndexModel(OasDB context, IBpmService bPMService, UserManager<IdentityUser> userManager, IBpmQueryService bpmQueryService)
+        public readonly IConfiguration _configuration;
+        public IndexModel(OasDB context, IBpmService bPMService, UserManager<IdentityUser> userManager, IBpmQueryService bpmQueryService, IConfiguration configuration)
         {
             _context = context;
             _bpmService = bPMService;
             _userManager = userManager;
             _bpmQueryService = bpmQueryService;
+            _configuration = configuration;
         }
 
         public IList<FormViewModel> FormViewModels { get; set; } = default!;
 
         public async Task OnGetAsync()
         {
-
-            var at = _bpmQueryService.GetApplicantDataList(User.Identity!.Name, "S200", 1, 9999);
+            var systemType = _configuration["SystemType"] ?? "";
+            var at = _bpmQueryService.GetApplicantDataList(User.Identity!.Name, systemType, 1, 9999);
             var currentPage = at.CurrentPage;
             var pageSize = at.PageSize;
             var isLastPage = at.IsLastPage;

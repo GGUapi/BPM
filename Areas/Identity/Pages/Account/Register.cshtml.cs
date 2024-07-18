@@ -8,8 +8,11 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.WebUtilities;
+using MimeKit.Cryptography;
 using SyscomBPM.Models;
+using SyscomBPM.NupModels;
 
 namespace SyscomBPM.Areas.Identity.Pages.Account
 {
@@ -21,12 +24,13 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<IdentityUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly OasDB _db;
+        private readonly NupDB _nupContext;
         public RegisterModel(
             UserManager<IdentityUser> userManager,
             IUserStore<IdentityUser> userStore,
             SignInManager<IdentityUser> signInManager,
             ILogger<RegisterModel> logger,
-            OasDB db)
+            OasDB db,NupDB nupContext )
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -34,6 +38,7 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _db = db;
+            _nupContext = nupContext;
         }
 
         /// <summary>
@@ -55,6 +60,7 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
         /// </summary>
         public IList<AuthenticationScheme> ExternalLogins { get; set; }
 
+        public IList<SelectListItem> OrgAgentList { get; set; }
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
@@ -70,10 +76,10 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
             //[Display(Name = "Email")]
             //public string Email { get; set; }
 
-            [Required(ErrorMessage = "必填欄位")]
-            [StringLength(40, ErrorMessage = "{0} 必須介於 {2} 到 {1} 之間", MinimumLength = 2)]
-            [Display(Name = "姓名")]
-            public string DisplayName { get; set; }
+            //[Required(ErrorMessage = "必填欄位")]
+            //[StringLength(40, ErrorMessage = "{0} 必須介於 {2} 到 {1} 之間", MinimumLength = 2)]
+            //[Display(Name = "姓名")]
+            //public string DisplayName { get; set; }
 
             //[Required(ErrorMessage = "必填欄位")]
             //[Phone]
@@ -81,8 +87,8 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
             //[Display(Name = "PhoneNumber")]
             //public string PhoneNumber { get; set; }
 
-            [Required(ErrorMessage = "必填欄位")]
-            [StringLength(16, ErrorMessage = "{0} 必須介於 {2} 到 {1} 之間", MinimumLength = 6)]
+            //[Required(ErrorMessage = "必填欄位")]
+            //[StringLength(16, ErrorMessage = "{0} 必須介於 {2} 到 {1} 之間", MinimumLength = 4)]
             [Display(Name = "員工編號")]
             public string EmpId { get; set; }
 
@@ -111,12 +117,36 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
         public async Task OnGetAsync(string returnUrl = null)
         {
             ReturnUrl = returnUrl;
+            var orgList = _nupContext.F7organViewCurrMembers.ToList();
+            if (orgList != null && orgList.Count > 0)
+            {
+                //var memberStruct = _nupContext.Fse7enOrgMemberStructs;
+
+                OrgAgentList = orgList.Select(x => new SelectListItem()
+                {
+                    //Value = x.accountID + "@" + x.deptID,
+                    Value = x.AccountId,
+                    Text = x.MemberName + "@" + x.DeptName + "(" + x.AccountId + "@" + x.DeptId + ")"
+                }).ToList();
+            }
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         }
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
+            var orgList = _nupContext.F7organViewCurrMembers.ToList();
+            if (orgList != null && orgList.Count > 0)
+            {
+                //var memberStruct = _nupContext.Fse7enOrgMemberStructs;
+
+                OrgAgentList = orgList.Select(x => new SelectListItem()
+                {
+                    //Value = x.accountID + "@" + x.deptID,
+                    Value = x.AccountId,
+                    Text = x.MemberName + "@" + x.DeptName + "(" + x.AccountId + "@" + x.DeptId + ")"
+                }).ToList();
+            }
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
             if (ModelState.IsValid)
             {
@@ -150,7 +180,8 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
                     var aspUser = await _db.AspNetUsers.FindAsync(userId);
                     if (aspUser != null)
                     {
-                        aspUser.DisplayName = Input.DisplayName;
+                        var orgMember = _nupContext.F7organViewCurrMembers.Where(x => x.AccountId == Input.EmpId).First();
+                        aspUser.DisplayName = orgMember.MemberName;
                         aspUser.State = 1;
                         //var role = _db.AspNetRoles.Where(x => x.NormalizedName == roleName).FirstOrDefault();
                         //if (role != null)
@@ -175,7 +206,8 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
-                        return RedirectToPage("RegisterConfirmation", new { email = Input.DisplayName, returnUrl });
+                        var orgMember = _nupContext.F7organViewCurrMembers.Where(x => x.AccountId == Input.EmpId).First();                        
+                        return RedirectToPage("RegisterConfirmation", new { email = orgMember.MemberName, returnUrl });
                         //return RedirectToPage("RegisterConfirmation", new { email = Input.Email, returnUrl = returnUrl });
                     }
                     else

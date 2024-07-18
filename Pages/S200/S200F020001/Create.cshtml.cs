@@ -19,7 +19,7 @@ namespace SyscomBPM.Pages.S200.S200F020001
         private readonly OasDB _context;
         public List<CheckOptionModel> BroadcastAreas = new List<CheckOptionModel>();
         public List<CheckOptionModel> Languages = new List<CheckOptionModel>();
-        public F020001ViewModel f020001ViewModel { get; set; }
+        public F010116ViewModel f020001ViewModel { get; set; }
         private readonly IBpmService _bpmService;
         private readonly IBpmQueryService _bpmQueryService;
         private readonly UserManager<IdentityUser> _userManager;
@@ -281,15 +281,15 @@ namespace SyscomBPM.Pages.S200.S200F020001
                     //把 uiRenderData 她轉成物件
                     if (uiRenderData != null)
                     {
-                        f020001ViewModel = JsonConvert.DeserializeObject<F020001ViewModel>(uiRenderData);
+                        f020001ViewModel = JsonConvert.DeserializeObject<F010116ViewModel>(uiRenderData);
                     }
                     Console.WriteLine(uiRenderData);
                 }
                 if (f020001ViewModel == null)
                 {
-                    f020001ViewModel = new F020001ViewModel();
+                    f020001ViewModel = new F010116ViewModel();
                 }
-                var oldRenderData = f020001ViewModel.data == null ? new F020001Data() : f020001ViewModel.data;
+                var oldRenderData = f020001ViewModel.data == null ? new F010116Data() : f020001ViewModel.data;
                 oldRenderData.remark = BbViewModel.Remark ?? "";
                 oldRenderData.redirectURL = BbViewModel.RedirectURL;
                 //組成送給BPM的 renderData 資料中一定要有這一塊
