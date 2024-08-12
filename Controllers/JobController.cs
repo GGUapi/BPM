@@ -30,7 +30,7 @@ namespace SyscomBPM.Controllers
         public IActionResult Recurring()
         {
             //單次立即執行
-            BackgroundJob.Enqueue("single", () => Console.WriteLine("單次!"));          
+            BackgroundJob.Enqueue("single", () => Console.WriteLine("單次!"));
             return Ok($"Recurring job started, single");
         }
         [HttpPost]
@@ -38,7 +38,7 @@ namespace SyscomBPM.Controllers
         public IActionResult Recurring2()
         {
             //單次10秒後執行
-            BackgroundJob.Schedule("10second",() => Console.WriteLine("10秒後執行!"), TimeSpan.FromSeconds(10));
+            BackgroundJob.Schedule("10second", () => Console.WriteLine("10秒後執行!"), TimeSpan.FromSeconds(10));
             return Ok($"Recurring job started, 10second");
         }
         [HttpPost]
@@ -47,7 +47,7 @@ namespace SyscomBPM.Controllers
         {
 
             //重複執行，預設為每天00:00啟動
-            RecurringJob.AddOrUpdate("syncJobInfo", () => _syncService.SyncJobGradeData("Administrator"), Cron.MinuteInterval(1));
+            RecurringJob.AddOrUpdate("syncJobInfo", () => _syncService.SyncJobTitleData("Administrator"), Cron.MinuteInterval(1));
 
             return Ok($"Recurring job started, mails will send in every minute");
         }
@@ -57,7 +57,7 @@ namespace SyscomBPM.Controllers
         {
             //重複執行，預設為每天00:00啟動
             _syncService.SyncRootDeptData("Administrator", "20240508");
-             //RecurringJob.AddOrUpdate("syncDeptInfo", () => _syncService.SyncRootDeptData("Administrator", "20240508"), Cron.MinuteInterval(2));
+            //RecurringJob.AddOrUpdate("syncDeptInfo", () => _syncService.SyncRootDeptData("Administrator", "20240508"), Cron.MinuteInterval(2));
             //BackgroundJob.Enqueue("single_syncdeptinfo_1", () => _syncService.SyncRootDeptData("Administrator", "20240508"));
             //BackgroundJob.Schedule("syncdeptinfo10sec", () => _syncService.SyncRootDeptData("Administrator", "20240508"), TimeSpan.FromSeconds(10));
             return Ok($"Recurring job started, mails will send in every minute");
@@ -86,5 +86,37 @@ namespace SyscomBPM.Controllers
             return Ok($"Recurring job started, mails will send in every minute");
         }
 
+        [HttpPost]
+        [Route("syncJobTitleInfo")]
+        public IActionResult syncJobTitleInfo()
+        {
+
+            _syncService.SyncJobTitleData("Administrator");
+            //重複執行，預設為每天00:00啟動
+            //RecurringJob.AddOrUpdate("syncEmpInfo", () => _syncService.SyncEmpData(), Cron.MinuteInterval(10));
+
+            return Ok($"Recurring job started, mails will send in every minute");
+        }
+        [HttpPost]
+        [Route("getAllJobGradeInfo")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult getAllJobGradeInfo()
+        {
+
+            //_syncService.GetAllJobGradeInfo();
+            //重複執行，預設為每天00:00啟動
+            //RecurringJob.AddOrUpdate("syncEmpInfo", () => _syncService.SyncEmpData(), Cron.MinuteInterval(10));
+            try
+            {
+                var result = _syncService.GetAllJobGradeInfo();
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error Save Draft");
+                return StatusCode(500, "Internal server error");
+            }
+        }
     }
 }

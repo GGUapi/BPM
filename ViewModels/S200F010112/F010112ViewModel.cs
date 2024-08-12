@@ -188,14 +188,14 @@ namespace SyscomBPM.ViewModels.S200F010112
         public string officer1 { get; set; }
         public string officer2 { get; set; }
         public string operation_officers { get; set; }
-        public DefaultApplication DefaultApplication1 { get; set; }
+        public DefaultApplication DefaultApplication1 { get; set; } = new DefaultApplication();
 
     }
 
     public partial class DefaultApplication
     {
         public DefaultApplicationData data { get; set; }
-        public FailedVerification failedVerification { get; set; }
+        public FailedVerification failedVerification { get; set; } = new FailedVerification();
         public DefaultApplicationBpm bpm { get; set; }
     }
     public partial class DefaultApplicationData
@@ -222,9 +222,9 @@ namespace SyscomBPM.ViewModels.S200F010112
     public class F0101121ViewModel
     {
         public F010112Data data { get; set; }
-        public FailedVerification failedVerification { get; set; }
-        public object? bpm { get; set; }
-        public PreloadData preloadData { get; set; }
+        public FailedVerification failedVerification { get; set; } = new FailedVerification();
+        public object? bpm { get; set; } = "{}";
+        public PreloadData preloadData { get; set; } = new PreloadData();
 
     }
 

@@ -38,7 +38,7 @@
                 // <hr />
                 <div class="step-check">
                     <div class="step-item"><i class="fa @b.Icon"></i></div>
-                    <div class="step-text">@b.SignedProcessName @b.ResultPrompt  @b.Comment</div>
+                    <div class="step-text">@b.ApproveTime  @b.ApproverDeptName @b.ApproverName  : 簽核步驟 [ @b.SignedProcessName ] 執行 @b.ResultPrompt @b.Comment</div>
                 </div>
                 if (Model.BpmSignedHistory.Count - 1 != k)
                 {
@@ -662,7 +662,7 @@
                     toast: true,
                     position: "top-end",
                     showConfirmButton: false,
-                    timer: 3000,
+                    timer: 1000,
                     timerProgressBar: true,
                     didOpen: (toast) => {
                         toast.onmouseenter = Swal.stopTimer;
@@ -685,7 +685,7 @@
                     toast: true,
                     position: "top-end",
                     showConfirmButton: false,
-                    timer: 3000,
+                    timer: 1000,
                     timerProgressBar: true,
                     didOpen: (toast) => {
                         toast.onmouseenter = Swal.stopTimer;

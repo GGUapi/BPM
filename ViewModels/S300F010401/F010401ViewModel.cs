@@ -220,9 +220,9 @@ namespace SyscomBPM.ViewModels.S300F010401
     public class F010401ViewModel
     {
         public F010401Data data { get; set; }
-        public FailedVerification failedVerification { get; set; }
-        public object? bpm { get; set; }
-        public PreloadData preloadData { get; set; }
+        public FailedVerification failedVerification { get; set; } = new FailedVerification();
+        public object? bpm { get; set; } = new object();
+        public PreloadData preloadData { get; set; } = new PreloadData();
 
     }
 

@@ -12,6 +12,8 @@ using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using SyscomBPM.Models;
 using SyscomBPM.ViewModels;
+using SyscomBPM.ViewModels.S200F02001;
+using System.Security.Cryptography.Xml;
 using System.Text.Encodings.Web;
 
 namespace SyscomBPM.Pages.S300.S300F010103
@@ -116,7 +118,7 @@ namespace SyscomBPM.Pages.S300.S300F010103
                         BbViewModel.DptMan5 = f020001ViewModel.data.DptMan5;
 
                         //處理額外欄位是否要隱藏的設定
-                        var formViewModels = _bpmQueryService.GetApplicantList(User.Identity!.Name);
+                        //var formViewModels = _bpmQueryService.GetApplicantList(User.Identity!.Name);
                         var bpmProfileRes = _bpmQueryService.GetUIBpmProfle(identify);
                         StageUIRes uiSchemaRes = _bpmQueryService.GetBpmFormUISchemaData(bpmProfileRes.UiUniqueID);
                         UIElements = uiSchemaRes.body;
@@ -931,11 +933,10 @@ namespace SyscomBPM.Pages.S300.S300F010103
             if (f020001ViewModel.failedVerification == null) {
                 f020001ViewModel.failedVerification = new ViewModels.S300F010103.FailedVerification();
             }
-            var oldRenderData = f020001ViewModel.data;
-            
+            var oldRenderData = f020001ViewModel.data;            
             oldRenderData.remark = BbViewModel.Remark ?? "";
-            //f020001ViewModel.bpm = _bpmQueryService.GetFlowApproveRenderdataBpmInfo(User.Identity!.Name, BbViewModel.RequisitionID, identify);            
-            f020001ViewModel.data = oldRenderData;
+            f020001ViewModel.bpm = _bpmQueryService.GetFlowApproveRenderdataBpmInfo(User.Identity!.Name, BbViewModel.RequisitionID, identify);            
+            f020001ViewModel.data = oldRenderData;           
         }
 
         /// <summary>
