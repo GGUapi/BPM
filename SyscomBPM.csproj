@@ -46,10 +46,16 @@
 
 	<ItemGroup>
 	  <Compile Include="ViewModels\CheckOptionModel.cs" />
+	  <Compile Include="ViewModels\ClosedFormViewModel.cs" />
 	  <Compile Include="ViewModels\Dept\DeptViewModel.cs" />
+	  <Compile Include="ViewModels\FormInfoViewModel.cs" />
+	  <Compile Include="ViewModels\FormViewModel.cs" />
+	  <Compile Include="ViewModels\GetUIDataViewModel.cs" />
 	  <Compile Include="ViewModels\HelloJob.cs" />
+	  <Compile Include="ViewModels\NextApproveViewModel.cs" />
 	  <Compile Include="ViewModels\OAS0002\BbViewModel.cs" />
 	  <Compile Include="ViewModels\OAS0002\OAS0002ViewModel.cs" />
+	  <Compile Include="ViewModels\ProcessDataViewModel.cs" />
 	  <Compile Include="ViewModels\S200F010112\BbViewModel.cs" />
 	  <Compile Include="ViewModels\S200F010112\F010112ViewModel.cs" />
 	  <Compile Include="ViewModels\S200F010116\F010116ViewModel.cs" />
@@ -58,6 +64,8 @@
 	  <Compile Include="ViewModels\S300F010103\BbViewModel.cs" />
 	  <Compile Include="ViewModels\S300F010103\F010103ViewModel.cs" />
 	  <Compile Include="ViewModels\S300F010401\F010401ViewModel.cs" />
+	  <Compile Include="ViewModels\S300F040601\BbViewModel.cs" />
+	  <Compile Include="ViewModels\S300F040601\F040601ViewModel.cs" />
 	</ItemGroup>
 
 	<ItemGroup>

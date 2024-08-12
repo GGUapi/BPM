@@ -33,3 +33,7 @@ Alternatively, you can apply pending migrations from a command prompt at your pr
 
 set ASPNETCORE_ENVIRONMENT=Staging
 set ASPNETCORE_ENVIRONMENT=Release
+
+-- ORM generate
+dotnet ef dbcontext scaffold "Server=localhost;Initial Catalog=NUP;Persist Security Info=False;User ID=sa;Password=123456;Encrypt=False;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --context NupDb -f --output-dir NUPModels
+dotnet ef dbcontext scaffold "Server=localhost;Initial Catalog=NUPTemp;Persist Security Info=False;User ID=sa;Password=123456;Encrypt=False;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --context NUPTempDb -f --output-dir NUPTempModels
