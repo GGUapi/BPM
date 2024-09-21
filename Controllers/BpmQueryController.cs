@@ -1832,6 +1832,55 @@ namespace SyscomBPM.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
+
+        /// <summary>
+        /// 查詢部門底下的員工資料
+        /// </summary>
+        /// <param name="deptID">部門代碼</param>
+        /// <returns></returns>
+        /// <remarks>
+        /// <![CDATA[
+        /// {<br/>
+        ///  "getAllDeptMemberInfo": {<br/>
+        ///    "data": [<br/>
+        ///      {<br/>
+        ///        "partnerflag": 0 欄位忽略，用不到,<br/>
+        ///        "secureid": null 帳號=userid，但這欄位用不到，忽略,<br/>
+        ///        "userid": "Administrator 帳號",<br/>
+        ///        "username": "Administrator 姓名",<br/>
+        ///        "isenabled": 1 是否啟用 1:啟用 0:未啟用,<br/>
+        ///        "approveright": 0 是否有簽核權 1:有 0:沒有,<br/>
+        ///        "sortorder": 0 資料排序順序編號<br/>
+        ///      }  <br/>
+        ///    ],<br/>
+        ///    "successful": true,<br/>
+        ///    "message": null<br/>
+        ///  }<br/>
+        ///}<br/>
+        /// 
+        /// ]]>
+        /// 
+        /// </remarks>
+
+        [HttpGet("GetAllDeptMemberInfo")]
+        public IActionResult GetAllDeptMemberInfo(string deptID)
+        {
+            try
+            {
+                var result = _bpmQueryService.GetAllDeptMemberInfo(deptID);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {                
+                BPMService.ApiModels.Org.DeptMemberInfo deptMember=new BPMService.ApiModels.Org.DeptMemberInfo();
+                deptMember.successful = false;
+                deptMember.message = ex.Message;
+                deptMember.data = new List<BPMService.ApiModels.Org.DeptMemberInfoDatum>();                
+                _logger.LogError(ex, "Error retrieving applicant data list");
+                return Ok(deptMember);
+            }
+        }
+
     }
 
 

@@ -36,4 +36,8 @@ set ASPNETCORE_ENVIRONMENT=Release
 
 -- ORM generate
 dotnet ef dbcontext scaffold "Server=localhost;Initial Catalog=NUP;Persist Security Info=False;User ID=sa;Password=123456;Encrypt=False;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --context NupDb -f --output-dir NUPModels
+dotnet ef dbcontext scaffold "Server=localhost;Initial Catalog=BPMPro;Persist Security Info=False;User ID=sa;Password=123456;Encrypt=False;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --context BPMProDb -f --output-dir BPMProModels
 dotnet ef dbcontext scaffold "Server=localhost;Initial Catalog=NUPTemp;Persist Security Info=False;User ID=sa;Password=123456;Encrypt=False;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --context NUPTempDb -f --output-dir NUPTempModels
+
+bitbucket token
+Authorization: Bearer ATCTT3xFfGN0LMNzPoQYRsst7MFDvCvxOGfJaOxwNnJgz9wdYpkHCL3Irztm-ZXVfIL-uOU94JUGtpuquiLxQdmSOVjVKtZwOh1PPBDlFBESFni9Noe029h6m4fLz3fIJFMqUfVTfAMDkzQmJ67vAZxq2pC2eZTiOn8s25R-M5uC25WoQLV9qz0=FB8478BF

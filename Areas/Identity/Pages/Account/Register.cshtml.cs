@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.WebUtilities;
 using MimeKit.Cryptography;
 using SyscomBPM.Models;
-using SyscomBPM.NupModels;
+using BPMService.NUPModels;
 
 namespace SyscomBPM.Areas.Identity.Pages.Account
 {
@@ -24,13 +24,13 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<IdentityUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly OasDB _db;
-        private readonly NupDB _nupContext;
+        private readonly NupDb _nupContext;
         public RegisterModel(
             UserManager<IdentityUser> userManager,
             IUserStore<IdentityUser> userStore,
             SignInManager<IdentityUser> signInManager,
             ILogger<RegisterModel> logger,
-            OasDB db,NupDB nupContext )
+            OasDB db,NupDb nupContext )
         {
             _userManager = userManager;
             _userStore = userStore;

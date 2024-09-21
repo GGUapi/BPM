@@ -10,7 +10,9 @@ using RestSharp;
 using SyscomBPM.Data;
 using SyscomBPM.HrModels;
 using SyscomBPM.Models;
-using SyscomBPM.NupModels;
+using BPMService.NUPModels;
+using BPMService.BpmProModels;
+using BPMService.NUPModels;
 using SyscomBPM.Services;
 using System.Reflection;
 
@@ -18,14 +20,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-//var hrConnectionString = builder.Configuration.GetConnectionString("HRConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-var nupConnectionString = builder.Configuration.GetConnectionString("NUPConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-var scheduleConectionString = builder.Configuration.GetConnectionString("ScheduleConection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+var nupConnectionString = builder.Configuration.GetConnectionString("NUPConnection") ?? throw new InvalidOperationException("Connection string 'NUPConnection' not found.");
+var bpmProConnectionString = builder.Configuration.GetConnectionString("BPMProConnection") ?? throw new InvalidOperationException("Connection string 'BPMProConnection' not found.");
+//var scheduleConectionString = builder.Configuration.GetConnectionString("ScheduleConection") ?? throw new InvalidOperationException("Connection string 'ScheduleConection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDbContext<OasDB>(options => options.UseSqlServer(connectionString));
-builder.Services.AddDbContext<NupDB>(options => options.UseSqlServer(nupConnectionString));
-//builder.Services.AddDbContext<HrDB>(options => options.UseSqlServer(hrConnectionString));
+builder.Services.AddDbContext<NupDb>(options => options.UseSqlServer(nupConnectionString));
+builder.Services.AddDbContext<BpmProDB>(options => options.UseSqlServer(bpmProConnectionString));
 
 
 #region 開發環境
@@ -172,7 +174,7 @@ builder.Logging.AddFilter("Logs/oasweb-{Date}.txt", LogLevel.Debug); // 例如使用
 //    config.UseInMemoryStorage();
 //});
 
-builder.Services.AddHangfire(configuration => configuration
+/*builder.Services.AddHangfire(configuration => configuration
 .SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
 .UseSimpleAssemblyNameTypeSerializer()
 .UseRecommendedSerializerSettings()
@@ -183,12 +185,12 @@ builder.Services.AddHangfire(configuration => configuration
     QueuePollInterval = TimeSpan.Zero,
     UseRecommendedIsolationLevel = true,
     DisableGlobalLocks = true
-}));
+}));*/
 //builder.Services.AddHangfire(config => {
 //    config.UseInMemoryStorage();
 //});
 //註冊hangfire要使用的伺服器，伺服器就是上面所寫的使用記憶體當伺服器
-builder.Services.AddHangfireServer();
+//builder.Services.AddHangfireServer();
 builder.WebHost.UseKestrel(options =>
 {
     options.Limits.MaxRequestLineSize = int.MaxValue;
@@ -203,7 +205,7 @@ builder.Services.Configure<FormOptions>(x =>
 
 var app = builder.Build();
 //HangFire Dashboard
-app.UseHangfireDashboard();
+//app.UseHangfireDashboard();
 app.UseSwagger();
 // Specify the Swagger JSON endpoint and set the route prefix so it doesn't use the root
 //app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "BPM API V1"));

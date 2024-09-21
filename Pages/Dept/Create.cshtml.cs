@@ -43,10 +43,10 @@ namespace SyscomBPM.Pages.Dept
                 DeptViewModel.GradeID = "";                
             }
             DeptGradeList= _bpmService.GetAllDeptGradeList();
-            var deptMembers=_bpmService.GetAllDeptMemberInfo(selDeptID);
-            if (deptMembers != null && deptMembers.GetAllDeptMemberInfo != null&& deptMembers.GetAllDeptMemberInfo.data.Count>0)
+            var deptMembers=_bpmQueryService.GetAllDeptMemberInfo(selDeptID);
+            if (deptMembers != null&& deptMembers.data.Count>0)
             {
-                BossList = deptMembers.GetAllDeptMemberInfo.data.Select(x => new SelectListItem()
+                BossList = deptMembers.data.Select(x => new SelectListItem()
                 {                    
                     Value = x.userid,
                     Text = x.username + "(" + x.userid + ")"
@@ -84,9 +84,8 @@ namespace SyscomBPM.Pages.Dept
             try
             {                                            
                 var deptCreateRes = _bpmService.InsertDept(User.Identity.Name,"RootCompany", DeptViewModel.DeptID, DeptViewModel.DeptName, DeptViewModel.GradeID ?? "", DeptViewModel.Boss ?? "", DeptViewModel.Remark??"", 1);
-                if (deptCreateRes)
-                {
-                    
+                if (deptCreateRes!=null&& deptCreateRes.data!=null&& deptCreateRes.successful)
+                {                    
                     //List<Toaster> toasterList = new List<Toaster>(); //讓前端葉面顯示右上角 Toastr 資訊
                     //var flowReached = flowStartRes.flowExec.result.flowReached;
                     //var flowReachedResult = flowReached.result;

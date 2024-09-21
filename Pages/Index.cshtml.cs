@@ -157,7 +157,7 @@ namespace SyscomBPM.Pages
             nt.Items=nt.Items.OrderByDescending(x => x.ApplicantDateTime).ToList();
             NextApproves = nt.Items;
 
-            RejectedDataReq rejReq = new RejectedDataReq();
+           /* RejectedDataReq rejReq = new RejectedDataReq();
             rejReq.accountID = userName;
             rejReq.systemType = systemType;
             rejReq.page = 1;
@@ -192,7 +192,7 @@ namespace SyscomBPM.Pages
 
             var pt = _bpmQueryService.GetProcessDataList(processDataReq);
             pt.Items = pt.Items.OrderByDescending(x => x.applicantDateTime).ToList();
-            ProcessList = pt.Items;
+            ProcessList = pt.Items;*/
 
            // var depts = _hrDB.Depts.ToList();
            //logger.LogDebug("depts {0}", depts);

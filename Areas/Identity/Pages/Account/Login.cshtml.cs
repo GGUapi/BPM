@@ -10,14 +10,14 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using SyscomBPM.Models;
-using SyscomBPM.NupModels;
+using BPMService.NUPModels;
 
 namespace SyscomBPM.Areas.Identity.Pages.Account
 {
     public class LoginModel : PageModel
     {
         private readonly OasDB _context;
-        private readonly NupDB _nupContext;
+        private readonly NupDb _nupContext;
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly ILogger<LoginModel> _logger;
         private readonly IBpmService _bpmService;
@@ -25,7 +25,7 @@ namespace SyscomBPM.Areas.Identity.Pages.Account
         private readonly IUserStore<IdentityUser> _userStore;
         private readonly IUserEmailStore<IdentityUser> _emailStore;
         private readonly ILogger<RegisterModel> _reglogger;
-        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger, IBpmService bpmService, OasDB context, NupDB nupContext)
+        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger, IBpmService bpmService, OasDB context, NupDb nupContext)
         {
             _signInManager = signInManager;
             _logger = logger;
